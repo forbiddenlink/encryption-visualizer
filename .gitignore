@@ -75,3 +75,5 @@ out/
 # Review evidence and patches
 design-research/lint-plugin-patch/
 functional-review/evidence/*.json
+
+.claude/settings.local.json
