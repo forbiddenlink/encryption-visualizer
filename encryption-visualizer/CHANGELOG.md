@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.1.7...encryption-visualizer-v1.2.0) (2026-11-30)
+
+
+### Features
+
+* **seo:** prerender per-route HTML at build time ([#116](https://github.com/forbiddenlink/encryption-visualizer/issues/116)) ([47a3a09](https://github.com/forbiddenlink/encryption-visualizer/commit/47a3a09ac3bd7afca7042e0d2f0fc0688763bc0a))
+
 ## [1.1.7](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.1.6...encryption-visualizer-v1.1.7) (2026-11-27)
 
 
