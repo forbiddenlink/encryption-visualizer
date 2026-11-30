@@ -10,15 +10,27 @@ const config = JSON.parse(readFileSync(resolve(__dirname, '../../../vercel.json'
   rewrites: { source: string; destination: string }[];
 };
 
+// Each real route is rewritten to its own prerendered file (dist/<route>/index.html).
+// "/" is served by dist/index.html directly, so it needs no rewrite.
+function rewriteTarget(url: string): string | null {
+  for (const r of config.rewrites) {
+    const m = new RegExp(`^${r.source.replace(/:route/, '')}/?$`).exec(url);
+    if (m) return r.destination.replace(':route', m[1]);
+  }
+  return null;
+}
+
 function isRewritten(url: string): boolean {
-  return config.rewrites.some(
-    (r) => r.destination === '/index.html' && new RegExp(`^${r.source}/?$`).test(url),
-  );
+  return url === '/' || rewriteTarget(url) !== null;
 }
 
 describe('vercel.json SPA rewrites', () => {
   it.each(Object.values(ROUTES))('serves the app shell for %s', (route) => {
     expect(isRewritten(route)).toBe(true);
+  });
+
+  it.each(Object.values(ROUTES).filter((r) => r !== '/'))('serves the prerendered file for %s', (route) => {
+    expect(rewriteTarget(route)).toBe(`${route}/index.html`);
   });
 
   it.each(['/zzz', '/zzz-nope', '/aes/extra', '/Aes'])('does not rewrite %s (real 404)', (url) => {
