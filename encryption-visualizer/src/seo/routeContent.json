@@ -1,0 +1,143 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "heading": "CryptoViz: see how encryption works",
+      "body": [
+        "CryptoViz is an interactive atlas of cryptographic algorithms. Each lesson lets you change the input and step through the algorithm to see what happens to the data.",
+        "Lessons cover symmetric ciphers such as AES, public-key systems such as RSA and elliptic curves, hash functions, message authentication, digital signatures, key exchange, padding, password hashing and TLS."
+      ]
+    },
+    {
+      "path": "/aes",
+      "heading": "AES encryption, step by step",
+      "body": [
+        "AES (Advanced Encryption Standard) is a symmetric block cipher. It encrypts 128-bit blocks using a 128, 192 or 256-bit key, and the same key is used to decrypt.",
+        "Each round works on a 4 by 4 byte state. SubBytes replaces every byte using a substitution table, ShiftRows rotates the rows, MixColumns mixes the bytes within each column, and AddRoundKey combines the state with a round key derived from the main key. The final round skips MixColumns.",
+        "AES defines how a single block is transformed. How several blocks are chained together is decided by a mode of operation such as CBC or GCM."
+      ]
+    },
+    {
+      "path": "/rsa",
+      "heading": "RSA encryption, step by step",
+      "body": [
+        "RSA is an asymmetric (public-key) algorithm. A key pair is built from two large primes p and q, their product n, a public exponent e and a private exponent d.",
+        "Encryption raises the message to the power e modulo n. Decryption raises the result to the power d modulo n. Anyone can use the public key (n, e), while the private exponent d is meant to stay with its owner.",
+        "The demo uses small numbers so that every step can be read. Real RSA keys are thousands of bits long and use padding such as OAEP."
+      ]
+    },
+    {
+      "path": "/ecc",
+      "heading": "Elliptic curve cryptography, step by step",
+      "body": [
+        "Elliptic curve cryptography (ECC) uses points on a curve defined over a finite field. Points can be added, and repeated addition gives scalar multiplication.",
+        "A private key is a scalar. The matching public key is that scalar times a fixed base point. Recovering the scalar from the public key is the elliptic curve discrete logarithm problem.",
+        "Two parties can combine their own private key with the other's public key to reach the same shared point, which is the idea behind ECDH."
+      ]
+    },
+    {
+      "path": "/block-modes",
+      "heading": "Block cipher modes of operation",
+      "body": [
+        "A block cipher such as AES only transforms one fixed-size block. A mode of operation describes how longer messages are handled.",
+        "ECB encrypts each block independently, so identical plaintext blocks produce identical ciphertext blocks. CBC XORs each plaintext block with the previous ciphertext block and starts from an initialization vector. CTR turns the cipher into a stream of keystream blocks. GCM is a counter-based mode that also produces an authentication tag."
+      ]
+    },
+    {
+      "path": "/diffie-hellman",
+      "heading": "Diffie-Hellman key exchange, step by step",
+      "body": [
+        "Diffie-Hellman lets two parties agree on a shared secret over a channel that others can observe. They agree on public parameters, a prime p and a generator g.",
+        "Each side picks a private number, sends g raised to that number modulo p, and then raises the received value to its own private number. Both arrive at the same value.",
+        "Basic Diffie-Hellman does not authenticate the parties, so on its own it does not protect against someone impersonating one side."
+      ]
+    },
+    {
+      "path": "/hashing",
+      "heading": "Hash functions and SHA-256",
+      "body": [
+        "A cryptographic hash function maps input of any length to a fixed-size digest. SHA-256 produces a 256-bit digest.",
+        "SHA-256 pads the message, splits it into 512-bit blocks and runs a compression function over each block. Changing a single input bit changes the digest unpredictably, which is called the avalanche effect.",
+        "A hash has no key and cannot be reversed to decrypt anything. It is used for integrity checks and as a building block in other constructions."
+      ]
+    },
+    {
+      "path": "/hmac",
+      "heading": "HMAC, step by step",
+      "body": [
+        "HMAC is a message authentication code built from a hash function and a secret key. Sender and receiver share the key.",
+        "The key is padded and XORed with fixed inner and outer constants. The inner hash covers the message, and the outer hash covers the inner result. The final tag lets the receiver check that the message was not changed and that it came from someone holding the key."
+      ]
+    },
+    {
+      "path": "/signatures",
+      "heading": "Digital signatures, step by step",
+      "body": [
+        "A digital signature is created with a private key and checked with the matching public key. Typically the message is hashed first and the hash is signed.",
+        "If the message or the signature is altered, verification fails. A valid signature shows that the holder of the private key signed that exact message."
+      ]
+    },
+    {
+      "path": "/padding",
+      "heading": "Padding schemes for block ciphers",
+      "body": [
+        "Block ciphers work on whole blocks, so a message that does not fill the last block needs padding.",
+        "PKCS#7 fills the gap with bytes whose value equals the number of padding bytes. Zero padding fills with zero bytes. ANSI X.923 uses zero bytes and puts the padding length in the last byte. The receiver needs a rule that lets it remove the padding unambiguously."
+      ]
+    },
+    {
+      "path": "/password-hashing",
+      "heading": "Password hashing",
+      "body": [
+        "Passwords are usually stored as hashes. A fast hash such as SHA-256 lets an attacker test many guesses per second, so password hashing functions are deliberately slow and tunable.",
+        "A salt is a random value stored with each hash. It makes identical passwords produce different hashes and stops one precomputed table from working against every user. A work factor sets how much computation each hash costs."
+      ]
+    },
+    {
+      "path": "/tls",
+      "heading": "The TLS handshake",
+      "body": [
+        "TLS secures a connection between a client and a server. The handshake negotiates protocol parameters, performs a key exchange and lets the client check the server's certificate.",
+        "After the handshake both sides derive session keys and use a symmetric cipher to protect application data, so public-key operations are used mainly to set up the connection."
+      ]
+    },
+    {
+      "path": "/cryptanalysis",
+      "heading": "Cryptanalysis basics",
+      "body": [
+        "Cryptanalysis studies how ciphers can be broken. Simple substitution ciphers keep the letter frequencies of the language, so frequency analysis can reveal them.",
+        "Brute force tries every possible key, which becomes infeasible as the key space grows. These examples show why simple historical ciphers are not suitable for protecting real data."
+      ]
+    },
+    {
+      "path": "/compare",
+      "heading": "Compare algorithms",
+      "body": [
+        "Symmetric algorithms such as AES use one shared key and are fast for bulk data. Asymmetric algorithms such as RSA and ECC use a key pair and are commonly used for key exchange and signatures.",
+        "Hash functions and message authentication codes serve other purposes, such as integrity checks. Use this page to compare how these building blocks differ."
+      ]
+    },
+    {
+      "path": "/learn",
+      "heading": "Learning paths",
+      "body": [
+        "Learning paths group the lessons into an order that builds from simpler ideas to more advanced ones.",
+        "Progress is tracked in your own browser as you work through each lesson and quiz."
+      ]
+    },
+    {
+      "path": "/glossary",
+      "heading": "Cryptography glossary",
+      "body": [
+        "A glossary of terms used across the lessons, including block cipher, initialization vector, nonce, salt, MAC, public key and digital signature."
+      ]
+    },
+    {
+      "path": "/about",
+      "heading": "About CryptoViz",
+      "body": [
+        "CryptoViz is an educational project for learning how cryptographic algorithms work. The demonstrations are for learning and are not intended to protect real data."
+      ]
+    }
+  ]
+}
