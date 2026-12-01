@@ -818,3 +818,42 @@ progress::-webkit-progress-value { background: var(--accent); }
  .about-page > .reading-section p, .about-page > .glass-card p { max-width: 68ch; }
  .about-intro > p { max-width: 68ch; }
 }
+
+/* Mobile readability (390px): body text 16px, bytes/hex 14px (captions under
+   byte tiles 13px), uppercase microtype 12px, tap targets 24px minimum (44px
+   for primary controls). Unlayered and last so it wins over utilities. */
+@media (max-width: 480px) {
+ /* proportional text */
+ .site-main :is(.text-xs, .text-sm, .text-\[10px\], .text-\[11px\]):not(.font-mono, .eyebrow),
+ .site-main .menu-topic, .menu-topic, .site-main .btn-primary, .site-main .btn-secondary, .site-main .filter-button,
+ .site-main .instrument-tabs button, .site-main .instrument-tab-tag, .site-main .instrument-serial,
+ .site-main .instrument-input-label, .site-main .instrument-step-note, .site-main .instrument-controls button,
+ .site-main .instrument-speed-button, .site-main .topic-copy p, .site-main .topic-copy span, .site-main .topic-action span,
+ .site-main .lesson-scope, .site-main .atlas-figure-caption, .site-main figcaption, .site-main .lesson-next p:not(.eyebrow),
+ .site-main .lesson-chapters > a, .site-main .lesson-chapters a, .site-main .lesson-actions a, .site-main .lesson-next a,
+ .site-main .atlas-method-intro > p:last-child, .site-main .atlas-method-steps p, .site-main a.inline-flex,
+ .site-main .hash-empty-flow span, .site-main label, .site-main :is(li, dd),
+ .site-footer a, .site-footer p:not(.eyebrow), .site-footer .footer-note p + p, .site-footer .footer-colophon span { font-size: 1rem; }
+ .site-main .lesson-running-head, .site-main .lesson-running-head span,
+ .site-main .atlas-masthead, .site-main .atlas-masthead span, .site-main .atlas-method-steps .eyebrow,
+ .site-main .lesson-heading .eyebrow, .site-main .instrument-step-number { font-size: .75rem; }
+ .site-footer .footer-note-number { font-size: 1.5rem; }
+ .topic-group-label, .topic-group-label span { font-size: .75rem; }
+ .site-main .lesson-chapters a > span, .site-main .lesson-chapters .lesson-actions .eyebrow { font-size: .875rem; }
+ .site-main .cipher-operation-value span { font-size: 1rem; }
+ /* uppercase tracked microtype */
+ .eyebrow, .byte-label, .topic-number, .instrument-header .eyebrow, .atlas-masthead .eyebrow,
+ .lesson-actions .eyebrow, .lesson-chapters .lesson-actions .eyebrow, .site-footer .eyebrow { font-size: .75rem; }
+ /* bytes and hex */
+ .cipher-byte { font-size: .875rem; }
+ .cipher-byte-hex { font-size: .8125rem; }
+ .site-main :is(.font-mono, .w-7) { font-size: .875rem; }
+ .site-main .instrument-step-number { font-size: .875rem; }
+ .site-main .matrix-cell .text-\[9px\] { font-size: .875rem; line-height: 1.1; }
+ /* transient hover tooltip is absolutely positioned; keep its original size so it cannot widen the page */
+ .site-main .byte-tooltip :is(.text-\[11px\], .font-mono) { font-size: 11px; }
+ /* tap targets */
+ .site-footer a, .site-main a.inline-flex, .site-main .lesson-chapters a, .site-main .lesson-next a,
+ .site-main .lesson-heading .eyebrow a { min-height: 44px; display: inline-flex; align-items: center; }
+ .instrument-range { min-height: 44px; }
+}
