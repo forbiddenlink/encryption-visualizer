@@ -11,10 +11,11 @@ allowBuilds:
 overrides:
   "workbox-build@7.4.1>glob": "14.0.6"
   picomatch: "^4.0.4"
-  "minimatch@>=7 <11.0.1": "11.0.5"
+  "minimatch@>=7 <11.0.1": "11.0.9"
   protobufjs: "^7.6.1"
   serialize-javascript: ">=7.0.3 <8"
   browserslist: ">=4.28.7 <5"
+  terser: ">=5.51.3 <6"
   esbuild: ">=0.28.1 <1"
   fast-uri: ">=3.1.8 <4.0.0"
   postcss-selector-parser: ">=6.1.5 <7"
