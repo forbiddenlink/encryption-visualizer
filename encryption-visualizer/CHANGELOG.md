@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.2.2...encryption-visualizer-v1.3.0) (2026-12-02)
+
+
+### Features
+
+* add llms.txt so AI assistants can cite the site ([#123](https://github.com/forbiddenlink/encryption-visualizer/issues/123)) ([7eadfc3](https://github.com/forbiddenlink/encryption-visualizer/commit/7eadfc3aaf027e5c7f418266a3363a22b8fe2f1e))
+
 ## [1.2.2](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.2.1...encryption-visualizer-v1.2.2) (2026-12-02)
 
 
