@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.2.1...encryption-visualizer-v1.2.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** patch transitive minimatch and terser ([#121](https://github.com/forbiddenlink/encryption-visualizer/issues/121)) ([53ffe06](https://github.com/forbiddenlink/encryption-visualizer/commit/53ffe06efe62a8b54203b6e0dabb90f08f2f3b23))
+
 ## [1.2.1](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.2.0...encryption-visualizer-v1.2.1) (2026-12-01)
 
 
