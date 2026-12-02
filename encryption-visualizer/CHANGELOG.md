@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.2.0...encryption-visualizer-v1.2.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **mobile:** raise 390px text to 16px and tap targets to 24px+ ([#119](https://github.com/forbiddenlink/encryption-visualizer/issues/119)) ([591dd27](https://github.com/forbiddenlink/encryption-visualizer/commit/591dd274faf34263e70bbc2b543cdf1f5684682d))
+
 ## [1.2.0](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.1.7...encryption-visualizer-v1.2.0) (2026-11-30)
 
 
