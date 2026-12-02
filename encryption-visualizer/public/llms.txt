@@ -1,0 +1,41 @@
+# CryptoViz
+
+> CryptoViz is an interactive educational web app that animates cryptographic algorithms step by step.
+
+CryptoViz is for students and developers who want to see how AES, RSA, hashing, and related schemes work. Each lesson lets you change the input and step through the algorithm to see what happens to the data. It is a learning tool: the implementations favor clarity over security and are not intended to protect real data. Quizzes and guided learning paths save progress in your own browser.
+
+## Symmetric encryption
+
+- [AES](https://encryption-visualizer-zeta.vercel.app/aes): AES-128 round by round, with the 4 by 4 byte state through SubBytes, ShiftRows, MixColumns, and AddRoundKey.
+- [Block cipher modes](https://encryption-visualizer-zeta.vercel.app/block-modes): how ECB, CBC, CTR, and GCM handle messages longer than one block.
+- [Padding schemes](https://encryption-visualizer-zeta.vercel.app/padding): PKCS#7, zero padding, and ANSI X.923.
+
+## Public-key cryptography
+
+- [RSA](https://encryption-visualizer-zeta.vercel.app/rsa): key generation, encryption, and decryption with small numbers so each step is readable.
+- [Elliptic curve cryptography](https://encryption-visualizer-zeta.vercel.app/ecc): points on a curve, scalar multiplication, and the idea behind ECDH.
+- [Diffie-Hellman](https://encryption-visualizer-zeta.vercel.app/diffie-hellman): agreeing on a shared secret over an observable channel.
+- [Digital signatures](https://encryption-visualizer-zeta.vercel.app/signatures): signing with a private key and verifying with the public key.
+
+## Hashing and authentication
+
+- [Hash functions and SHA-256](https://encryption-visualizer-zeta.vercel.app/hashing): padding, the compression function, and the avalanche effect.
+- [HMAC](https://encryption-visualizer-zeta.vercel.app/hmac): a message authentication code built from a hash and a secret key.
+- [Password hashing](https://encryption-visualizer-zeta.vercel.app/password-hashing): salts and work factors, and why fast hashes are a poor fit for passwords.
+
+## Protocols and attacks
+
+- [TLS handshake](https://encryption-visualizer-zeta.vercel.app/tls): negotiation, key exchange, certificate checks, and session keys.
+- [Cryptanalysis](https://encryption-visualizer-zeta.vercel.app/cryptanalysis): frequency analysis and brute force against simple historical ciphers.
+
+## Reference and learning
+
+- [Compare algorithms](https://encryption-visualizer-zeta.vercel.app/compare): how symmetric, asymmetric, hash, and MAC building blocks differ.
+- [Learning paths](https://encryption-visualizer-zeta.vercel.app/learn): lessons ordered from simpler to more advanced ideas, with quizzes.
+- [Glossary](https://encryption-visualizer-zeta.vercel.app/glossary): terms used across the lessons, such as nonce, salt, MAC, and initialization vector.
+- [About](https://encryption-visualizer-zeta.vercel.app/about): the purpose of the project.
+
+## Technical details
+
+- Built with React, Vite, and TypeScript; installable as a PWA.
+- Source: https://github.com/forbiddenlink/encryption-visualizer
