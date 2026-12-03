@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.3.0...encryption-visualizer-v1.4.0) (2026-12-03)
+
+
+### Features
+
+* add Sentry error reporting ([#125](https://github.com/forbiddenlink/encryption-visualizer/issues/125)) ([32841ca](https://github.com/forbiddenlink/encryption-visualizer/commit/32841cab1427e7695cfdb2162c3bfb5f5652db04))
+
 ## [1.3.0](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.2.2...encryption-visualizer-v1.3.0) (2026-12-02)
 
 
