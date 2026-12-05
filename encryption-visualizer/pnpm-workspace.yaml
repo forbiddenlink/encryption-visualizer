@@ -10,6 +10,7 @@ allowBuilds:
 # out of package.json's pnpm.overrides, which pnpm stopped reading in v10.
 overrides:
   "workbox-build@7.4.1>glob": "14.0.6"
+  cross-spawn: ">=7.1.0 <8.0.0"
   picomatch: "^4.0.4"
   "minimatch@>=7 <11.0.1": "11.0.9"
   protobufjs: "^7.6.1"
