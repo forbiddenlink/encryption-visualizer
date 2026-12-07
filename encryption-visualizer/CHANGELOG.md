@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.4.0...encryption-visualizer-v1.4.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** repair lockfile after back-to-back Renovate merges ([#133](https://github.com/forbiddenlink/encryption-visualizer/issues/133)) ([84bfbc6](https://github.com/forbiddenlink/encryption-visualizer/commit/84bfbc668a8956d75117d047f0e61c8efff30844))
+
 ## [1.4.0](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.3.0...encryption-visualizer-v1.4.0) (2026-12-03)
 
 
