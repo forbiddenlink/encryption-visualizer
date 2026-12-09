@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.2](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.4.1...encryption-visualizer-v1.4.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** raise minimatch override floor to the patched release ([#137](https://github.com/forbiddenlink/encryption-visualizer/issues/137)) ([e104f6d](https://github.com/forbiddenlink/encryption-visualizer/commit/e104f6ddb88c425640c14538f2cfbb43f113ad77))
+
 ## [1.4.1](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.4.0...encryption-visualizer-v1.4.1) (2026-12-07)
 
 
