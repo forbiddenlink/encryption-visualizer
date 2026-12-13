@@ -1,4 +1,6 @@
 import { LessonHeader } from '@/components/learning/LessonHeader';
+import { EveView } from '@/components/learning/EveView';
+import { dhEveItems, DH_EVE_FOOTNOTE } from '@/lib/eve-view-items';
 import { useExpandedSections } from '@/hooks/useExpandedSections';
 import { useAutoAdvance } from '@/hooks/useAutoAdvance';
 import { DHInputPanel } from '@/components/visualizations/DiffieHellman/DHInputPanel';
@@ -135,6 +137,8 @@ export const DiffieHellmanPage = () => {
               </div>
             </div>
           )}
+
+          {steps.length > 0 && <EveView items={dhEveItems(dhSteps, currentStep)} footnote={DH_EVE_FOOTNOTE} />}
 
           {/* Visualizer */}
           <ErrorBoundary>

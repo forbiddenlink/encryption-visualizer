@@ -472,6 +472,31 @@ svg { flex-shrink: 0; }
 .lesson-chapters a:hover { color: var(--accent); }
 .lesson-chapters span { font-family: 'JetBrains Mono', monospace; font-size: .625rem; color: var(--accent); }
 .lesson-scope { margin-top: 20px; max-width: 65ch; font-size: .75rem; line-height: 1.65; color: var(--muted); }
+/* Eve view: attacker's-eye panel for lessons (components/learning/EveView.tsx) */
+.eve-view { padding: 20px 24px; }
+.eve-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+.eve-title { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.2; color: var(--ink); margin: 2px 0 0; }
+.eve-counter { display: grid; gap: 8px; justify-items: end; }
+.eve-count { font-size: .875rem; color: var(--muted); margin: 0; }
+.eve-count strong { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; color: var(--accent); display: inline-block; min-width: 1ch; text-align: center; }
+.eve-meter { display: flex; gap: 4px; }
+.eve-meter span { width: 14px; height: 6px; border-radius: 2px; background: var(--surface-quiet); border: 1px solid var(--line); transition: background-color .18s, border-color .18s; }
+.eve-meter span[data-seen="true"] { background: var(--accent); border-color: var(--accent); }
+.eve-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.eve-item { min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-left-width: 4px; border-radius: 6px; background: var(--surface-quiet); }
+.eve-item[data-visibility="readable"] { border-left-color: var(--accent); }
+.eve-item[data-visibility="public-by-design"] { border-left-color: var(--ink); border-left-style: double; }
+.eve-item[data-visibility="hidden"] { border-left-color: var(--line); }
+.eve-item-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; margin-bottom: 6px; }
+.eve-label { font-size: .875rem; font-weight: 600; color: var(--ink); }
+.eve-badge { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.eve-item[data-visibility="readable"] .eve-badge { color: var(--accent); }
+.eve-item[data-visibility="public-by-design"] .eve-badge { color: var(--ink); }
+.eve-value { margin: 0; font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; font-size: .875rem; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+.eve-redacted { color: var(--muted); letter-spacing: .04em; user-select: none; }
+.eve-note { margin: 6px 0 0; font-size: .8125rem; line-height: 1.55; color: var(--muted); }
+.eve-footnote { margin: 14px 0 0; font-size: .8125rem; line-height: 1.55; color: var(--muted); max-width: 65ch; }
+@media (max-width: 480px) { .eve-view { padding: 16px; } .eve-counter { justify-items: start; } }
 .lesson-notes, #lesson-quiz { scroll-margin-top: 110px; }
 .lesson-notes .glass-card { border-radius: 0; border-width: 0 0 1px; background: transparent; }
 .lesson-note { border-bottom: 1px solid var(--line); }
