@@ -30,8 +30,8 @@ export const ECCVisualizer: React.FC<ECCVisualizerProps> = ({ steps, currentStep
   if (steps.length === 0) {
     return (
       <div className="glass-card p-8 text-center">
-        <div className="inline-block p-4 bg-emerald-100 dark:bg-emerald-500/20 rounded-2xl mb-4">
-          <Fingerprint className="w-12 h-12 text-emerald-600 dark:text-emerald-400" />
+        <div className="inline-block p-4 bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 rounded-2xl mb-4">
+          <Fingerprint className="w-12 h-12 text-[var(--accent)]" />
         </div>
         <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Ready to Explore ECC</h3>
         <p className="text-slate-600 dark:text-slate-400">
@@ -45,15 +45,15 @@ export const ECCVisualizer: React.FC<ECCVisualizerProps> = ({ steps, currentStep
 
   const getStepColor = (type: ECCStep['type']) => {
     switch (type) {
-      case 'curve-setup': return { bg: 'from-violet-600 to-purple-500', text: 'text-violet-400', border: 'border-violet-500/30' };
-      case 'generator-point': return { bg: 'from-blue-600 to-indigo-500', text: 'text-blue-400', border: 'border-blue-500/30' };
-      case 'private-key': return { bg: 'from-red-600 to-pink-500', text: 'text-red-400', border: 'border-red-500/30' };
-      case 'scalar-multiply': return { bg: 'from-amber-600 to-orange-500', text: 'text-amber-400', border: 'border-amber-500/30' };
-      case 'public-key': return { bg: 'from-green-600 to-emerald-500', text: 'text-green-400', border: 'border-green-500/30' };
-      case 'shared-secret': return { bg: 'from-cyan-600 to-teal-500', text: 'text-cyan-400', border: 'border-cyan-500/30' };
-      case 'signing': return { bg: 'from-pink-600 to-rose-500', text: 'text-pink-400', border: 'border-pink-500/30' };
-      case 'verification': return { bg: 'from-indigo-600 to-blue-500', text: 'text-indigo-400', border: 'border-indigo-500/30' };
-      case 'complete': return { bg: 'from-emerald-600 to-teal-500', text: 'text-emerald-400', border: 'border-emerald-500/30' };
+      case 'curve-setup': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'generator-point': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'private-key': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'scalar-multiply': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'public-key': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'shared-secret': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'signing': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'verification': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'complete': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
       default: return { bg: 'from-gray-600 to-gray-500', text: 'text-gray-400', border: 'border-gray-500/30' };
     }
   };
@@ -189,9 +189,9 @@ export const ECCVisualizer: React.FC<ECCVisualizerProps> = ({ steps, currentStep
       {/* Key Pair Display (for final step) */}
       {step.type === 'complete' && step.values && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="glass-card p-6 border-2 border-green-500/30">
+          <div className="glass-card p-6 border-2 border-[var(--accent)]/30">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 bg-green-600 rounded-xl">
+              <div className="p-3 bg-[var(--action)] rounded-xl">
                 <Lock className="w-6 h-6 text-white" />
               </div>
               <div>
@@ -202,18 +202,18 @@ export const ECCVisualizer: React.FC<ECCVisualizerProps> = ({ steps, currentStep
             <div className="space-y-2">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-slate-600 dark:text-slate-400">x:</span>
-                <span className="text-lg font-mono font-bold text-green-600 dark:text-green-400">{step.values.publicKeyX}</span>
+                <span className="text-lg font-mono font-bold text-[var(--accent)]">{step.values.publicKeyX}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-slate-600 dark:text-slate-400">y:</span>
-                <span className="text-lg font-mono font-bold text-green-600 dark:text-green-400">{step.values.publicKeyY}</span>
+                <span className="text-lg font-mono font-bold text-[var(--accent)]">{step.values.publicKeyY}</span>
               </div>
             </div>
           </div>
 
-          <div className="glass-card p-6 border-2 border-red-500/30">
+          <div className="glass-card p-6 border-2 border-[var(--accent)]/30">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 bg-red-600 rounded-xl">
+              <div className="p-3 bg-[var(--action)] rounded-xl">
                 <Key className="w-6 h-6 text-white" />
               </div>
               <div>
@@ -224,11 +224,11 @@ export const ECCVisualizer: React.FC<ECCVisualizerProps> = ({ steps, currentStep
             <div className="space-y-2">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-slate-600 dark:text-slate-400">d:</span>
-                <span className="text-lg font-mono font-bold text-red-600 dark:text-red-400">{step.values.privateKey}</span>
+                <span className="text-lg font-mono font-bold text-[var(--accent)]">{step.values.privateKey}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-slate-600 dark:text-slate-400">curve:</span>
-                <span className="text-sm font-mono font-bold text-red-600 dark:text-red-400 truncate">{step.values.curve}</span>
+                <span className="text-sm font-mono font-bold text-[var(--accent)] truncate">{step.values.curve}</span>
               </div>
             </div>
           </div>

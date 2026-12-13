@@ -44,7 +44,7 @@ export const TLSMessageFlow: React.FC<TLSMessageFlowProps> = ({ steps, currentSt
           x={COLUMN_WIDTH / 2}
           y={20}
           textAnchor="middle"
-          className="fill-blue-600 dark:fill-blue-400 text-xs font-bold"
+          className="fill-[var(--accent)] text-xs font-bold"
           fontSize="13"
           fontWeight="700"
         >
@@ -54,7 +54,7 @@ export const TLSMessageFlow: React.FC<TLSMessageFlowProps> = ({ steps, currentSt
           x={400 - COLUMN_WIDTH / 2}
           y={20}
           textAnchor="middle"
-          className="fill-violet-600 dark:fill-violet-400 text-xs font-bold"
+          className="fill-[var(--accent)] text-xs font-bold"
           fontSize="13"
           fontWeight="700"
         >
@@ -203,7 +203,7 @@ export const TLSMessageFlow: React.FC<TLSMessageFlowProps> = ({ steps, currentSt
                   height={STEP_HEIGHT - 8}
                   rx={8}
                   fill="currentColor"
-                  className="text-indigo-500/5 dark:text-indigo-400/5"
+                  className="text-[var(--accent)]/5"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.3 }}

@@ -44,17 +44,17 @@ export const DHVisualizer: React.FC<DHVisualizerProps> = ({ steps, currentStep }
   const getStepColor = (type: DHStep['type']) => {
     switch (type) {
       case 'setup':
-        return { bg: 'from-indigo-600 to-blue-500', text: 'text-indigo-400', border: 'border-indigo-500/30' };
+        return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
       case 'alice-private':
       case 'alice-public':
       case 'alice-shared':
-        return { bg: 'from-emerald-600 to-teal-500', text: 'text-emerald-400', border: 'border-emerald-500/30' };
+        return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
       case 'bob-private':
       case 'bob-public':
       case 'bob-shared':
-        return { bg: 'from-amber-600 to-orange-500', text: 'text-amber-400', border: 'border-amber-500/30' };
+        return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
       case 'complete':
-        return { bg: 'from-pink-600 to-rose-500', text: 'text-pink-400', border: 'border-pink-500/30' };
+        return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
       default:
         return { bg: 'from-gray-600 to-gray-500', text: 'text-gray-400', border: 'border-gray-500/30' };
     }
@@ -65,9 +65,9 @@ export const DHVisualizer: React.FC<DHVisualizerProps> = ({ steps, currentStep }
   const getActorIcon = (actor?: string) => {
     switch (actor) {
       case 'alice':
-        return <div className="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white font-bold text-sm">A</div>;
+        return <div className="w-8 h-8 rounded-full bg-[var(--action)] flex items-center justify-center text-white font-bold text-sm">A</div>;
       case 'bob':
-        return <div className="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center text-white font-bold text-sm">B</div>;
+        return <div className="w-8 h-8 rounded-full bg-[var(--action)] flex items-center justify-center text-white font-bold text-sm">B</div>;
       default:
         return <Users className="w-7 h-7 text-white" strokeWidth={2.5} />;
     }
@@ -116,8 +116,8 @@ export const DHVisualizer: React.FC<DHVisualizerProps> = ({ steps, currentStep }
                 {step.actor && step.actor !== 'system' && (
                   <span className={`text-xs font-bold uppercase px-2 py-1 rounded-full ${
                     step.actor === 'alice'
-                      ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
-                      : 'bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400'
+                      ? 'bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 text-[var(--accent)]'
+                      : 'bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 text-[var(--accent)]'
                   }`}>
                     {step.actor}
                   </span>
@@ -155,11 +155,11 @@ export const DHVisualizer: React.FC<DHVisualizerProps> = ({ steps, currentStep }
           animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
           transition={itemTransition}
           className={`glass-card p-6 border-2 ${
-            step.actor === 'alice' ? 'border-emerald-500/50' : 'border-transparent'
+            step.actor === 'alice' ? 'border-[var(--accent)]/50' : 'border-transparent'
           }`}
         >
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center text-white font-bold">
+            <div className="w-10 h-10 rounded-full bg-[var(--action)] flex items-center justify-center text-white font-bold">
               A
             </div>
             <div>
@@ -171,12 +171,12 @@ export const DHVisualizer: React.FC<DHVisualizerProps> = ({ steps, currentStep }
           <div className="space-y-3">
             {/* Alice's Private Key */}
             {aliceValues.filter(([key]) => key === 'a').map(([key, value]) => (
-              <div key={key} className="bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 p-3 rounded-xl">
+              <div key={key} className="bg-[var(--accent)]/10 border border-[var(--accent)]/40 dark:border-[var(--accent)]/30 p-3 rounded-xl">
                 <div className="flex items-center gap-2 mb-1">
-                  <EyeOff className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 uppercase">Private Key (a)</span>
+                  <EyeOff className="w-4 h-4 text-[var(--accent)]" />
+                  <span className="text-xs font-semibold text-[var(--accent)] uppercase">Private Key (a)</span>
                 </div>
-                <div className="text-2xl font-mono font-bold text-emerald-600 dark:text-emerald-400">{value}</div>
+                <div className="text-2xl font-mono font-bold text-[var(--accent)]">{value}</div>
               </div>
             ))}
 
@@ -184,21 +184,21 @@ export const DHVisualizer: React.FC<DHVisualizerProps> = ({ steps, currentStep }
             {step.values?.A !== undefined && (
               <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 p-3 rounded-xl">
                 <div className="flex items-center gap-2 mb-1">
-                  <Eye className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                  <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase">Public Value (A)</span>
+                  <Eye className="w-4 h-4 text-[var(--accent)]" />
+                  <span className="text-xs font-semibold text-[var(--accent)] uppercase">Public Value (A)</span>
                 </div>
-                <div className="text-2xl font-mono font-bold text-indigo-600 dark:text-indigo-400">{step.values.A}</div>
+                <div className="text-2xl font-mono font-bold text-[var(--accent)]">{step.values.A}</div>
               </div>
             )}
 
             {/* Alice's Shared Secret */}
             {aliceValues.filter(([key]) => key === 's (Alice)').map(([key, value]) => (
-              <div key={key} className="bg-pink-50 dark:bg-pink-500/10 border border-pink-200 dark:border-pink-500/30 p-3 rounded-xl">
+              <div key={key} className="bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/10 border border-[var(--accent)]/40 dark:border-[var(--accent)]/30 p-3 rounded-xl">
                 <div className="flex items-center gap-2 mb-1">
-                  <Lock className="w-4 h-4 text-pink-600 dark:text-pink-400" />
-                  <span className="text-xs font-semibold text-pink-600 dark:text-pink-400 uppercase">Shared Secret</span>
+                  <Lock className="w-4 h-4 text-[var(--accent)]" />
+                  <span className="text-xs font-semibold text-[var(--accent)] uppercase">Shared Secret</span>
                 </div>
-                <div className="text-2xl font-mono font-bold text-pink-600 dark:text-pink-400">{value}</div>
+                <div className="text-2xl font-mono font-bold text-[var(--accent)]">{value}</div>
               </div>
             ))}
           </div>
@@ -210,11 +210,11 @@ export const DHVisualizer: React.FC<DHVisualizerProps> = ({ steps, currentStep }
           animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
           transition={itemTransition}
           className={`glass-card p-6 border-2 ${
-            step.actor === 'bob' ? 'border-amber-500/50' : 'border-transparent'
+            step.actor === 'bob' ? 'border-[var(--accent)]/50' : 'border-transparent'
           }`}
         >
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-full bg-amber-500 flex items-center justify-center text-white font-bold">
+            <div className="w-10 h-10 rounded-full bg-[var(--action)] flex items-center justify-center text-white font-bold">
               B
             </div>
             <div>
@@ -226,12 +226,12 @@ export const DHVisualizer: React.FC<DHVisualizerProps> = ({ steps, currentStep }
           <div className="space-y-3">
             {/* Bob's Private Key */}
             {bobValues.filter(([key]) => key === 'b').map(([key, value]) => (
-              <div key={key} className="bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 p-3 rounded-xl">
+              <div key={key} className="bg-[var(--accent)]/10 border border-[var(--accent)]/40 dark:border-[var(--accent)]/30 p-3 rounded-xl">
                 <div className="flex items-center gap-2 mb-1">
-                  <EyeOff className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                  <span className="text-xs font-semibold text-amber-600 dark:text-amber-400 uppercase">Private Key (b)</span>
+                  <EyeOff className="w-4 h-4 text-[var(--accent)]" />
+                  <span className="text-xs font-semibold text-[var(--accent)] uppercase">Private Key (b)</span>
                 </div>
-                <div className="text-2xl font-mono font-bold text-amber-600 dark:text-amber-400">{value}</div>
+                <div className="text-2xl font-mono font-bold text-[var(--accent)]">{value}</div>
               </div>
             ))}
 
@@ -239,21 +239,21 @@ export const DHVisualizer: React.FC<DHVisualizerProps> = ({ steps, currentStep }
             {step.values?.B !== undefined && (
               <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 p-3 rounded-xl">
                 <div className="flex items-center gap-2 mb-1">
-                  <Eye className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                  <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase">Public Value (B)</span>
+                  <Eye className="w-4 h-4 text-[var(--accent)]" />
+                  <span className="text-xs font-semibold text-[var(--accent)] uppercase">Public Value (B)</span>
                 </div>
-                <div className="text-2xl font-mono font-bold text-indigo-600 dark:text-indigo-400">{step.values.B}</div>
+                <div className="text-2xl font-mono font-bold text-[var(--accent)]">{step.values.B}</div>
               </div>
             )}
 
             {/* Bob's Shared Secret */}
             {bobValues.filter(([key]) => key === 's (Bob)').map(([key, value]) => (
-              <div key={key} className="bg-pink-50 dark:bg-pink-500/10 border border-pink-200 dark:border-pink-500/30 p-3 rounded-xl">
+              <div key={key} className="bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/10 border border-[var(--accent)]/40 dark:border-[var(--accent)]/30 p-3 rounded-xl">
                 <div className="flex items-center gap-2 mb-1">
-                  <Lock className="w-4 h-4 text-pink-600 dark:text-pink-400" />
-                  <span className="text-xs font-semibold text-pink-600 dark:text-pink-400 uppercase">Shared Secret</span>
+                  <Lock className="w-4 h-4 text-[var(--accent)]" />
+                  <span className="text-xs font-semibold text-[var(--accent)] uppercase">Shared Secret</span>
                 </div>
-                <div className="text-2xl font-mono font-bold text-pink-600 dark:text-pink-400">{value}</div>
+                <div className="text-2xl font-mono font-bold text-[var(--accent)]">{value}</div>
               </div>
             ))}
           </div>
@@ -266,10 +266,10 @@ export const DHVisualizer: React.FC<DHVisualizerProps> = ({ steps, currentStep }
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
           animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
           transition={itemTransition}
-          className="glass-card p-4 border-2 border-indigo-500/30"
+          className="glass-card p-4 border-2 border-[var(--accent)]/30"
         >
           <div className="flex items-center gap-3 mb-4">
-            <div className="p-2 bg-indigo-600 rounded-xl">
+            <div className="p-2 bg-[var(--action)] rounded-xl">
               <Eye className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -282,9 +282,9 @@ export const DHVisualizer: React.FC<DHVisualizerProps> = ({ steps, currentStep }
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {publicValues.map(([key, value]) => (
-              <div key={key} className="bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30 p-3 rounded-xl text-center">
-                <div className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase mb-1">{key}</div>
-                <div className="text-xl font-mono font-bold text-indigo-600 dark:text-indigo-400">{value}</div>
+              <div key={key} className="bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/10 border border-[var(--accent)]/40 dark:border-[var(--accent)]/30 p-3 rounded-xl text-center">
+                <div className="text-xs font-semibold text-[var(--accent)] uppercase mb-1">{key}</div>
+                <div className="text-xl font-mono font-bold text-[var(--accent)]">{value}</div>
               </div>
             ))}
           </div>
@@ -297,25 +297,25 @@ export const DHVisualizer: React.FC<DHVisualizerProps> = ({ steps, currentStep }
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
           animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
           transition={itemTransition}
-          className="glass-card p-6 border-2 border-pink-500/50 bg-gradient-to-br from-pink-50 to-rose-50 dark:from-pink-500/10 dark:to-rose-500/10"
+          className="glass-card p-6 border-2 border-[var(--accent)]/50 bg-gradient-to-br from-[var(--action)] to-[var(--action-hover)] dark:from-[var(--accent)]/10 dark:to-[var(--accent)]/10"
         >
           <div className="flex items-center justify-center gap-4 mb-4">
-            <CheckCircle className="w-8 h-8 text-pink-600 dark:text-pink-400" />
+            <CheckCircle className="w-8 h-8 text-[var(--accent)]" />
             <h4 className="text-xl font-bold text-slate-900 dark:text-white">Shared Secret Established!</h4>
           </div>
 
           <div className="flex items-center justify-center gap-4">
             <div className="text-center">
-              <div className="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center text-white font-bold text-lg mx-auto mb-2">
+              <div className="w-12 h-12 rounded-full bg-[var(--action)] flex items-center justify-center text-white font-bold text-lg mx-auto mb-2">
                 A
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">Alice</p>
             </div>
 
             <div className="flex-1 max-w-xs">
-              <div className="h-1 bg-gradient-to-r from-emerald-500 via-pink-500 to-amber-500 rounded-full" />
+              <div className="h-1 bg-gradient-to-r from-[var(--action)] via-[var(--action)] to-[var(--action-hover)] rounded-full" />
               <div className="text-center mt-3">
-                <div className="text-4xl font-mono font-bold text-pink-600 dark:text-pink-400">
+                <div className="text-4xl font-mono font-bold text-[var(--accent)]">
                   {sharedSecretValue}
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Identical Shared Secret</p>
@@ -323,7 +323,7 @@ export const DHVisualizer: React.FC<DHVisualizerProps> = ({ steps, currentStep }
             </div>
 
             <div className="text-center">
-              <div className="w-12 h-12 rounded-full bg-amber-500 flex items-center justify-center text-white font-bold text-lg mx-auto mb-2">
+              <div className="w-12 h-12 rounded-full bg-[var(--action)] flex items-center justify-center text-white font-bold text-lg mx-auto mb-2">
                 B
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">Bob</p>
