@@ -12,31 +12,31 @@ export const rsaEducationalContent = {
         name: "1. Choose Primes",
         description: "Select two distinct prime numbers, p and q.",
         detail: "In practice, these are very large random primes.",
-        color: "#8B5CF6", // Violet
+        color: "var(--accent)",
       },
       {
         name: "2. Compute n",
         description: "n = p × q",
         detail: "n is the modulus for the public and private keys. Its length in bits is the key length.",
-        color: "#6366F1", // Indigo
+        color: "var(--accent)",
       },
       {
         name: "3. Compute φ(n)",
         description: "φ(n) = (p-1) × (q-1)",
         detail: "Euler's totient function. It counts the positive integers up to n that are relatively prime to n.",
-        color: "#EC4899", // Pink
+        color: "var(--accent)",
       },
       {
         name: "4. Choose Public Exponent (e)",
         description: "Choose an integer e such that 1 < e < φ(n) and gcd(e, φ(n)) = 1.",
         detail: "Common choice is 65537 (2¹⁶ + 1).",
-        color: "#10B981", // Emerald
+        color: "var(--accent)",
       },
       {
         name: "5. Compute Private Exponent (d)",
         description: "d = e⁻¹ mod φ(n)",
         detail: "d is the modular multiplicative inverse of e modulo φ(n).",
-        color: "#F59E0B", // Amber
+        color: "var(--accent)",
       },
     ],
   },

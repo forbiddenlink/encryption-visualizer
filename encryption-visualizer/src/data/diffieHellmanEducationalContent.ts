@@ -12,25 +12,25 @@ export const diffieHellmanEducationalContent = {
         name: "1. Public Parameters",
         description: "Both parties agree on a prime p and generator g.",
         detail: "These values can be shared publicly without compromising security.",
-        color: "#6366F1", // Indigo
+        color: "var(--accent)",
       },
       {
         name: "2. Private Keys",
         description: "Each party picks a secret random number.",
         detail: "Alice picks 'a', Bob picks 'b'. These are never shared.",
-        color: "#8B5CF6", // Violet
+        color: "var(--accent)",
       },
       {
         name: "3. Public Values",
         description: "Each computes: A = g^a mod p, B = g^b mod p",
         detail: "These public values are exchanged over the insecure channel.",
-        color: "#EC4899", // Pink
+        color: "var(--accent)",
       },
       {
         name: "4. Shared Secret",
         description: "Each computes the same secret independently.",
         detail: "Alice: s = B^a mod p. Bob: s = A^b mod p. Both get g^(ab) mod p.",
-        color: "#10B981", // Emerald
+        color: "var(--accent)",
       },
     ],
   },
@@ -128,22 +128,22 @@ export const diffieHellmanEducationalContent = {
     title: "Color Guide",
     items: [
       {
-        color: "#6366F1",
+        color: "var(--accent)",
         label: "Public Values",
         description: "Can be shared openly (p, g, A, B)",
       },
       {
-        color: "#10B981",
+        color: "var(--accent)",
         label: "Alice's Values",
         description: "Alice's private key and computations",
       },
       {
-        color: "#F59E0B",
+        color: "var(--accent)",
         label: "Bob's Values",
         description: "Bob's private key and computations",
       },
       {
-        color: "#EC4899",
+        color: "var(--accent)",
         label: "Shared Secret",
         description: "The final shared secret (identical for both)",
       },
