@@ -24,6 +24,8 @@ export const LessonHeader = ({ slug, title, description }: LessonHeaderProps) =>
     hmac: 'Lab scope: this demonstration uses a simplified FNV-1a hash and a 16-byte block to illustrate the inner and outer HMAC construction.',
     'password-hashing':
       'Lab scope: this is an iterated-hash simulation of salt and cost, not an implementation of bcrypt, scrypt, or Argon2.',
+    'post-quantum':
+      'Lab scope: bit counts use an idealized quantum attacker. No quantum computer today can run Shor or Grover at the size needed to attack real keys.',
   };
 
   return (

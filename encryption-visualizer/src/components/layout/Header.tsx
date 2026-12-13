@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Cpu, Hash, Menu, Book, Key, Info, FileSignature, Users, Layers, ShieldAlert, Globe, Lock, KeyRound, Ellipsis, GraduationCap, GitCompare, ChevronDown } from 'lucide-react';
+import { Cpu, Hash, Menu, Book, Key, Info, FileSignature, Users, Layers, ShieldAlert, Globe, Lock, KeyRound, Ellipsis, GraduationCap, GitCompare, ChevronDown, Atom } from 'lucide-react';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { ROUTES } from '@/router/routes';
+import { lessons } from '@/data/lessonCatalog';
 
 const algorithmLinks = [
   { to: ROUTES.AES, icon: Cpu, label: 'AES Encryption', category: 'Symmetric' },
@@ -17,6 +18,7 @@ const algorithmLinks = [
   { to: ROUTES.PASSWORD_HASHING, icon: Lock, label: 'Password Hashing', category: 'Hashing' },
   { to: ROUTES.TLS, icon: Globe, label: 'TLS Handshake', category: 'Protocols' },
   { to: ROUTES.CRYPTANALYSIS, icon: ShieldAlert, label: 'Cryptanalysis', category: 'Attacks' },
+  { to: ROUTES.POST_QUANTUM, icon: Atom, label: 'Quantum Threats', category: 'Attacks' },
 ];
 
 const otherLinks = [
@@ -85,7 +87,7 @@ export const Header = () => {
         <nav className="desktop-nav" aria-label="Main navigation" key={`desktop-${location.pathname}`}>
           <details className="explore-menu">
             <summary className="nav-item">Explore topics <ChevronDown className="w-4 h-4" aria-hidden="true" /></summary>
-            <div className="topic-menu"><div className="topic-menu-heading"><span className="eyebrow">The atlas index</span><span>12 interactive studies</span></div>{topicGroups}<Link to={`${ROUTES.HOME}#topics`} className="menu-topic topic-menu-library" onClick={closeMenus}>View the complete library →</Link></div>
+            <div className="topic-menu"><div className="topic-menu-heading"><span className="eyebrow">The atlas index</span><span>{lessons.length} interactive studies</span></div>{topicGroups}<Link to={`${ROUTES.HOME}#topics`} className="menu-topic topic-menu-library" onClick={closeMenus}>View the complete library →</Link></div>
           </details>
           {otherLinks.map(({ to, label }) => <NavLink key={to} to={to} className="nav-item">{label}</NavLink>)}
           <ThemeToggle />

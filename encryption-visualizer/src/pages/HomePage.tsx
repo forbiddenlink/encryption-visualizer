@@ -23,9 +23,10 @@ const algorithmCards = [
   { to: ROUTES.PASSWORD_HASHING, title: 'Password Hashing', description: 'Explore salt and work factor, and why password storage needs more than a fast cryptographic hash.', tag: 'passwords', slug: 'password-hashing' },
   { to: ROUTES.TLS, title: 'TLS Handshake', description: 'Follow the handshake that connects key exchange, authentication, and encryption to protect a connection.', tag: 'protocol', slug: 'tls' },
   { to: ROUTES.CRYPTANALYSIS, title: 'Cryptanalysis', description: 'Study frequency analysis, brute force, and padding oracles. Examine what an attacker can learn.', tag: 'attacks', slug: 'cryptanalysis' },
+  { to: ROUTES.POST_QUANTUM, title: 'What Quantum Computers Break', description: 'Apply Shor and Grover to eight algorithms. See which break, which weaken, and which hold.', tag: 'quantum', slug: 'post-quantum' },
 ].sort((a, b) => lessonIndex(a.slug) - lessonIndex(b.slug));
 
-// The lesson catalog owns study order, so the home index and the "Study NN / 12"
+// The lesson catalog owns study order, so the home index and the "Study NN / total"
 // label on each lesson page always show the same number.
 function lessonIndex(slug: string): number {
   return lessons.findIndex((lesson) => lesson.slug === slug);
@@ -46,7 +47,9 @@ export const HomePage = () => {
     if (['aes', 'block-modes', 'padding'].includes(slug)) return 'Symmetric';
     if (['rsa', 'ecc', 'diffie-hellman', 'signatures'].includes(slug)) return 'Asymmetric';
     if (['hashing', 'hmac', 'password-hashing'].includes(slug)) return 'Hashing';
-    return slug === 'tls' ? 'Protocols' : 'Attacks';
+    if (slug === 'tls') return 'Protocols';
+    // cryptanalysis and post-quantum are both threat lessons.
+    return 'Attacks';
   };
   const filteredCards = algorithmCards.filter((card) =>
     (category === 'All' || categoryFor(card.slug) === category) &&
@@ -85,7 +88,7 @@ export const HomePage = () => {
         </div>
         <div className="home-meta eyebrow">
           <span>A notebook you can interact with</span>
-          <span>12 topics / 3 guided paths / At your pace</span>
+          <span>{lessons.length} topics / 3 guided paths / At your pace</span>
         </div>
       </div>
 
@@ -97,7 +100,7 @@ export const HomePage = () => {
           <div>
             <p className="eyebrow mb-3">The algorithm index / 02</p>
             <h2 id="algorithms-heading" className="section-title">Choose your learning path</h2>
-            <p className="mt-3 text-slate-600 dark:text-slate-400">Twelve ways to understand how information is protected. Start anywhere, or follow a guided path.</p>
+            <p className="mt-3 text-slate-600 dark:text-slate-400">{lessons.length} ways to understand how information is protected. Start anywhere, or follow a guided path.</p>
           </div>
           <Link to={ROUTES.COMPARE} className="btn-secondary text-sm">Compare algorithms <GitCompare className="w-4 h-4" aria-hidden="true" /></Link>
         </div>

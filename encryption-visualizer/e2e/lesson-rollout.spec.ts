@@ -3,7 +3,7 @@ import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
 const screenshotDir = path.resolve('..', 'design-research', 'screenshots', 'states');
-const actions: Record<string, string> = { aes: 'Start Encryption Visualization', rsa: 'Generate RSA Key Pair', ecc: 'Tiny (p=23)', 'block-modes': 'Encrypt with ECB', 'diffie-hellman': 'Start Key Exchange', hashing: 'Hash It!', hmac: 'Compute HMAC', signatures: 'Generate Keys & Sign', padding: 'Apply Padding', 'password-hashing': 'Hash Password', tls: 'Start Handshake', cryptanalysis: 'Brute Force' };
+const actions: Record<string, string> = { aes: 'Start Encryption Visualization', rsa: 'Generate RSA Key Pair', ecc: 'Tiny (p=23)', 'block-modes': 'Encrypt with ECB', 'diffie-hellman': 'Start Key Exchange', hashing: 'Hash It!', hmac: 'Compute HMAC', signatures: 'Generate Keys & Sign', padding: 'Apply Padding', 'password-hashing': 'Hash Password', tls: 'Start Handshake', cryptanalysis: 'Brute Force', 'post-quantum': 'Start Quantum Triage' };
 
 async function capture(page: Page, slug: string, state: string, width: number): Promise<void> {
   await mkdir(screenshotDir, { recursive: true });

@@ -19,6 +19,7 @@ const LESSON_DESCRIPTIONS: Record<string, string> = {
   signatures: 'Sign and verify messages with digital signatures and see how tampering with a single bit breaks verification.',
   tls: 'Follow a TLS handshake message by message: hello, key exchange, certificates and the switch to encrypted traffic.',
   cryptanalysis: 'Break classical ciphers with frequency analysis and other attacks to see why weak encryption fails.',
+  'post-quantum': 'See which algorithms Shor and Grover break, weaken, or leave alone, and which NIST standards replace them.',
   ecc: 'Explore elliptic curve cryptography with point addition and scalar multiplication on an interactive curve.',
   'password-hashing': 'Compare bcrypt, scrypt and Argon2 password hashing and see how cost factors slow down attackers.',
   hmac: 'Build an HMAC from a hash function and a secret key, and see how it authenticates a message.',

@@ -1,4 +1,5 @@
 import { GraduationCap, Code, Mail } from 'lucide-react';
+import { lessons } from '@/data/lessonCatalog';
 import { AtlasInsignia, CryptographicPillarsSchematic } from '@/components/educational/AboutSchematics';
 
 const GithubIcon = ({ className }: { className?: string }) => (
@@ -43,7 +44,7 @@ export const AboutPage = () => {
           <h2 className="section-title text-2xl">What We Cover</h2>
         </div>
         <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-          The atlas spans twelve interactive studies grouped into the foundational disciplines of cryptography, from low-level byte substitutions to full transport security handshakes.
+          The atlas spans {lessons.length} interactive studies grouped into the foundational disciplines of cryptography, from low-level byte substitutions to full transport security handshakes.
         </p>
         <CryptographicPillarsSchematic />
       </section>

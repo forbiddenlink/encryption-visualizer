@@ -27,6 +27,7 @@ CryptoViz is for students and developers who want to see how AES, RSA, hashing, 
 
 - [TLS handshake](https://encryption-visualizer-zeta.vercel.app/tls): negotiation, key exchange, certificate checks, and session keys.
 - [Cryptanalysis](https://encryption-visualizer-zeta.vercel.app/cryptanalysis): frequency analysis and brute force against simple historical ciphers.
+- [What quantum computers break](https://encryption-visualizer-zeta.vercel.app/post-quantum): which algorithms Shor and Grover break or weaken, and the NIST standards that replace them.
 
 ## Reference and learning
 

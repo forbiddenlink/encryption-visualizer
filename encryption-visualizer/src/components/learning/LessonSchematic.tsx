@@ -13,6 +13,7 @@ const captions: Record<string, string> = {
   hmac: 'A keyed inner hash feeds a keyed outer hash.',
   'password-hashing': 'Salt separates inputs. Repeated work raises the cost.',
   cryptanalysis: 'Patterns in ciphertext can reveal structure.',
+  'post-quantum': 'Shor breaks public-key math. Grover only halves key bits.',
 };
 
 /** Static conceptual plates; all experimental values live in the lesson below. */
@@ -291,6 +292,34 @@ export const LessonSchematic = ({ slug }: { slug: string }) => {
           <text x="171" y="158" textAnchor="middle">
             encrypted application data
           </text>
+        </>
+      );
+      break;
+    case 'post-quantum':
+      drawing = (
+        <>
+          <text x="25" y="28">
+            Bits of security: outline before, solid after
+          </text>
+          <path d="M25 38V133H311" />
+          {[
+            { label: 'RSA', before: 37, after: 0, name: 'Shor' },
+            { label: 'AES-128', before: 42, after: 21, name: 'Grover' },
+            { label: 'AES-256', before: 85, after: 42, name: 'Grover' },
+          ].map((bar, i) => (
+            <g key={bar.label}>
+              <rect x={55 + i * 90} y={133 - bar.before} width="40" height={bar.before} />
+              {bar.after > 0 && (
+                <rect className="plate-accent" x={55 + i * 90} y={133 - bar.after} width="40" height={bar.after} />
+              )}
+              <text x={75 + i * 90} y="150" textAnchor="middle">
+                {bar.label}
+              </text>
+              <text x={75 + i * 90} y={125 - bar.before} textAnchor="middle" className="plate-emphasis">
+                {bar.name}
+              </text>
+            </g>
+          ))}
         </>
       );
       break;

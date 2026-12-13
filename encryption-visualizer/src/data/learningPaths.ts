@@ -153,6 +153,14 @@ export const learningPaths: LearningPath[] = [
         description:
           'Explore keyed hashing for message authentication and integrity verification.',
       },
+      {
+        id: 'adv-post-quantum',
+        title: 'What Quantum Computers Break',
+        algorithmPage: ROUTES.POST_QUANTUM,
+        prerequisites: ['adv-ecc'],
+        description:
+          'See which algorithms Shor and Grover break or weaken, and which standards replace them.',
+      },
     ],
   },
 ];

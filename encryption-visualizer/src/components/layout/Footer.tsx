@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { ROUTES } from '@/router/routes';
+import { lessons } from '@/data/lessonCatalog';
 
 export const Footer = () => (
   <footer className="site-footer">
@@ -27,7 +28,7 @@ export const Footer = () => (
     </div>
     <div className="footer-colophon">
       <span>An open-source guide to cryptography</span>
-      <span>12 studies · 3 guided paths · Countless discoveries</span>
+      <span>{lessons.length} studies · 3 guided paths · Countless discoveries</span>
     </div>
   </footer>
 );
