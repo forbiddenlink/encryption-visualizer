@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ROUTES } from '@/router/routes';
 import { lessons } from '@/data/lessonCatalog';
 import { learningPaths } from '@/data/learningPaths';
-import { SCENE_LOCKS, SCENE_STEPS, locksThroughStep } from './whyScene';
+import { LOCK_FAILURES, SCENE_LOCKS, SCENE_STEPS, locksThroughStep, removalAnnouncement, sceneState } from './whyScene';
 
 const knownRoutes = new Set<string>(Object.values(ROUTES));
 
@@ -63,5 +63,53 @@ describe('Study 00 scene data', () => {
     const beginner = learningPaths.find((p) => p.difficulty === 'beginner')!;
     expect(beginner.orientation?.to).toBe(ROUTES.WHY);
     expect(beginner.modules.some((m) => m.algorithmPage === ROUTES.WHY)).toBe(false);
+  });
+});
+
+describe('Study 00 "what breaks" mapping', () => {
+  it('gives every lock a plain consequence and a lesson that explains the fix', () => {
+    for (const lock of SCENE_LOCKS) {
+      const failure = LOCK_FAILURES[lock.id];
+      expect(failure, lock.id).toBeDefined();
+      expect(failure.headline.length).toBeGreaterThan(0);
+      expect(failure.text.length).toBeGreaterThan(40);
+      expect(failure.text).not.toMatch(/[–—]/);
+      expect(failure.headline).not.toMatch(/[–—]/);
+      expect(knownRoutes.has(failure.fix.to), `${lock.id} -> ${failure.fix.to}`).toBe(true);
+      expect(failure.fix.to).not.toBe(ROUTES.WHY);
+      expect(failure.fix.label).not.toMatch(/[–—]/);
+      expect(removalAnnouncement(lock.id)).toContain(failure.text);
+    }
+  });
+
+  it('shows plaintext early, a handshake in the middle and ciphertext once encryption is on', () => {
+    expect(sceneState(0, []).wire).toBe('plain');
+    expect(sceneState(1, []).wire).toBe('handshake');
+    expect(sceneState(2, []).wire).toBe('cipher');
+    expect(sceneState(6, []).wire).toBe('cipher');
+    expect(sceneState(6, []).on).toHaveLength(5);
+  });
+
+  it('turns each removed lock into the matching failure', () => {
+    expect(sceneState(6, ['key-exchange']).wire).toBe('plain');
+    expect(sceneState(6, ['encrypted-data']).wire).toBe('plain');
+    expect(sceneState(6, ['certificate']).wire).toBe('impostor');
+    expect(sceneState(6, ['salted-hash']).passwordsLeak).toBe(true);
+    expect(sceneState(6, ['salted-hash']).wire).toBe('cipher');
+    expect(sceneState(6, ['signed-update']).updateTampered).toBe(true);
+    expect(sceneState(6, []).passwordsLeak).toBe(false);
+    expect(sceneState(6, []).updateTampered).toBe(false);
+  });
+
+  it('lets several locks be off at once and drops them from the count', () => {
+    const state = sceneState(6, ['certificate', 'salted-hash']);
+    expect(state.on).toEqual(['key-exchange', 'encrypted-data', 'signed-update']);
+    expect(state.wire).toBe('impostor');
+    expect(state.passwordsLeak).toBe(true);
+  });
+
+  it('ignores removals for locks that are not on yet', () => {
+    expect(sceneState(0, ['certificate']).on).toEqual([]);
+    expect(sceneState(0, ['certificate']).wire).toBe('plain');
   });
 });
