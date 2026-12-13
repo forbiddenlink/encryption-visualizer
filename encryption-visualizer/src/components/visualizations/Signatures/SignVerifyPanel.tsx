@@ -187,6 +187,7 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
 
             {generatedSignature !== null && (
               <ForgeryHunt
+                key={`${signMessage_input}|${generatedSignature}|${keyPair.publicKey.n}`}
                 message={signMessage_input}
                 signature={generatedSignature}
                 publicKey={keyPair.publicKey}
