@@ -315,7 +315,7 @@ export const EveView = ({
                       <ValueText key={mode} item={item} mode={mode} animate={animateChurn} />
                     )}
                   </span>
-                  {result && <span className="eve-verdict">{isMiss ? 'Missed' : 'Correct'}</span>}
+                  {result && <span className="eve-verdict" data-miss={isMiss}>{isMiss ? 'Missed' : 'Correct'}</span>}
                 </button>
                 {expanded && (
                   <p id={noteId} className="eve-note">
