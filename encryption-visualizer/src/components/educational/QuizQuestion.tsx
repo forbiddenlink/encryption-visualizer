@@ -14,16 +14,16 @@ interface QuizQuestionProps {
 
 const DIFFICULTY_STYLES: Record<QuizQuestionType['difficulty'], { badge: string; dot: string }> = {
     beginner: {
-        badge: 'border-green-500/30 text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-500/10',
-        dot: 'bg-green-500',
+        badge: 'border-[var(--success)]/30 text-[var(--success)] bg-[var(--success)]/10',
+        dot: 'bg-[var(--success)]',
     },
     intermediate: {
-        badge: 'border-yellow-500/30 text-yellow-600 dark:text-yellow-400 bg-yellow-100 dark:bg-yellow-500/10',
-        dot: 'bg-yellow-500',
+        badge: 'border-[var(--warn)]/30 text-[var(--warn)] bg-[var(--warn)]/10',
+        dot: 'bg-[var(--warn)]',
     },
     advanced: {
-        badge: 'border-red-500/30 text-red-600 dark:text-red-400 bg-red-100 dark:bg-red-500/10',
-        dot: 'bg-red-500',
+        badge: 'border-[var(--danger)]/30 text-[var(--danger)] bg-[var(--danger)]/10',
+        dot: 'bg-[var(--danger)]',
     },
 };
 
@@ -49,9 +49,9 @@ export const QuizQuestion: React.FC<QuizQuestionProps> = ({
                                     key={i}
                                     className={`h-1.5 rounded-full transition-all duration-300 ${
                                         i < currentIndex
-                                            ? 'w-4 bg-purple-500 dark:bg-purple-400'
+                                            ? 'w-4 bg-[var(--accent)]'
                                             : i === currentIndex
-                                              ? 'w-6 bg-purple-600 dark:bg-purple-300'
+                                              ? 'w-6 bg-[var(--accent)]'
                                               : 'w-4 bg-slate-200 dark:bg-slate-700'
                                     }`}
                                 />
@@ -62,8 +62,8 @@ export const QuizQuestion: React.FC<QuizQuestionProps> = ({
             )}
 
             <div className="flex items-start gap-3">
-                <div className="p-2 bg-purple-100 dark:bg-purple-500/20 rounded-lg flex-shrink-0">
-                    <HelpCircle className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+                <div className="p-2 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 rounded-lg flex-shrink-0">
+                    <HelpCircle className="w-5 h-5 text-[var(--accent)]" />
                 </div>
                 <div>
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white">{question.question}</h3>
@@ -86,21 +86,21 @@ export const QuizQuestion: React.FC<QuizQuestionProps> = ({
 
                     if (showResult) {
                         if (isCorrect) {
-                            borderColor = 'border-green-500';
-                            bgColor = 'bg-green-100 dark:bg-green-500/20';
-                            textColor = 'text-green-700 dark:text-green-300';
+                            borderColor = 'border-[var(--success)]/50';
+                            bgColor = 'bg-[var(--success)]/10 dark:bg-[var(--success)]/15';
+                            textColor = 'text-[var(--success)]';
                         } else if (isSelected && !isCorrect) {
-                            borderColor = 'border-red-500';
-                            bgColor = 'bg-red-100 dark:bg-red-500/20';
-                            textColor = 'text-red-700 dark:text-red-300';
+                            borderColor = 'border-[var(--danger)]/50';
+                            bgColor = 'bg-[var(--danger)]/10 dark:bg-[var(--danger)]/15';
+                            textColor = 'text-[var(--danger)]';
                         } else {
                             bgColor = 'bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5/50';
                             textColor = 'text-slate-400 dark:text-slate-500';
                         }
                     } else if (isSelected) {
-                        borderColor = 'border-purple-500';
-                        bgColor = 'bg-purple-100 dark:bg-purple-500/20';
-                        textColor = 'text-purple-700 dark:text-purple-300';
+                        borderColor = 'border-[var(--accent)]';
+                        bgColor = 'bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15';
+                        textColor = 'text-[var(--accent)]';
                     }
 
                     return (
@@ -112,10 +112,10 @@ export const QuizQuestion: React.FC<QuizQuestionProps> = ({
                         >
                             <span className={`text-sm ${textColor} font-medium`}>{option}</span>
                             {showResult && isCorrect && (
-                                <CheckCircle className="w-5 h-5 text-green-500 dark:text-green-400" />
+                                <CheckCircle className="w-5 h-5 text-[var(--success)]" />
                             )}
                             {showResult && isSelected && !isCorrect && (
-                                <XCircle className="w-5 h-5 text-red-500 dark:text-red-400" />
+                                <XCircle className="w-5 h-5 text-[var(--danger)]" />
                             )}
                         </button>
                     );
@@ -127,19 +127,19 @@ export const QuizQuestion: React.FC<QuizQuestionProps> = ({
                     initial={{ opacity: 0, height: 0, scale: 0.95 }}
                     animate={{ opacity: 1, height: 'auto', scale: 1 }}
                     transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className={`p-3 rounded-xl border ${selectedOption === question.correct ? 'border-green-500/30 bg-green-100 dark:bg-green-500/10' : 'border-red-500/30 bg-red-100 dark:bg-red-500/10'
+                    className={`p-3 rounded-xl border ${selectedOption === question.correct ? 'border-[var(--success)]/30 bg-[var(--success)]/10' : 'border-[var(--danger)]/30 bg-[var(--danger)]/10'
                         }`}
                 >
                     <div className="flex items-start gap-2">
                         <div className="mt-0.5">
                             {selectedOption === question.correct ? (
-                                <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-400" />
+                                <CheckCircle className="w-4 h-4 text-[var(--success)]" />
                             ) : (
-                                <XCircle className="w-4 h-4 text-red-600 dark:text-red-400" />
+                                <XCircle className="w-4 h-4 text-[var(--danger)]" />
                             )}
                         </div>
                         <div>
-                            <p className={`text-sm font-bold ${selectedOption === question.correct ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
+                            <p className={`text-sm font-bold ${selectedOption === question.correct ? 'text-[var(--success)]' : 'text-[var(--danger)]'
                                 } mb-1`}>
                                 {selectedOption === question.correct ? 'Correct!' : 'Incorrect'}
                             </p>

@@ -53,14 +53,14 @@ export const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
           strokeDasharray={circumference}
           strokeDashoffset={offset}
           strokeLinecap="round"
-          className={isComplete ? 'text-emerald-500' : 'text-cyber-blue'}
+          className={isComplete ? 'text-[var(--success)]' : 'text-cyber-blue'}
           style={{ transition: 'stroke-dashoffset 0.5s ease-in-out' }}
         />
       </svg>
       {showLabel && (
         <div className="absolute inset-0 flex items-center justify-center">
           {isComplete ? (
-            <CheckCircle className="w-4 h-4 text-emerald-500" />
+            <CheckCircle className="w-4 h-4 text-[var(--success)]" />
           ) : (
             <span className={`font-bold ${config.text} text-slate-700 dark:text-slate-300`}>
               {percentage}%
@@ -86,9 +86,9 @@ export const CompletionBadge: React.FC<CompletionBadgeProps> = ({
   return (
     <div className="absolute top-3 right-3 flex flex-col items-end gap-1">
       {isComplete && (
-        <div className="flex items-center gap-1 px-2 py-1 bg-emerald-500/10 border border-emerald-500/30 rounded-full">
-          <CheckCircle className="w-3 h-3 text-emerald-500" />
-          <span className="text-[10px] font-semibold text-emerald-500">Completed</span>
+        <div className="flex items-center gap-1 px-2 py-1 bg-[var(--success)]/10 border border-[var(--success)]/30 rounded-full">
+          <CheckCircle className="w-3 h-3 text-[var(--success)]" />
+          <span className="text-[10px] font-semibold text-[var(--success)]">Completed</span>
         </div>
       )}
       {quizScore && (
