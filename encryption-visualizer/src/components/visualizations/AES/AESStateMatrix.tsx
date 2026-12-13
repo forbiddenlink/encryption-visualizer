@@ -86,10 +86,10 @@ export const AESStateMatrix: React.FC<AESStateMatrixProps> = ({
                   >
                     {/* Byte value */}
                     <div className="relative z-10 text-center">
-                      <div className={`text-sm sm:text-base font-mono tracking-wider ${highlighted ? 'text-white' : 'text-blue-600 dark:text-blue-300'}`}>
+                      <div className={`text-sm sm:text-base font-mono tracking-wider ${highlighted ? 'text-white' : 'text-[var(--accent)]'}`}>
                         {toHex(byte)}
                       </div>
-                      <div className={`text-[9px] sm:text-[10px] mt-0.5 ${highlighted ? 'text-blue-100' : 'text-slate-500 dark:text-slate-400'}`}>
+                      <div className={`text-[9px] sm:text-[10px] mt-0.5 ${highlighted ? 'text-[var(--accent)]' : 'text-slate-500 dark:text-slate-400'}`}>
                         {byte}
                       </div>
                     </div>
@@ -107,8 +107,8 @@ export const AESStateMatrix: React.FC<AESStateMatrixProps> = ({
                     >
                       <div className="space-y-1.5">
                         <div className="flex items-center gap-1.5 pb-1.5 border-b border-slate-700">
-                          <Info className="w-3 h-3 text-blue-400" />
-                          <span className="font-semibold text-blue-400">Byte Info</span>
+                          <Info className="w-3 h-3 text-[var(--accent)]" />
+                          <span className="font-semibold text-[var(--accent)]">Byte Info</span>
                         </div>
                         <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[11px]">
                           <span className="text-slate-400">Position:</span>
@@ -139,7 +139,7 @@ export const AESStateMatrix: React.FC<AESStateMatrixProps> = ({
         {/* Matrix info footer */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-2 text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-mono">
-            <div className="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
+            <div className="w-1.5 h-1.5 bg-[var(--accent)] rounded-full"></div>
             <span className="font-medium">4×4 State Matrix</span>
           </div>
           <div className="hidden sm:block w-px h-3 bg-slate-200 dark:bg-slate-700"></div>
