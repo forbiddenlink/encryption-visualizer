@@ -28,8 +28,8 @@ const HMACVisualizer: React.FC<{ steps: HMACStep[]; currentStep: number }> = ({ 
   if (steps.length === 0) {
     return (
       <div className="glass-card p-8 text-center">
-        <div className="inline-block p-4 bg-teal-100 dark:bg-teal-500/20 rounded-2xl mb-4">
-          <Shield className="w-12 h-12 text-teal-600 dark:text-teal-400" />
+        <div className="inline-block p-4 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 rounded-2xl mb-4">
+          <Shield className="w-12 h-12 text-[var(--accent)]" />
         </div>
         <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Ready to Compute HMAC</h3>
         <p className="text-slate-600 dark:text-slate-400">
@@ -43,12 +43,12 @@ const HMACVisualizer: React.FC<{ steps: HMACStep[]; currentStep: number }> = ({ 
 
   const getStepColor = (type: HMACStep['type']) => {
     switch (type) {
-      case 'input': return { bg: 'from-blue-600 to-indigo-500', text: 'text-blue-400', border: 'border-blue-500/30' };
-      case 'key-padding': return { bg: 'from-violet-600 to-purple-500', text: 'text-violet-400', border: 'border-violet-500/30' };
-      case 'inner-hash': return { bg: 'from-teal-600 to-emerald-500', text: 'text-teal-400', border: 'border-teal-500/30' };
-      case 'outer-hash': return { bg: 'from-amber-600 to-orange-500', text: 'text-amber-400', border: 'border-amber-500/30' };
-      case 'output': return { bg: 'from-green-600 to-emerald-500', text: 'text-green-400', border: 'border-green-500/30' };
-      case 'verify': return { bg: 'from-indigo-600 to-blue-500', text: 'text-indigo-400', border: 'border-indigo-500/30' };
+      case 'input': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'key-padding': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'inner-hash': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'outer-hash': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'output': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'verify': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
       default: return { bg: 'from-gray-600 to-gray-500', text: 'text-gray-400', border: 'border-gray-500/30' };
     }
   };
@@ -97,22 +97,22 @@ const HMACVisualizer: React.FC<{ steps: HMACStep[]; currentStep: number }> = ({ 
             HMAC Construction
           </h4>
           <div className="flex flex-col gap-3">
-            <div className={`p-3 rounded-xl border-2 ${step.type === 'inner-hash' ? 'border-teal-500/50 bg-teal-50 dark:bg-teal-500/10' : 'border-slate-200 dark:border-slate-700'}`}>
-              <div className="text-xs font-bold text-teal-600 dark:text-teal-400 mb-1">PASS 1: Inner Hash</div>
+            <div className={`p-3 rounded-xl border-2 ${step.type === 'inner-hash' ? 'border-[var(--accent)]/50 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/10' : 'border-slate-200 dark:border-slate-700'}`}>
+              <div className="text-xs font-bold text-[var(--accent)] mb-1">PASS 1: Inner Hash</div>
               <p className="text-xs font-mono text-slate-600 dark:text-slate-400">H( (Key XOR ipad) || message )</p>
             </div>
             <div className="flex justify-center">
               <ArrowRight className="w-4 h-4 text-slate-400 rotate-90" />
             </div>
-            <div className={`p-3 rounded-xl border-2 ${step.type === 'outer-hash' ? 'border-amber-500/50 bg-amber-50 dark:bg-amber-500/10' : 'border-slate-200 dark:border-slate-700'}`}>
-              <div className="text-xs font-bold text-amber-600 dark:text-amber-400 mb-1">PASS 2: Outer Hash</div>
+            <div className={`p-3 rounded-xl border-2 ${step.type === 'outer-hash' ? 'border-[var(--accent)]/50 bg-[var(--accent)]/10' : 'border-slate-200 dark:border-slate-700'}`}>
+              <div className="text-xs font-bold text-[var(--accent)] mb-1">PASS 2: Outer Hash</div>
               <p className="text-xs font-mono text-slate-600 dark:text-slate-400">H( (Key XOR opad) || inner_hash )</p>
             </div>
             <div className="flex justify-center">
               <ArrowRight className="w-4 h-4 text-slate-400 rotate-90" />
             </div>
-            <div className={`p-3 rounded-xl border-2 ${step.type === 'output' ? 'border-green-500/50 bg-green-50 dark:bg-green-500/10' : 'border-slate-200 dark:border-slate-700'}`}>
-              <div className="text-xs font-bold text-green-600 dark:text-green-400 mb-1">HMAC Output</div>
+            <div className={`p-3 rounded-xl border-2 ${step.type === 'output' ? 'border-[var(--accent)]/50 bg-[var(--accent)]/10' : 'border-slate-200 dark:border-slate-700'}`}>
+              <div className="text-xs font-bold text-[var(--accent)] mb-1">HMAC Output</div>
               <p className="text-xs font-mono text-slate-600 dark:text-slate-400">Final authentication tag</p>
             </div>
           </div>
@@ -200,7 +200,7 @@ export const HMACPage = () => {
                     type="text"
                     value={key}
                     onChange={(e) => setKey(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                     placeholder="Enter secret key..."
                   />
                 </div>
@@ -209,14 +209,14 @@ export const HMACPage = () => {
                   <textarea id="hmac-field-2"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full h-20 bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm font-mono text-slate-800 dark:text-slate-200 resize-none focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full h-20 bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm font-mono text-slate-800 dark:text-slate-200 resize-none focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                     placeholder="Enter message to authenticate..."
                   />
                 </div>
                 <button
                   onClick={handleCompute}
                   disabled={!key || !message}
-                  className="px-6 py-3 bg-teal-600 rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                  className="px-6 py-3 bg-[var(--action)] rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                 >
                   <Shield className="w-5 h-5" />
                   Compute HMAC
@@ -229,7 +229,7 @@ export const HMACPage = () => {
               <div className="glass-card p-4 sm:p-6 space-y-4 sm:space-y-6">
                 <div className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-teal-600 transition-all duration-300"
+                    className="h-full bg-[var(--accent)] transition-all duration-300"
                     style={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
                   />
                 </div>
@@ -241,7 +241,7 @@ export const HMACPage = () => {
                       aria-label="Reset visualization"
                       className="p-2 sm:p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 hover:scale-110 active:scale-95"
                     >
-                      <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-teal-600 dark:text-teal-400" />
+                      <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--accent)]" />
                     </button>
 
                     <button
@@ -255,7 +255,7 @@ export const HMACPage = () => {
 
                     <button
                       onClick={isPlaying ? pause : play}
-                      className="px-6 sm:px-8 py-3 sm:py-4 bg-teal-600 rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all"
+                      className="px-6 sm:px-8 py-3 sm:py-4 bg-[var(--action)] rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all"
                     >
                       {isPlaying ? 'Pause' : 'Play'}
                     </button>
@@ -279,7 +279,7 @@ export const HMACPage = () => {
                           onClick={() => setSpeed(s)}
                           className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-bold transition-all ${
                             speed === s
-                              ? 'bg-teal-600 text-white'
+                              ? 'bg-[var(--action)] text-white'
                               : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
                           }`}
                         >
@@ -311,8 +311,8 @@ export const HMACPage = () => {
               onToggle={() => toggleSection('whatIsHmac')}
             >
               <div className="flex items-start gap-3">
-                <div className="p-2 bg-teal-100 dark:bg-teal-500/20 rounded-lg">
-                  <Info className="w-5 h-5 text-teal-600 dark:text-teal-400" />
+                <div className="p-2 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 rounded-lg">
+                  <Info className="w-5 h-5 text-[var(--accent)]" />
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {hmacEducationalContent.whatIsHmac.content}
@@ -385,8 +385,8 @@ export const HMACPage = () => {
                   const Icon = iconMap[example.icon] || Globe;
                   return (
                     <div key={idx} className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl flex items-center gap-3">
-                      <div className="p-2 bg-teal-100 dark:bg-teal-500/20 rounded-lg flex-shrink-0">
-                        <Icon className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+                      <div className="p-2 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 rounded-lg flex-shrink-0">
+                        <Icon className="w-4 h-4 text-[var(--accent)]" />
                       </div>
                       <div>
                         <h4 className="text-xs font-bold text-slate-900 dark:text-white mb-0.5">{example.name}</h4>
@@ -408,13 +408,13 @@ export const HMACPage = () => {
                 {hmacEducationalContent.commonMistakes.mistakes.map((mistake, idx) => (
                   <div key={idx} className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl">
                     <div className="flex items-center gap-2 mb-2">
-                      <XCircle className="w-4 h-4 text-red-500 dark:text-red-400 flex-shrink-0" />
+                      <XCircle className="w-4 h-4 text-[var(--danger)] flex-shrink-0" />
                       <h4 className="font-bold text-slate-900 dark:text-white text-sm">{mistake.mistake}</h4>
                     </div>
-                    <p className="text-xs text-red-600 dark:text-red-400 mb-1">{mistake.why}</p>
+                    <p className="text-xs text-[var(--danger)] mb-1">{mistake.why}</p>
                     <div className="flex items-start gap-1.5 mt-2">
-                      <Lightbulb className="w-3 h-3 text-green-500 dark:text-green-400 flex-shrink-0 mt-0.5" />
-                      <p className="text-xs text-green-600 dark:text-green-400">{mistake.solution}</p>
+                      <Lightbulb className="w-3 h-3 text-[var(--success)] flex-shrink-0 mt-0.5" />
+                      <p className="text-xs text-[var(--success)]">{mistake.solution}</p>
                     </div>
                   </div>
                 ))}
@@ -437,10 +437,10 @@ export const HMACPage = () => {
                     className="block bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-cyber-surface transition-colors group"
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] font-semibold text-teal-600 dark:text-teal-400 uppercase tracking-wider">
+                      <span className="text-[10px] font-semibold text-[var(--accent)] uppercase tracking-wider">
                         {resource.type}
                       </span>
-                      <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-teal-500 transition-colors" />
+                      <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[var(--accent)] transition-colors" />
                     </div>
                     <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-0.5">{resource.name}</h4>
                     <p className="text-xs text-slate-500 dark:text-slate-400">{resource.description}</p>

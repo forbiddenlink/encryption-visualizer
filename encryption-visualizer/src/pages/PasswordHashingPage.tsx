@@ -27,8 +27,8 @@ const PasswordHashVisualizer: React.FC<{ steps: PasswordHashStep[]; currentStep:
   if (steps.length === 0) {
     return (
       <div className="glass-card p-8 text-center">
-        <div className="inline-block p-4 bg-rose-100 dark:bg-rose-500/20 rounded-2xl mb-4">
-          <Lock className="w-12 h-12 text-rose-600 dark:text-rose-400" />
+        <div className="inline-block p-4 bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 rounded-2xl mb-4">
+          <Lock className="w-12 h-12 text-[var(--accent)]" />
         </div>
         <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Ready to Hash</h3>
         <p className="text-slate-600 dark:text-slate-400">
@@ -42,13 +42,13 @@ const PasswordHashVisualizer: React.FC<{ steps: PasswordHashStep[]; currentStep:
 
   const getStepColor = (type: PasswordHashStep['type']) => {
     switch (type) {
-      case 'input': return { bg: 'from-blue-600 to-indigo-500', text: 'text-blue-400', border: 'border-blue-500/30' };
-      case 'generate-salt': return { bg: 'from-amber-600 to-orange-500', text: 'text-amber-400', border: 'border-amber-500/30' };
-      case 'combine': return { bg: 'from-violet-600 to-purple-500', text: 'text-violet-400', border: 'border-violet-500/30' };
-      case 'iterate': return { bg: 'from-red-600 to-pink-500', text: 'text-red-400', border: 'border-red-500/30' };
-      case 'stretch': return { bg: 'from-rose-600 to-red-500', text: 'text-rose-400', border: 'border-rose-500/30' };
-      case 'output': return { bg: 'from-green-600 to-emerald-500', text: 'text-green-400', border: 'border-green-500/30' };
-      case 'verify': return { bg: 'from-indigo-600 to-blue-500', text: 'text-indigo-400', border: 'border-indigo-500/30' };
+      case 'input': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'generate-salt': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'combine': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'iterate': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'stretch': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'output': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'verify': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
       default: return { bg: 'from-gray-600 to-gray-500', text: 'text-gray-400', border: 'border-gray-500/30' };
     }
   };
@@ -100,7 +100,7 @@ const PasswordHashVisualizer: React.FC<{ steps: PasswordHashStep[]; currentStep:
           <div className="space-y-2">
             <div className="w-full h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
               <m.div
-                className="h-full bg-gradient-to-r from-rose-600 to-red-500 rounded-full"
+                className="h-full bg-gradient-to-r from-[var(--action)] to-[var(--action-hover)] rounded-full"
                 initial={{ width: 0 }}
                 animate={{ width: `${Math.min((step.iteration / step.totalIterations) * 100, 100)}%` }}
                 transition={{ duration: 0.5 }}
@@ -115,15 +115,15 @@ const PasswordHashVisualizer: React.FC<{ steps: PasswordHashStep[]; currentStep:
           {/* Time comparison */}
           {step.type === 'iterate' && (
             <div className="grid grid-cols-2 gap-3 mt-4">
-              <div className="p-3 rounded-xl border-2 border-red-500/30 bg-red-50 dark:bg-red-500/10">
-                <div className="text-[10px] font-bold text-red-600 dark:text-red-400 mb-1">FAST HASH (SHA-256)</div>
-                <div className="text-sm font-mono font-bold text-red-500">~1 nanosecond</div>
-                <div className="text-[10px] text-red-500/70">10 billion/sec on GPU</div>
+              <div className="p-3 rounded-xl border-2 border-[var(--danger)]/30 bg-[var(--danger)]/10">
+                <div className="text-[10px] font-bold text-[var(--danger)] mb-1">FAST HASH (SHA-256)</div>
+                <div className="text-sm font-mono font-bold text-[var(--danger)]">~1 nanosecond</div>
+                <div className="text-[10px] text-[var(--danger)]">10 billion/sec on GPU</div>
               </div>
-              <div className="p-3 rounded-xl border-2 border-green-500/30 bg-green-50 dark:bg-green-500/10">
-                <div className="text-[10px] font-bold text-green-600 dark:text-green-400 mb-1">SLOW HASH (bcrypt)</div>
-                <div className="text-sm font-mono font-bold text-green-500">~100 milliseconds</div>
-                <div className="text-[10px] text-green-500/70">~10/sec on GPU</div>
+              <div className="p-3 rounded-xl border-2 border-[var(--success)]/30 bg-[var(--success)]/10">
+                <div className="text-[10px] font-bold text-[var(--success)] mb-1">SLOW HASH (bcrypt)</div>
+                <div className="text-sm font-mono font-bold text-[var(--success)]">~100 milliseconds</div>
+                <div className="text-[10px] text-[var(--success)]">~10/sec on GPU</div>
               </div>
             </div>
           )}
@@ -211,7 +211,7 @@ export const PasswordHashingPage = () => {
                     type="text"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                    className="w-full bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                     placeholder="Enter a password..."
                   />
                 </div>
@@ -237,7 +237,7 @@ export const PasswordHashingPage = () => {
                 <button
                   onClick={handleHash}
                   disabled={!password}
-                  className="px-6 py-3 bg-rose-600 rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                  className="px-6 py-3 bg-[var(--action)] rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                 >
                   <Lock className="w-5 h-5" />
                   Hash Password
@@ -250,7 +250,7 @@ export const PasswordHashingPage = () => {
               <div className="glass-card p-4 sm:p-6 space-y-4 sm:space-y-6">
                 <div className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-rose-600 transition-all duration-300"
+                    className="h-full bg-[var(--accent)] transition-all duration-300"
                     style={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
                   />
                 </div>
@@ -262,7 +262,7 @@ export const PasswordHashingPage = () => {
                       aria-label="Reset visualization"
                       className="p-2 sm:p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 hover:scale-110 active:scale-95"
                     >
-                      <Lock className="w-4 h-4 sm:w-5 sm:h-5 text-rose-600 dark:text-rose-400" />
+                      <Lock className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--accent)]" />
                     </button>
 
                     <button
@@ -276,7 +276,7 @@ export const PasswordHashingPage = () => {
 
                     <button
                       onClick={isPlaying ? pause : play}
-                      className="px-6 sm:px-8 py-3 sm:py-4 bg-rose-600 rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all"
+                      className="px-6 sm:px-8 py-3 sm:py-4 bg-[var(--action)] rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all"
                     >
                       {isPlaying ? 'Pause' : 'Play'}
                     </button>
@@ -300,7 +300,7 @@ export const PasswordHashingPage = () => {
                           onClick={() => setSpeed(s)}
                           className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-bold transition-all ${
                             speed === s
-                              ? 'bg-rose-600 text-white'
+                              ? 'bg-[var(--action)] text-white'
                               : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
                           }`}
                         >
@@ -335,8 +335,8 @@ export const PasswordHashingPage = () => {
               onToggle={() => toggleSection('whyNotSha256')}
             >
               <div className="flex items-start gap-3">
-                <div className="p-2 bg-rose-100 dark:bg-rose-500/20 rounded-lg">
-                  <Info className="w-5 h-5 text-rose-600 dark:text-rose-400" />
+                <div className="p-2 bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 rounded-lg">
+                  <Info className="w-5 h-5 text-[var(--accent)]" />
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {passwordHashingEducationalContent.whyNotSha256.content}
@@ -428,8 +428,8 @@ export const PasswordHashingPage = () => {
                   const Icon = iconMap[example.icon] || Globe;
                   return (
                     <div key={idx} className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl flex items-center gap-3">
-                      <div className="p-2 bg-rose-100 dark:bg-rose-500/20 rounded-lg flex-shrink-0">
-                        <Icon className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+                      <div className="p-2 bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 rounded-lg flex-shrink-0">
+                        <Icon className="w-4 h-4 text-[var(--accent)]" />
                       </div>
                       <div>
                         <h4 className="text-xs font-bold text-slate-900 dark:text-white mb-0.5">{example.name}</h4>
@@ -451,13 +451,13 @@ export const PasswordHashingPage = () => {
                 {passwordHashingEducationalContent.commonMistakes.mistakes.map((mistake, idx) => (
                   <div key={idx} className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl">
                     <div className="flex items-center gap-2 mb-2">
-                      <XCircle className="w-4 h-4 text-red-500 dark:text-red-400 flex-shrink-0" />
+                      <XCircle className="w-4 h-4 text-[var(--danger)] flex-shrink-0" />
                       <h4 className="font-bold text-slate-900 dark:text-white text-sm">{mistake.mistake}</h4>
                     </div>
-                    <p className="text-xs text-red-600 dark:text-red-400 mb-1">{mistake.why}</p>
+                    <p className="text-xs text-[var(--danger)] mb-1">{mistake.why}</p>
                     <div className="flex items-start gap-1.5 mt-2">
-                      <Lightbulb className="w-3 h-3 text-green-500 dark:text-green-400 flex-shrink-0 mt-0.5" />
-                      <p className="text-xs text-green-600 dark:text-green-400">{mistake.solution}</p>
+                      <Lightbulb className="w-3 h-3 text-[var(--success)] flex-shrink-0 mt-0.5" />
+                      <p className="text-xs text-[var(--success)]">{mistake.solution}</p>
                     </div>
                   </div>
                 ))}
@@ -480,10 +480,10 @@ export const PasswordHashingPage = () => {
                     className="block bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-cyber-surface transition-colors group"
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] font-semibold text-rose-600 dark:text-rose-400 uppercase tracking-wider">
+                      <span className="text-[10px] font-semibold text-[var(--accent)] uppercase tracking-wider">
                         {resource.type}
                       </span>
-                      <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-rose-500 transition-colors" />
+                      <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[var(--accent)] transition-colors" />
                     </div>
                     <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-0.5">{resource.name}</h4>
                     <p className="text-xs text-slate-500 dark:text-slate-400">{resource.description}</p>

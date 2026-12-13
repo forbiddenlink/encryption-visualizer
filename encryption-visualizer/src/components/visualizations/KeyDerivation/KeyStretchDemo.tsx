@@ -50,18 +50,18 @@ export const KeyStretchDemo: React.FC = () => {
     <div className="glass-card p-6 space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <h3 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
-          <div className="p-2 bg-amber-600 rounded-xl">
+          <div className="p-2 bg-[var(--action)] rounded-xl">
             <Shield className="w-5 h-5 text-white" />
           </div>
           Key Stretching Demo
         </h3>
       </div>
 
-      <div className="bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 rounded-xl p-4">
+      <div className="bg-[var(--accent)]/10 border border-[var(--accent)]/40 dark:border-[var(--accent)]/30 rounded-xl p-4">
         <div className="flex items-start gap-2">
-          <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
+          <AlertTriangle className="w-5 h-5 text-[var(--warn)] mt-0.5 flex-shrink-0" />
           <div className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-            <span className="font-semibold text-amber-600 dark:text-amber-400">Why slow is good:</span>{' '}
+            <span className="font-semibold text-[var(--accent)]">Why slow is good:</span>{' '}
             Password hashing should be deliberately slow. Each iteration makes brute-force attacks
             exponentially harder -- if one hash takes 1ms, hashing a 100K-word dictionary takes 100 seconds
             instead of 0.1 seconds.
@@ -75,13 +75,13 @@ export const KeyStretchDemo: React.FC = () => {
           type="text"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="min-w-0 flex-1 px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
+          className="min-w-0 flex-1 px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[var(--accent)]/50 focus:ring-2 focus:ring-[var(--accent)]/20 transition-all"
           aria-label="Key stretching password" placeholder="Enter a password..."
         />
         <button
           onClick={runBenchmark}
           disabled={running || !password}
-          className="px-6 py-3 bg-gradient-to-br from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white rounded-lg font-semibold flex items-center gap-2 transition-all duration-150 active:scale-95 shadow-md shadow-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="px-6 py-3 bg-gradient-to-br from-[var(--action)] to-[var(--action-hover)] hover:from-[var(--action)] hover:to-[var(--action-hover)] text-white rounded-lg font-semibold flex items-center gap-2 transition-all duration-150 active:scale-95 shadow-md shadow-[var(--accent)]/20 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Timer className="w-4 h-4" />
           {running ? 'Running...' : 'Benchmark'}
@@ -111,11 +111,11 @@ export const KeyStretchDemo: React.FC = () => {
                       <span className="font-mono text-xs font-bold text-slate-500 dark:text-slate-400 w-20">
                         {result.iterations.toLocaleString()}x
                       </span>
-                      <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400 truncate max-w-[140px]">
+                      <span className="font-mono text-xs text-[var(--accent)] truncate max-w-[140px]">
                         {result.hash}
                       </span>
                     </div>
-                    <span className="font-mono text-sm font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">
+                    <span className="font-mono text-sm font-bold text-[var(--accent)] whitespace-nowrap">
                       {result.timeMs < 1 ? result.timeMs.toFixed(3) : result.timeMs.toFixed(1)} ms
                     </span>
                   </div>
@@ -126,7 +126,7 @@ export const KeyStretchDemo: React.FC = () => {
                       initial={{ width: 0 }}
                       animate={{ width: `${Math.max((result.timeMs / maxTime) * 100, 1)}%` }}
                       transition={{ duration: 0.5, delay: idx * 0.08 }}
-                      className="h-full bg-gradient-to-r from-amber-400 to-amber-600 rounded-full"
+                      className="h-full bg-gradient-to-r from-[var(--action)] to-[var(--action-hover)] rounded-full"
                     />
                   </div>
                 </m.div>
@@ -134,8 +134,8 @@ export const KeyStretchDemo: React.FC = () => {
             </div>
 
             {/* Dictionary attack comparison */}
-            <div className="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 rounded-xl p-4 space-y-3">
-              <h4 className="font-bold text-red-700 dark:text-red-300 text-sm">
+            <div className="bg-[var(--accent)]/10 border border-[var(--accent)]/40 dark:border-[var(--accent)]/30 rounded-xl p-4 space-y-3">
+              <h4 className="font-bold text-[var(--accent)] text-sm">
                 Dictionary Attack Time ({DICTIONARY_SIZE.toLocaleString()} passwords)
               </h4>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -161,7 +161,7 @@ export const KeyStretchDemo: React.FC = () => {
                       <div className="text-[10px] text-slate-400 uppercase">
                         {result.iterations.toLocaleString()} iters
                       </div>
-                      <div className="font-mono text-sm font-bold text-red-600 dark:text-red-400">
+                      <div className="font-mono text-sm font-bold text-[var(--accent)]">
                         {display}
                       </div>
                     </div>
