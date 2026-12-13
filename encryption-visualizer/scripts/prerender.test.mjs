@@ -12,9 +12,9 @@ const TEMPLATE = readFileSync(resolve(import.meta.dirname, '../index.html'), 'ut
 const read = (...p) => readFileSync(resolve(import.meta.dirname, '..', ...p), 'utf8');
 
 describe('route list and metadata', () => {
-  it('covers every app route exactly once (17 routes)', () => {
+  it('covers every app route exactly once (18 routes)', () => {
     expect([...paths].sort()).toEqual(Object.values(ROUTES).sort());
-    expect(paths).toHaveLength(17);
+    expect(paths).toHaveLength(18);
   });
 
   it('gives each route a unique title, description, canonical and heading', () => {
@@ -23,7 +23,7 @@ describe('route list and metadata', () => {
       expect(new Set(values).size, key).toBe(values.length);
     }
     const canon = paths.map((p) => seo.getRouteSeo(p).canonical);
-    expect(new Set(canon).size).toBe(17);
+    expect(new Set(canon).size).toBe(18);
   });
 
   it.each(meta.routes.map((r) => [r.path, r]))('%s has body text and no em or en dashes in copy', (_p, r) => {
@@ -75,7 +75,7 @@ describe('prerender output', () => {
       expect(file).toContain(`<title>${r.title}</title>`);
       return r.title;
     });
-    expect(new Set(titles).size).toBe(17);
+    expect(new Set(titles).size).toBe(18);
   });
 });
 

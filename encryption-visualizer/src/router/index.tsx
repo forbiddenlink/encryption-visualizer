@@ -6,6 +6,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 import { ROUTES } from './routes';
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 
+const WhyPage = lazy(() => import('@/pages/WhyPage').then(m => ({ default: m.WhyPage })));
 const AESPage = lazy(() => import('@/pages/AESPage').then(m => ({ default: m.AESPage })));
 const RSAPage = lazy(() => import('@/pages/RSAPage').then(m => ({ default: m.RSAPage })));
 const ECCPage = lazy(() => import('@/pages/ECCPage').then(m => ({ default: m.ECCPage })));
@@ -37,6 +38,7 @@ export const router = createBrowserRouter([
     element: <App />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: ROUTES.WHY.slice(1), element: <LazyPage><WhyPage /></LazyPage> },
       { path: ROUTES.AES.slice(1), element: <LazyPage><AESPage /></LazyPage> },
       { path: ROUTES.RSA.slice(1), element: <LazyPage><RSAPage /></LazyPage> },
       { path: ROUTES.ECC.slice(1), element: <LazyPage><ECCPage /></LazyPage> },

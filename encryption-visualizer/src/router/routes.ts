@@ -1,5 +1,6 @@
 export const ROUTES = {
   HOME: '/',
+  WHY: '/why',
   AES: '/aes',
   RSA: '/rsa',
   ECC: '/ecc',

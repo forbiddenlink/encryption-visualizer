@@ -9,6 +9,14 @@
       ]
     },
     {
+      "path": "/why",
+      "heading": "Study 00: What runs on cryptography",
+      "body": [
+        "You check your bank balance on your phone. In that one moment, five protections work together: a key exchange, a certificate check, encrypted data, a salted password hash and a signed app update.",
+        "This orientation page steps through the moment one stage at a time. It shows what an eavesdropper on the cafe Wi-Fi can and cannot see, and links each stage to the lesson that explains how it works."
+      ]
+    },
+    {
       "path": "/aes",
       "heading": "AES encryption, step by step",
       "body": [

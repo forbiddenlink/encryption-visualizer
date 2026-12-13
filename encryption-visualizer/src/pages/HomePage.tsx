@@ -72,7 +72,10 @@ export const HomePage = () => {
               <Link to={ROUTES.LEARNING_PATHS} className="btn-primary">Start learning <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
               <Link to={ROUTES.AES} className="btn-secondary">Start with AES</Link>
             </div>
-            <Link to={ROUTES.GLOSSARY} className="inline-flex mt-5 text-sm text-slate-600 dark:text-slate-300 underline underline-offset-4">Browse Glossary</Link>
+            <div className="flex flex-wrap gap-x-6 gap-y-1 mt-5">
+              <Link to={ROUTES.WHY} className="inline-flex text-sm text-slate-600 dark:text-slate-300 underline underline-offset-4">Why this matters</Link>
+              <Link to={ROUTES.GLOSSARY} className="inline-flex text-sm text-slate-600 dark:text-slate-300 underline underline-offset-4">Browse Glossary</Link>
+            </div>
           </header>
           <section aria-labelledby="cipher-lab-heading" className="home-lab">
             <h2 id="cipher-lab-heading" className="sr-only">Live cipher lab</h2>
