@@ -340,6 +340,14 @@
   --ink: #242a30; --muted: #64645f; --line: #d6d0c4;
   --accent: #a63c25; --action: #a63c25; --action-hover: #852e1c;
   --success: #17612f; --danger: #a8201a; --warn: #7d4d00;
+  /* Series palette: one hue per algorithm family, shared by every compare chart. */
+  --series-hash: #546414;
+  --series-sym: #1b5658;
+  --series-rsa: #a45f9b;
+  --series-ecc: #cc653c;
+  --series-dh: #4565ab;
+  --series-sig: #b98414;
+  --series-modes: #7b6049;
   --font-display: 'Newsreader', Georgia, serif; --font-body: 'DM Sans', sans-serif;
   --space-section: clamp(4rem, 7vw, 7rem);
   --color-slate-50: #faf8f2; --color-slate-100: #eeeae1; --color-slate-200: #ddd7cb;
@@ -352,6 +360,30 @@
   --ink: #f2eadd; --muted: #b9b8af; --line: #41484a;
   --accent: #ed987d; --action: #a63c25; --action-hover: #bd4b30;
   --success: #6fcf8f; --danger: #f08a82; --warn: #e3b448;
+  --series-hash: #6e8c2a;
+  --series-sym: #45a09d;
+  --series-rsa: #d9a0d0;
+  --series-ecc: #f09a78;
+  --series-dh: #7a95d6;
+  --series-sig: #f5cf68;
+  --series-modes: #a8896f;
+}
+/* Derived series tokens: tint for backgrounds, text for labels on the tint. */
+:root, .dark {
+  --series-hash-text: color-mix(in srgb, var(--series-hash) 55%, var(--ink));
+  --series-hash-tint: color-mix(in srgb, var(--series-hash) 12%, var(--surface));
+  --series-sym-text: color-mix(in srgb, var(--series-sym) 55%, var(--ink));
+  --series-sym-tint: color-mix(in srgb, var(--series-sym) 12%, var(--surface));
+  --series-rsa-text: color-mix(in srgb, var(--series-rsa) 55%, var(--ink));
+  --series-rsa-tint: color-mix(in srgb, var(--series-rsa) 12%, var(--surface));
+  --series-ecc-text: color-mix(in srgb, var(--series-ecc) 55%, var(--ink));
+  --series-ecc-tint: color-mix(in srgb, var(--series-ecc) 12%, var(--surface));
+  --series-dh-text: color-mix(in srgb, var(--series-dh) 55%, var(--ink));
+  --series-dh-tint: color-mix(in srgb, var(--series-dh) 12%, var(--surface));
+  --series-sig-text: color-mix(in srgb, var(--series-sig) 55%, var(--ink));
+  --series-sig-tint: color-mix(in srgb, var(--series-sig) 12%, var(--surface));
+  --series-modes-text: color-mix(in srgb, var(--series-modes) 55%, var(--ink));
+  --series-modes-tint: color-mix(in srgb, var(--series-modes) 12%, var(--surface));
 }
 html { scroll-padding-top: 7rem; }
 body { font-family: var(--font-body); line-height: 1.65; font-kerning: normal; padding-bottom: var(--install-prompt-h, 0px); /* set by InstallPrompt while shown */ }
