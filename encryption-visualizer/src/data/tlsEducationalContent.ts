@@ -12,31 +12,31 @@ export const tlsEducationalContent = {
         name: '1. ClientHello',
         description: 'Client sends supported cipher suites, random nonce, and key share.',
         detail: 'TLS 1.3 includes the key share in the first message, saving a round trip vs TLS 1.2.',
-        color: '#3B82F6', // Blue
+        color: 'var(--accent)',
       },
       {
         name: '2. ServerHello',
         description: 'Server chooses cipher suite and sends its own random and key share.',
         detail: 'After this, both sides can compute the shared secret independently.',
-        color: '#8B5CF6', // Violet
+        color: 'var(--accent)',
       },
       {
         name: '3. Key Derivation',
         description: 'Both sides derive encryption keys from the shared secret using HKDF.',
         detail: 'Separate keys are generated for handshake traffic and application data.',
-        color: '#EC4899', // Pink
+        color: 'var(--accent)',
       },
       {
         name: '4. Certificate & Verify',
         description: 'Server proves its identity with a certificate and signature.',
         detail: 'These messages are encrypted with the handshake keys.',
-        color: '#F59E0B', // Amber
+        color: 'var(--accent)',
       },
       {
         name: '5. Finished & Application Data',
         description: 'Both sides confirm the handshake, then encrypt all application data.',
         detail: 'The entire handshake completes in a single round trip (1-RTT).',
-        color: '#10B981', // Emerald
+        color: 'var(--accent)',
       },
     ],
   },

@@ -10,25 +10,25 @@ export const aesEducationalContent = {
     operations: [
       {
         name: "SubBytes",
-        color: "#FFD700",
+        color: "var(--accent)",
         description: "Non-linear substitution using S-Box",
         detail: "Each byte is replaced with another byte from a substitution table (S-Box), providing confusion in the cipher.",
       },
       {
         name: "ShiftRows",
-        color: "#00FF7F",
+        color: "var(--accent)",
         description: "Cyclically shift rows left",
         detail: "Rows are shifted: Row 0 (0 shifts), Row 1 (1 shift), Row 2 (2 shifts), Row 3 (3 shifts).",
       },
       {
         name: "MixColumns",
-        color: "#1E90FF",
+        color: "var(--accent)",
         description: "Mix data within columns",
         detail: "Each column is transformed using matrix multiplication in Galois Field GF(2⁸), providing diffusion.",
       },
       {
         name: "AddRoundKey",
-        color: "#FF69B4",
+        color: "var(--accent)",
         description: "XOR with round key",
         detail: "The state is XORed with a round key derived from the cipher key, adding key-dependent complexity.",
       },

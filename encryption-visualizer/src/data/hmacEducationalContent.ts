@@ -11,17 +11,17 @@ export const hmacEducationalContent = {
       {
         name: "Length Extension Attacks",
         description: "With many hash functions (MD5, SHA-1, SHA-256), an attacker who knows Hash(key || message) can compute Hash(key || message || attacker_data) without knowing the key.",
-        color: "#EF4444",
+        color: "var(--accent)",
       },
       {
         name: "HMAC's Two-Pass Design",
         description: "HMAC uses two hash passes with different keys (inner and outer), preventing length extension attacks entirely.",
-        color: "#10B981",
+        color: "var(--accent)",
       },
       {
         name: "Provable Security",
         description: "HMAC has a mathematical security proof: it is secure as long as the underlying hash function's compression function is a PRF (pseudorandom function).",
-        color: "#3B82F6",
+        color: "var(--accent)",
       },
     ],
   },
@@ -32,17 +32,17 @@ export const hmacEducationalContent = {
       {
         name: "ipad (0x36)",
         description: "The inner padding constant. XORed with the key to create the inner key, which is concatenated with the message before the first hash.",
-        color: "#8B5CF6",
+        color: "var(--accent)",
       },
       {
         name: "opad (0x5c)",
         description: "The outer padding constant. XORed with the key to create the outer key, which wraps around the inner hash result for the second hash.",
-        color: "#F59E0B",
+        color: "var(--accent)",
       },
       {
         name: "Two-pass construction",
         description: "Inner hash: H((K XOR ipad) || message). Outer hash: H((K XOR opad) || inner_hash). This nested structure is what makes HMAC resistant to extension attacks.",
-        color: "#10B981",
+        color: "var(--accent)",
       },
     ],
   },
@@ -101,17 +101,17 @@ export const hmacEducationalContent = {
       {
         name: "Key Length",
         description: "The key should be at least as long as the hash output (e.g., 256 bits for HMAC-SHA256). Short keys are padded, reducing security margin.",
-        color: "#F59E0B",
+        color: "var(--accent)",
       },
       {
         name: "Timing Attacks",
         description: "Always compare HMAC values using constant-time comparison functions. Standard string equality can leak information through timing differences.",
-        color: "#EF4444",
+        color: "var(--accent)",
       },
       {
         name: "Key Management",
         description: "HMAC security depends entirely on key secrecy. Use secure key generation, storage, and rotation practices.",
-        color: "#3B82F6",
+        color: "var(--accent)",
       },
     ],
   },

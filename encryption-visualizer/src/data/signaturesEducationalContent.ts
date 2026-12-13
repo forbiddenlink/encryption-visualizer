@@ -12,25 +12,25 @@ export const signaturesEducationalContent = {
         name: "1. Hash the Message",
         description: "Create a fixed-size 'fingerprint' of the message",
         detail: "The hash uniquely represents the message content",
-        color: "#10B981", // Emerald
+        color: "var(--accent)",
       },
       {
         name: "2. Encrypt with Private Key",
         description: "Sign the hash using your PRIVATE key",
         detail: "Only you can create this signature (you have the private key)",
-        color: "#F59E0B", // Amber
+        color: "var(--accent)",
       },
       {
         name: "3. Attach Signature",
         description: "Send the message with the signature attached",
         detail: "The signature proves authenticity without hiding the message",
-        color: "#8B5CF6", // Violet
+        color: "var(--accent)",
       },
       {
         name: "4. Anyone Can Verify",
         description: "Recipients verify using your PUBLIC key",
         detail: "Public key decrypts the signature to reveal the original hash",
-        color: "#3B82F6", // Blue
+        color: "var(--accent)",
       },
     ],
   },
@@ -42,25 +42,25 @@ export const signaturesEducationalContent = {
         name: "1. Receive Message + Signature",
         description: "Get the message and its attached signature",
         detail: "Both pieces are needed for verification",
-        color: "#3B82F6", // Blue
+        color: "var(--accent)",
       },
       {
         name: "2. Hash the Message",
         description: "Compute the hash of the received message",
         detail: "This gives you the expected hash value",
-        color: "#10B981", // Emerald
+        color: "var(--accent)",
       },
       {
         name: "3. Decrypt the Signature",
         description: "Use sender's PUBLIC key to decrypt",
         detail: "This reveals the hash that was originally signed",
-        color: "#F59E0B", // Amber
+        color: "var(--accent)",
       },
       {
         name: "4. Compare Hashes",
         description: "If hashes match, signature is valid!",
         detail: "A match proves authenticity and integrity",
-        color: "#22C55E", // Green
+        color: "var(--accent)",
       },
     ],
   },

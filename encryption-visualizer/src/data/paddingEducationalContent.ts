@@ -11,17 +11,17 @@ export const paddingEducationalContent = {
       {
         name: "How It Works",
         description: "Each padding byte is set to the number of padding bytes added. If 5 bytes are needed, each padding byte is 0x05. If the data is already aligned, a full block of padding is added.",
-        color: "#10B981",
+        color: "var(--accent)",
       },
       {
         name: "Unambiguous",
         description: "The last byte always tells you exactly how many bytes to remove. This works even when the original data ends with bytes that look like padding.",
-        color: "#3B82F6",
+        color: "var(--accent)",
       },
       {
         name: "Most Common",
         description: "PKCS#7 is the standard padding used in TLS, CMS (S/MIME), and most AES implementations. It is defined in RFC 5652.",
-        color: "#8B5CF6",
+        color: "var(--accent)",
       },
     ],
   },
@@ -32,17 +32,17 @@ export const paddingEducationalContent = {
       {
         name: "How It Works",
         description: "Remaining bytes are filled with 0x00. Simple but problematic -- if the original data ends with zero bytes, you cannot distinguish data from padding.",
-        color: "#F59E0B",
+        color: "var(--accent)",
       },
       {
         name: "Ambiguous",
         description: "There is no reliable way to determine where the original data ends and padding begins. This makes it unsuitable for binary data.",
-        color: "#EF4444",
+        color: "var(--accent)",
       },
       {
         name: "Limited Use",
         description: "Acceptable only when the data length is known in advance or the data is guaranteed to never end with zeros (e.g., null-terminated strings).",
-        color: "#6B7280",
+        color: "var(--accent)",
       },
     ],
   },
@@ -53,17 +53,17 @@ export const paddingEducationalContent = {
       {
         name: "How It Works",
         description: "All padding bytes are 0x00 except the last byte, which stores the count of padding bytes. A hybrid of zero padding and PKCS#7.",
-        color: "#3B82F6",
+        color: "var(--accent)",
       },
       {
         name: "Unambiguous",
         description: "Like PKCS#7, the last byte indicates padding length. The intermediate zero bytes provide slightly less redundancy for error detection.",
-        color: "#10B981",
+        color: "var(--accent)",
       },
       {
         name: "Less Common",
         description: "Used in some Windows APIs and .NET implementations. Less widely adopted than PKCS#7 but functionally equivalent in most scenarios.",
-        color: "#8B5CF6",
+        color: "var(--accent)",
       },
     ],
   },
@@ -74,17 +74,17 @@ export const paddingEducationalContent = {
       {
         name: "The Vulnerability",
         description: "If a server reveals whether decrypted padding is valid (e.g., different error messages), an attacker can decrypt ciphertext one byte at a time without knowing the key.",
-        color: "#EF4444",
+        color: "var(--accent)",
       },
       {
         name: "How It Works",
         description: "The attacker modifies ciphertext bytes and submits them to the server. By observing which modifications cause padding errors vs other errors, they deduce the plaintext.",
-        color: "#F59E0B",
+        color: "var(--accent)",
       },
       {
         name: "Prevention",
         description: "Use authenticated encryption (AES-GCM) which verifies integrity before decryption. Never reveal padding validity to untrusted parties. Always MAC-then-encrypt or use AEAD.",
-        color: "#10B981",
+        color: "var(--accent)",
       },
     ],
   },

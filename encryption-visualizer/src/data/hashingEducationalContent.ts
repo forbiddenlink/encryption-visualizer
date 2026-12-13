@@ -11,22 +11,22 @@ export const hashingEducationalContent = {
       {
         name: "Deterministic",
         description: "The same message always results in the same hash.",
-        color: "#10B981", // Emerald
+        color: "var(--accent)",
       },
       {
         name: "Avalanche Effect",
         description: "A small change to a message should change the hash value so extensively that the new hash appears uncorrelated with the old hash.",
-        color: "#3B82F6", // Blue
+        color: "var(--accent)",
       },
       {
         name: "Pre-image Resistance",
         description: "It should be computationally infeasible to determine the original message from its hash.",
-        color: "#F59E0B", // Amber
+        color: "var(--accent)",
       },
       {
         name: "Collision Resistance",
         description: "It should be hard to find two different messages that hash to the same value.",
-        color: "#EF4444", // Red
+        color: "var(--accent)",
       },
     ],
   },

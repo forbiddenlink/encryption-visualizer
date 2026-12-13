@@ -11,17 +11,17 @@ export const passwordHashingEducationalContent = {
       {
         name: "Unique Per Password",
         description: "A salt is a random value generated for each password. It is stored alongside the hash (it is not secret). Its purpose is to ensure that identical passwords produce different hashes.",
-        color: "#10B981",
+        color: "var(--accent)",
       },
       {
         name: "Defeats Rainbow Tables",
         description: "Without salts, attackers can precompute hashes for common passwords (rainbow tables). Salts make precomputation infeasible because each password needs its own table.",
-        color: "#3B82F6",
+        color: "var(--accent)",
       },
       {
         name: "Prevents Hash Comparison",
         description: "Without salts, if two users have the same password, their hashes are identical. An attacker who cracks one gets both. Salts eliminate this problem.",
-        color: "#F59E0B",
+        color: "var(--accent)",
       },
     ],
   },
@@ -32,17 +32,17 @@ export const passwordHashingEducationalContent = {
       {
         name: "Exponential Cost",
         description: "The cost parameter determines iteration count as 2^cost. Cost 10 = 1,024 iterations. Cost 12 = 4,096. Each increment doubles the time required.",
-        color: "#8B5CF6",
+        color: "var(--accent)",
       },
       {
         name: "Adaptive Security",
         description: "As hardware gets faster, you increase the cost parameter. A hash that took 100ms in 2015 can be increased to still take 100ms on 2025 hardware.",
-        color: "#10B981",
+        color: "var(--accent)",
       },
       {
         name: "Balancing Act",
         description: "Too low: attackers can brute-force easily. Too high: legitimate logins become slow. Target 100-250ms per hash for web applications.",
-        color: "#F59E0B",
+        color: "var(--accent)",
       },
     ],
   },
@@ -75,17 +75,17 @@ export const passwordHashingEducationalContent = {
       {
         name: "What Are They?",
         description: "Precomputed lookup tables mapping common passwords to their hash values. An attacker can look up a hash and instantly find the password.",
-        color: "#EF4444",
+        color: "var(--accent)",
       },
       {
         name: "Scale of the Threat",
         description: "Rainbow tables for unsalted MD5 covering all 8-character passwords exist and are freely downloadable. They take seconds to search.",
-        color: "#F59E0B",
+        color: "var(--accent)",
       },
       {
         name: "Salts Neutralize Them",
         description: "A 128-bit salt means an attacker would need 2^128 separate rainbow tables -- one for each possible salt. This is computationally infeasible.",
-        color: "#10B981",
+        color: "var(--accent)",
       },
     ],
   },
