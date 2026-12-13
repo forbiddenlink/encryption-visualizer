@@ -138,19 +138,89 @@ export const pqReplacements = [
   },
 ] as const;
 
-/** Verdict for one algorithm after the first `stepIndex + 1` steps have been shown. */
-export function verdictAt(algorithm: PQAlgorithm, stepIndex: number): PQVerdict {
+/** Which attacks (and the migration) have been applied to the board. */
+export interface PQApplied {
+  shor: boolean;
+  grover: boolean;
+  replaced: boolean;
+}
+
+export const NOTHING_APPLIED: PQApplied = { shor: false, grover: false, replaced: false };
+
+/** What the guided stepper has applied after the first `stepIndex + 1` steps. */
+export function appliedAt(stepIndex: number): PQApplied {
   const shown = pqSteps[Math.min(Math.max(stepIndex, 0), pqSteps.length - 1)];
-  const reached = (attack: 'shor' | 'grover'): boolean => {
-    const order = ['baseline', 'shor', 'grover', 'replacements'];
-    return order.indexOf(shown.type) >= order.indexOf(attack);
-  };
-  if (!reached(algorithm.attack)) return 'untested';
+  const order = ['baseline', 'shor', 'grover', 'replacements'];
+  const at = order.indexOf(shown.type);
+  return { shor: at >= 1, grover: at >= 2, replaced: at >= 3 };
+}
+
+/** The verdict an algorithm ends on once its own attack is applied. */
+export function finalVerdict(algorithm: PQAlgorithm): Exclude<PQVerdict, 'untested'> {
   if (algorithm.quantumBits === 0) return 'broken';
   return algorithm.quantumBits < SAFE_QUANTUM_BITS ? 'weakened' : 'holds';
 }
 
+/** Verdict for one algorithm given the attacks applied so far. */
+export function verdictFor(algorithm: PQAlgorithm, applied: PQApplied): PQVerdict {
+  return applied[algorithm.attack] ? finalVerdict(algorithm) : 'untested';
+}
+
+/** Bits to display on a card: classical until its attack is applied. */
+export function bitsFor(algorithm: PQAlgorithm, applied: PQApplied): number {
+  return applied[algorithm.attack] ? algorithm.quantumBits : algorithm.classicalBits;
+}
+
+/** Verdict for one algorithm after the first `stepIndex + 1` steps have been shown. */
+export function verdictAt(algorithm: PQAlgorithm, stepIndex: number): PQVerdict {
+  return verdictFor(algorithm, appliedAt(stepIndex));
+}
+
 /** Bits to display on a card at a step: classical until its attack is applied. */
 export function bitsAt(algorithm: PQAlgorithm, stepIndex: number): number {
-  return verdictAt(algorithm, stepIndex) === 'untested' ? algorithm.classicalBits : algorithm.quantumBits;
+  return bitsFor(algorithm, appliedAt(stepIndex));
+}
+
+/**
+ * The NIST standard that takes over a broken card. Only broken cards get one:
+ * a card that merely weakens or holds keeps its algorithm (AES-256 is the
+ * margin fix, covered by the replacements panel).
+ */
+export function replacementFor(algorithm: PQAlgorithm): string | null {
+  if (finalVerdict(algorithm) !== 'broken') return null;
+  return algorithm.id === 'signatures' ? 'ML-DSA or SLH-DSA' : 'ML-KEM';
+}
+
+export type PQGuess = Exclude<PQVerdict, 'untested'>;
+
+export interface PQScore {
+  correct: number;
+  guessed: number;
+  total: number;
+}
+
+/** Score predictions. Only cards whose attack has been applied are counted. */
+export function scorePredictions(guesses: Record<string, PQGuess | undefined>, applied: PQApplied): PQScore {
+  let correct = 0;
+  let guessed = 0;
+  for (const algorithm of pqAlgorithms) {
+    const guess = guesses[algorithm.id];
+    if (!guess || !applied[algorithm.attack]) continue;
+    guessed += 1;
+    if (guess === finalVerdict(algorithm)) correct += 1;
+  }
+  return { correct, guessed, total: pqAlgorithms.filter((a) => applied[a.attack]).length };
+}
+
+/** NIST IR 8547 migration policy dates. These are policy, not a forecast of any machine. */
+export const NIST_DATES = { deprecatedAfter: 2030, disallowedAfter: 2035 } as const;
+
+export type HarvestKeyExchange = 'classical' | 'mlkem';
+
+/**
+ * Can a recorded session be read once a (hypothetical) cryptographically relevant
+ * quantum computer exists? Only if its key exchange fell to Shor.
+ */
+export function harvestReadable(keyExchange: HarvestKeyExchange): boolean {
+  return keyExchange === 'classical';
 }
