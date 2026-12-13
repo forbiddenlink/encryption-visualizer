@@ -1,9 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Lock } from 'lucide-react';
+import { ArrowRight, Lock, LockOpen } from 'lucide-react';
 import { PlaybackControls } from '@/components/controls/PlaybackControls';
 import { WhyScene } from '@/components/visualizations/Why/WhyScene';
-import { SCENE_LOCKS, SCENE_STEPS, locksThroughStep } from '@/data/whyScene';
+import { LOCK_FAILURES, SCENE_LOCKS, SCENE_STEPS, locksThroughStep, removalAnnouncement, sceneState, type LockId } from '@/data/whyScene';
 import { useAutoAdvance } from '@/hooks/useAutoAdvance';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useVisualizationStore } from '@/store/visualizationStore';
@@ -16,6 +16,28 @@ export const WhyPage = () => {
   const stepIndex = Math.min(currentStep, SCENE_STEPS.length - 1);
   const step = SCENE_STEPS[stepIndex];
   const earned = locksThroughStep(stepIndex);
+  const toggling = stepIndex === SCENE_STEPS.length - 1;
+  const [removedRaw, setRemoved] = useState<LockId[]>([]);
+  const [announcement, setAnnouncement] = useState('');
+  // Removals only apply on the last step; stepping back puts everything on again.
+  const removed = toggling ? removedRaw : [];
+  const state = sceneState(stepIndex, removed);
+
+  const toggleLock = useCallback((id: LockId) => {
+    const label = SCENE_LOCKS.find((l) => l.id === id)?.label ?? id;
+    if (removedRaw.includes(id)) {
+      setRemoved(removedRaw.filter((x) => x !== id));
+      setAnnouncement(`${label} is back on.`);
+    } else {
+      setRemoved([...removedRaw, id]);
+      setAnnouncement(removalAnnouncement(id));
+    }
+  }, [removedRaw]);
+
+  const restoreAll = () => {
+    setRemoved([]);
+    setAnnouncement('All five locks are back on. Everything is back to normal.');
+  };
 
   useEffect(() => {
     setTotalSteps(SCENE_STEPS.length);
@@ -68,24 +90,67 @@ export const WhyPage = () => {
 
       <div ref={sceneRef} className="why-stage">
         <div className="why-counter">
-          <p className="eyebrow" role="status">
-            Locks in this scene: <strong className="why-counter-value">{earned.length}</strong> of {SCENE_LOCKS.length}
+          <p className="eyebrow">
+            Locks in this scene: <strong className="why-counter-value">{state.on.length}</strong> of {SCENE_LOCKS.length}
           </p>
           <ul className="why-locks" aria-label="Protections">
             {SCENE_LOCKS.map((lock) => {
-              const on = earned.includes(lock.id);
+              const earnedNow = earned.includes(lock.id);
+              const off = removed.includes(lock.id);
               return (
-                <li key={lock.id} data-on={on ? 'true' : 'false'}>
-                  <Lock aria-hidden="true" size={13} />
-                  {lock.label}
-                  <span className="sr-only">{on ? ' (in place)' : ' (not yet)'}</span>
+                <li key={lock.id}>
+                  <button
+                    type="button"
+                    className="why-chip"
+                    data-on={earnedNow && !off ? 'true' : 'false'}
+                    aria-pressed={off}
+                    disabled={!toggling}
+                    aria-label={`Remove ${lock.label.toLowerCase()}`}
+                    title={toggling ? undefined : earnedNow ? 'Available after the last step' : 'Not added yet'}
+                    onClick={() => toggleLock(lock.id)}
+                  >
+                    {off ? <LockOpen aria-hidden="true" size={13} /> : <Lock aria-hidden="true" size={13} />}
+                    <span aria-hidden="true">{lock.label}</span>
+                    <span className="why-chip-state" aria-hidden="true">{off ? 'off' : earnedNow ? 'on' : 'not yet'}</span>
+                  </button>
                 </li>
               );
             })}
           </ul>
         </div>
 
-        <WhyScene stepIndex={stepIndex} reducedMotion={reducedMotion} />
+        <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{announcement}</p>
+
+        <WhyScene stepIndex={stepIndex} reducedMotion={reducedMotion} removed={removed} onToggleLock={toggling ? toggleLock : undefined} />
+
+        {toggling && (
+          <section className="why-break" aria-labelledby="why-break-title">
+            <div className="why-break-head">
+              <div>
+                <p className="eyebrow">Your turn</p>
+                <h2 id="why-break-title" className="section-title text-2xl">Now break it</h2>
+                <p className="why-step-text">Press any lock above, or the lock on the picture, to take it away. Remove as many as you like and watch what changes.</p>
+              </div>
+              <button type="button" className="btn-secondary shrink-0" onClick={restoreAll} disabled={removed.length === 0}>Restore all</button>
+            </div>
+            {removed.length > 0 && (
+              <ul className="why-failures">
+                {removed.map((id) => {
+                  const failure = LOCK_FAILURES[id];
+                  const label = SCENE_LOCKS.find((l) => l.id === id)?.label;
+                  return (
+                    <li key={id}>
+                      <p className="eyebrow">{label} off</p>
+                      <h3 className="why-failure-title">{failure.headline}</h3>
+                      <p>{failure.text}</p>
+                      <Link to={failure.fix.to}>{failure.fix.label} <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        )}
 
         <nav className="why-steps" aria-label="Scene steps">
           <ol>
