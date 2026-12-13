@@ -138,7 +138,7 @@ export const DiffieHellmanPage = () => {
             </div>
           )}
 
-          {steps.length > 0 && <EveView items={dhEveItems(dhSteps, currentStep)} footnote={DH_EVE_FOOTNOTE} />}
+          {steps.length > 0 && <EveView items={dhEveItems(dhSteps, currentStep)} footnote={DH_EVE_FOOTNOTE} endpoints={{ sender: 'Alice', receiver: 'Bob' }} />}
 
           {/* Visualizer */}
           <ErrorBoundary>

@@ -310,7 +310,7 @@ export const BlockModesPage = () => {
             </div>
           )}
 
-          {steps.length > 0 && <EveView items={blockModeEveItems(blockModeSteps, currentStep)} footnote={BLOCK_MODES_EVE_FOOTNOTE} />}
+          {steps.length > 0 && <EveView items={blockModeEveItems(blockModeSteps, currentStep)} footnote={BLOCK_MODES_EVE_FOOTNOTE} endpoints={{ sender: 'Sender', receiver: 'Receiver' }} />}
 
           {/* Visualizer */}
           <ErrorBoundary>

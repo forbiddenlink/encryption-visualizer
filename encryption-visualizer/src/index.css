@@ -472,9 +472,9 @@ svg { flex-shrink: 0; }
 .lesson-chapters a:hover { color: var(--accent); }
 .lesson-chapters span { font-family: 'JetBrains Mono', monospace; font-size: .625rem; color: var(--accent); }
 .lesson-scope { margin-top: 20px; max-width: 65ch; font-size: .75rem; line-height: 1.65; color: var(--muted); }
-/* Eve view: attacker's-eye panel for lessons (components/learning/EveView.tsx) */
-.eve-view { padding: 20px 24px; }
-.eve-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+/* Eve view "Wiretap": wire diagram, view toggles, predict mode, ledger (components/learning/EveView.tsx) */
+.eve-view { padding: 20px 24px; min-width: 0; }
+.eve-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 14px; }
 .eve-title { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.2; color: var(--ink); margin: 2px 0 0; }
 .eve-counter { display: grid; gap: 8px; justify-items: end; }
 .eve-count { font-size: .875rem; color: var(--muted); margin: 0; }
@@ -482,21 +482,54 @@ svg { flex-shrink: 0; }
 .eve-meter { display: flex; gap: 4px; }
 .eve-meter span { width: 14px; height: 6px; border-radius: 2px; background: var(--surface-quiet); border: 1px solid var(--line); transition: background-color .18s, border-color .18s; }
 .eve-meter span[data-seen="true"] { background: var(--accent); border-color: var(--accent); }
-.eve-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; }
-.eve-item { min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-left-width: 4px; border-radius: 6px; background: var(--surface-quiet); }
-.eve-item[data-visibility="readable"] { border-left-color: var(--accent); }
-.eve-item[data-visibility="public-by-design"] { border-left-color: var(--ink); border-left-style: double; }
-.eve-item[data-visibility="hidden"] { border-left-color: var(--line); }
-.eve-item-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; margin-bottom: 6px; }
+.eve-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px; }
+.eve-segment { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.eve-segment button, .eve-predict-toggle, .eve-action { min-height: 36px; padding: 0 14px; font-size: .8125rem; font-weight: 600; color: var(--ink); background: transparent; cursor: pointer; }
+.eve-segment button[aria-pressed="true"] { background: var(--ink); color: var(--canvas); }
+.eve-predict-toggle, .eve-action { border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.eve-predict-toggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.eve-action[data-primary="true"] { background: var(--action); border-color: var(--action); color: #fff; }
+.eve-wire { display: grid; grid-template-columns: minmax(64px, auto) minmax(0, 1fr) minmax(64px, auto); align-items: start; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-quiet); }
+.eve-end { margin-top: 2px; padding: 8px 10px; border: 1px solid var(--ink); border-radius: 4px; background: var(--surface); font-size: .8125rem; font-weight: 600; color: var(--ink); text-align: center; overflow-wrap: anywhere; }
+.eve-track { position: relative; height: 92px; min-width: 0; }
+.eve-track-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.eve-wire-line { stroke: var(--ink); stroke-width: 2; }
+.eve-tap-line { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.eve-tap { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: grid; justify-items: center; gap: 0; padding: 4px 10px; border: 1px solid var(--accent); border-radius: 999px; background: var(--surface); color: var(--accent); font-size: .6875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.1; transition: box-shadow .2s; }
+.eve-wire[data-flying="true"] .eve-tap { box-shadow: 0 0 0 4px var(--surface-quiet), 0 0 0 5px var(--accent); }
+.eve-packet { position: absolute; top: 14px; left: 4%; opacity: 0; transform: translate(-50%, -50%); max-width: 104px; padding: 3px 8px; border: 1px solid var(--ink); border-radius: 4px; background: var(--surface); color: var(--ink); font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; font-size: .6875rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.eve-packet[data-visibility="readable"] { background: var(--accent); border-color: var(--accent); color: var(--canvas); }
+.eve-packet[data-visibility="public-by-design"] { border-style: double; border-width: 3px; }
+.eve-packet[data-visibility="hidden"] { background: repeating-linear-gradient(135deg, var(--surface-quiet) 0 4px, var(--surface) 4px 8px); color: var(--muted); border-color: var(--muted); }
+.eve-readout { margin: 12px 0 0; font-size: .875rem; color: var(--muted); overflow-wrap: anywhere; }
+.eve-readout strong { color: var(--ink); }
+.eve-readout-label { font-weight: 600; }
+.eve-hint { font-size: .8125rem; color: var(--muted); }
+.eve-predict-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--accent); border-radius: 6px; }
+.eve-predict-bar p { margin: 0; }
+.eve-score { font-family: var(--font-display); font-size: 1.25rem; color: var(--ink); }
+.eve-ledger { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.eve-row { min-width: 0; border-bottom: 1px solid var(--line); border-left: 4px solid var(--line); }
+.eve-row[data-visibility="readable"] { border-left-color: var(--accent); }
+.eve-row[data-visibility="public-by-design"] { border-left-color: var(--ink); border-left-style: double; }
+.eve-row[data-miss="true"] { background: var(--surface-quiet); border-left-color: var(--accent); }
+.eve-row-btn { display: grid; grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1.6fr) auto; align-items: baseline; gap: 4px 14px; width: 100%; min-height: 44px; padding: 10px 12px; text-align: left; color: var(--ink); background: transparent; cursor: pointer; }
+.eve-row-btn[aria-expanded]:hover, .eve-row-btn[aria-pressed]:hover { background: var(--surface-quiet); }
+.eve-row-btn[aria-pressed="true"] { background: var(--surface-quiet); box-shadow: inset 0 0 0 1px var(--accent); }
 .eve-label { font-size: .875rem; font-weight: 600; color: var(--ink); }
-.eve-badge { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
-.eve-item[data-visibility="readable"] .eve-badge { color: var(--accent); }
-.eve-item[data-visibility="public-by-design"] .eve-badge { color: var(--ink); }
-.eve-value { margin: 0; font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; font-size: .875rem; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+.eve-chip { justify-self: start; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.eve-row[data-visibility="readable"] .eve-chip { color: var(--accent); border-color: var(--accent); }
+.eve-row[data-visibility="public-by-design"] .eve-chip { color: var(--ink); border-color: var(--ink); border-style: double; border-width: 3px; }
+.eve-value { margin: 0; font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; font-size: .8125rem; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
 .eve-redacted { color: var(--muted); letter-spacing: .04em; user-select: none; }
-.eve-note { margin: 6px 0 0; font-size: .8125rem; line-height: 1.55; color: var(--muted); }
+.eve-verdict { font-size: .75rem; font-weight: 700; color: var(--accent); }
+.eve-note { margin: 0; padding: 0 12px 12px; font-size: .8125rem; line-height: 1.55; color: var(--muted); max-width: 70ch; }
 .eve-footnote { margin: 14px 0 0; font-size: .8125rem; line-height: 1.55; color: var(--muted); max-width: 65ch; }
-@media (max-width: 480px) { .eve-view { padding: 16px; } .eve-counter { justify-items: start; } }
+@media (max-width: 560px) {
+  .eve-row-btn { grid-template-columns: minmax(0, 1fr) auto; }
+  .eve-row-btn .eve-value, .eve-row-btn .eve-verdict { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) { .eve-view { padding: 16px; } .eve-counter { justify-items: start; } .eve-wire { padding: 10px 8px; grid-template-columns: minmax(48px, 76px) minmax(0, 1fr) minmax(48px, 76px); } .eve-end { font-size: .75rem; padding: 6px; } }
 .lesson-notes, #lesson-quiz { scroll-margin-top: 110px; }
 .lesson-notes .glass-card { border-radius: 0; border-width: 0 0 1px; background: transparent; }
 .lesson-note { border-bottom: 1px solid var(--line); }
