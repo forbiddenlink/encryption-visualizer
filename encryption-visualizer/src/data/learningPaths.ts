@@ -7,6 +7,8 @@ export interface LearningPath {
   icon: string;
   difficulty: 'beginner' | 'intermediate' | 'advanced';
   estimatedTime: string;
+  /** Optional first stop that is read, not graded, so it never counts toward progress. */
+  orientation?: { title: string; description: string; to: string };
   modules: LearningModule[];
 }
 
@@ -27,6 +29,11 @@ export const learningPaths: LearningPath[] = [
     icon: 'BookOpen',
     difficulty: 'beginner',
     estimatedTime: '2 hours',
+    orientation: {
+      title: 'Study 00: What runs on cryptography',
+      description: 'Start here. Step through one bank balance check and see where each protection appears before you learn how it works.',
+      to: ROUTES.WHY,
+    },
     modules: [
       {
         id: 'fund-hashing',

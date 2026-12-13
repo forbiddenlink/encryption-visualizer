@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, ArrowLeft, Check, Lock } from 'lucide-react';
 import { learningPaths, type LearningPath, type LearningModule } from '@/data/learningPaths';
 import { getCompletedModuleIds, getNextAvailableModule, isModuleAvailable } from '@/data/learningProgress';
@@ -59,6 +59,16 @@ export const LearningPathsPage = () => {
               <progress value={getCompletedModules(selectedPath).length} max={selectedPath.modules.length} aria-label={`${selectedPath.title} progress`} />
             </div>
           </header>
+          {selectedPath.orientation && (
+            <Link to={selectedPath.orientation.to} className="curriculum-orientation">
+              <span>
+                <span className="eyebrow">Before module 01 / not graded</span>
+                <span className="curriculum-orientation-title block">{selectedPath.orientation.title}</span>
+                <p>{selectedPath.orientation.description}</p>
+              </span>
+              <ArrowRight size={20} aria-hidden="true" />
+            </Link>
+          )}
           <div className="curriculum-chapters-heading"><h3>Modules</h3><span>{selectedPath.estimatedTime} of guided study</span></div>
           <ol className="curriculum-chapters">
             {selectedPath.modules.map((module, index) => {

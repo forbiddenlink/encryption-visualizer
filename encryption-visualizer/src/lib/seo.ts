@@ -30,6 +30,10 @@ const PAGE_SEO: Record<string, { title: string; description: string }> = {
     title: 'Interactive Encryption Visualizer',
     description: 'Master AES, RSA, and SHA-256 through interactive, realtime visualizations. The most intuitive way to learn cryptography.',
   },
+  [ROUTES.WHY]: {
+    title: 'Study 00: What runs on cryptography',
+    description: 'Step through one ordinary moment, checking your bank balance on your phone, and see where key exchange, encryption, password hashing and signatures protect you.',
+  },
   [ROUTES.COMPARE]: {
     title: 'Algorithm Comparison',
     description: 'Compare encryption, hashing and signature algorithms side by side: key sizes, speed, security margins and typical uses.',

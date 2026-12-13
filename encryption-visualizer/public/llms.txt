@@ -32,6 +32,7 @@ CryptoViz is for students and developers who want to see how AES, RSA, hashing, 
 
 - [Compare algorithms](https://encryption-visualizer-zeta.vercel.app/compare): how symmetric, asymmetric, hash, and MAC building blocks differ.
 - [Learning paths](https://encryption-visualizer-zeta.vercel.app/learn): lessons ordered from simpler to more advanced ideas, with quizzes.
+- [Study 00: What runs on cryptography](https://encryption-visualizer-zeta.vercel.app/why): a step-through of checking your bank balance on your phone, showing where each protection appears and which lesson explains it.
 - [Glossary](https://encryption-visualizer-zeta.vercel.app/glossary): terms used across the lessons, such as nonce, salt, MAC, and initialization vector.
 - [About](https://encryption-visualizer-zeta.vercel.app/about): the purpose of the project.
 
