@@ -3,6 +3,7 @@ import { signMessage, verifySignature, parseSignature } from '@/lib/crypto/signa
 import type { RSAKeyPair } from '@/lib/types';
 import { FileSignature, Shield, CheckCircle, XCircle, ArrowRight, Sparkles } from 'lucide-react';
 import { m } from 'framer-motion';
+import { ForgeryHunt } from './ForgeryHunt';
 
 interface SignVerifyPanelProps {
   keyPair: RSAKeyPair | null;
@@ -33,7 +34,9 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
     return (
       <div className="glass-card p-6 text-center opacity-50">
         <FileSignature className="w-12 h-12 text-slate-400 dark:text-slate-500 mx-auto mb-3" />
-        <p className="text-slate-500 dark:text-slate-400">Generate a key pair first to sign and verify messages</p>
+        <p className="text-slate-500 dark:text-slate-400">
+          Generate a key pair first to sign and verify messages
+        </p>
       </div>
     );
   }
@@ -50,7 +53,9 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
       const sig = parseSignature(verifySignature_input, keyPair.publicKey.n);
       if (sig === null) {
         setVerificationResult(null);
-        setVerificationError(`Enter a whole decimal signature from 0 to ${keyPair.publicKey.n - 1}.`);
+        setVerificationError(
+          `Enter a whole decimal signature from 0 to ${keyPair.publicKey.n - 1}.`
+        );
         return;
       }
       setVerificationError('');
@@ -114,7 +119,10 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
         {activeTab === 'sign' && (
           <div className="space-y-4">
             <div>
-              <label htmlFor="quick-sign-message" className="text-sm font-semibold text-slate-600 dark:text-slate-400 mb-2 block">
+              <label
+                htmlFor="quick-sign-message"
+                className="text-sm font-semibold text-slate-600 dark:text-slate-400 mb-2 block"
+              >
                 Enter message to sign:
               </label>
               <textarea
@@ -147,7 +155,9 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
               >
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-1">Generated Signature</h4>
+                    <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-1">
+                      Generated Signature
+                    </h4>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
                       Using private key (d={keyPair.privateKey.d}, n={keyPair.privateKey.n})
                     </p>
@@ -161,10 +171,7 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
                   </div>
                 </div>
                 <div className="flex gap-2">
-                  <button
-                    onClick={copySignature}
-                    className="flex-1 btn-secondary text-sm py-2"
-                  >
+                  <button onClick={copySignature} className="flex-1 btn-secondary text-sm py-2">
                     Copy Signature
                   </button>
                   <button
@@ -177,6 +184,14 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
                 </div>
               </m.div>
             )}
+
+            {generatedSignature !== null && (
+              <ForgeryHunt
+                message={signMessage_input}
+                signature={generatedSignature}
+                publicKey={keyPair.publicKey}
+              />
+            )}
           </div>
         )}
 
@@ -184,7 +199,10 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
         {activeTab === 'verify' && (
           <div className="space-y-4">
             <div>
-              <label htmlFor="verify-message" className="text-sm font-semibold text-slate-600 dark:text-slate-400 mb-2 block">
+              <label
+                htmlFor="verify-message"
+                className="text-sm font-semibold text-slate-600 dark:text-slate-400 mb-2 block"
+              >
                 Message to verify:
               </label>
               <textarea
@@ -202,7 +220,10 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
             </div>
 
             <div>
-              <label htmlFor="verify-signature" className="text-sm font-semibold text-slate-600 dark:text-slate-400 mb-2 block">
+              <label
+                htmlFor="verify-signature"
+                className="text-sm font-semibold text-slate-600 dark:text-slate-400 mb-2 block"
+              >
                 Signature:
               </label>
               <input
@@ -228,7 +249,11 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
               Verify Signature
             </button>
 
-            {verificationError && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{verificationError}</p>}
+            {verificationError && (
+              <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+                {verificationError}
+              </p>
+            )}
 
             {verificationResult !== null && (
               <m.div
@@ -255,25 +280,31 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
                     <XCircle className="w-8 h-8 text-red-500 dark:text-red-400" />
                   )}
                 </div>
-                <div className={`p-4 rounded-xl ${
-                  verificationResult
-                    ? 'bg-green-100 dark:bg-green-500/20'
-                    : 'bg-red-100 dark:bg-red-500/20'
-                }`}>
-                  <p className={`text-sm font-medium ${
+                <div
+                  className={`p-4 rounded-xl ${
                     verificationResult
-                      ? 'text-green-700 dark:text-green-300'
-                      : 'text-red-700 dark:text-red-300'
-                  }`}>
+                      ? 'bg-green-100 dark:bg-green-500/20'
+                      : 'bg-red-100 dark:bg-red-500/20'
+                  }`}
+                >
+                  <p
+                    className={`text-sm font-medium ${
+                      verificationResult
+                        ? 'text-green-700 dark:text-green-300'
+                        : 'text-red-700 dark:text-red-300'
+                    }`}
+                  >
                     {verificationResult ? (
                       <>
                         <Sparkles className="w-4 h-4 inline mr-1" />
-                        The toy signature matches. Hash collisions and small keys mean this does not prove authenticity.
+                        The toy signature matches. Hash collisions and small keys mean this does not
+                        prove authenticity.
                       </>
                     ) : (
                       <>
                         <XCircle className="w-4 h-4 inline mr-1" />
-                        The signature does not match. The message may have been altered or signed with a different key.
+                        The signature does not match. The message may have been altered or signed
+                        with a different key.
                       </>
                     )}
                   </p>
@@ -283,7 +314,8 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
                 {verificationResult && (
                   <div className="mt-4 p-3 bg-slate-100 dark:bg-slate-800 rounded-lg">
                     <p className="text-xs text-slate-600 dark:text-slate-400">
-                      <strong>Try this:</strong> Change the message and verify again. Most changes fail, but this toy hash can collide.
+                      <strong>Try this:</strong> Change the message and verify again. Most changes
+                      fail, but this toy hash can collide.
                     </p>
                   </div>
                 )}

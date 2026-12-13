@@ -18,7 +18,9 @@ export function parseSignature(input: string, modulus: number): number | null {
   const text = input.trim();
   if (!/^\d+$/.test(text)) return null;
   const signature = Number(text);
-  return Number.isSafeInteger(signature) && signature >= 0 && signature < modulus ? signature : null;
+  return Number.isSafeInteger(signature) && signature >= 0 && signature < modulus
+    ? signature
+    : null;
 }
 
 function validSignature(signature: number, publicKey: { n: number; e: number }): boolean {
@@ -127,13 +129,15 @@ export function verifySignatureWithSteps(
   if (!validSignature(signature, publicKey)) {
     return {
       isValid: false,
-      steps: [{
-        stepNumber: 0,
-        type: 'verify-result',
-        title: 'Invalid Signature Input',
-        description: `The signature must be a whole number from 0 to ${publicKey.n - 1}.`,
-        values: { isValid: false },
-      }],
+      steps: [
+        {
+          stepNumber: 0,
+          type: 'verify-result',
+          title: 'Invalid Signature Input',
+          description: `The signature must be a whole number from 0 to ${publicKey.n - 1}.`,
+          values: { isValid: false },
+        },
+      ],
     };
   }
   const steps: SignatureStep[] = [];
@@ -242,4 +246,39 @@ export function verifySignature(
   const expectedHashNum = hashToNumber(messageHash, publicKey.n);
   const decryptedHashNum = modPow(signature, publicKey.e, publicKey.n);
   return decryptedHashNum === expectedHashNum;
+}
+
+export interface ForgeryResult {
+  forgedMessage: string;
+  attempts: number;
+}
+
+/**
+ * Search for a different message that an existing signature also verifies.
+ *
+ * This works only because the educational hash keeps 16 bits and the modulus is
+ * tiny, so roughly 1 in min(n, 65536) messages collides. With SHA-256 and a
+ * 2048-bit key the same search would need about 2^256 tries.
+ *
+ * A message containing a number has its first number changed (the classic
+ * "edit the amount" attack); otherwise a counter is appended.
+ */
+export function findForgery(
+  message: string,
+  signature: number,
+  publicKey: { n: number; e: number },
+  maxAttempts = 200_000
+): ForgeryResult | null {
+  const numberMatch = /\d+/.exec(message);
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const candidate = numberMatch
+      ? message.slice(0, numberMatch.index) +
+        String(attempt) +
+        message.slice(numberMatch.index + numberMatch[0].length)
+      : `${message} ${attempt}`;
+    if (candidate !== message && verifySignature(candidate, signature, publicKey)) {
+      return { forgedMessage: candidate, attempts: attempt };
+    }
+  }
+  return null;
 }
