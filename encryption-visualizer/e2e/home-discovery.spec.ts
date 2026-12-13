@@ -1,20 +1,21 @@
 import { test, expect } from '@playwright/test';
+import { lessons } from '../src/data/lessonCatalog';
 
 test('topic discovery combines search and category and recovers from no results', async ({ page }) => {
   await page.goto('/');
   const catalog = page.locator('#topics');
-  await expect(catalog.getByRole('status')).toHaveText('12 of 12 topics');
+  await expect(catalog.getByRole('status')).toHaveText(`${lessons.length} of ${lessons.length} topics`);
   await catalog.getByRole('button', { name: 'Symmetric', exact: true }).click();
-  await expect(catalog.getByRole('status')).toHaveText('3 of 12 topics');
+  await expect(catalog.getByRole('status')).toHaveText(`3 of ${lessons.length} topics`);
   const search = page.getByRole('searchbox', { name: 'Search algorithm topics' });
   await search.fill('padding');
-  await expect(catalog.getByRole('status')).toHaveText('1 of 12 topics');
+  await expect(catalog.getByRole('status')).toHaveText(`1 of ${lessons.length} topics`);
   await expect(catalog.getByRole('link', { name: /Padding Schemes/ })).toBeVisible();
   await search.fill('nonexistent topic');
   await expect(catalog.getByRole('heading', { name: 'No matching topics' })).toBeVisible();
   await catalog.getByRole('button', { name: 'Clear filters' }).click();
   await expect(search).toHaveValue('');
-  await expect(catalog.getByRole('status')).toHaveText('12 of 12 topics');
+  await expect(catalog.getByRole('status')).toHaveText(`${lessons.length} of ${lessons.length} topics`);
   await catalog.getByRole('link', { name: /AES Encryption/ }).click();
   await expect(page).toHaveURL(/\/aes$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('AES');

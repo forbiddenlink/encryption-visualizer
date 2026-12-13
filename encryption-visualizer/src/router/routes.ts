@@ -13,6 +13,7 @@ export const ROUTES = {
   PASSWORD_HASHING: '/password-hashing',
   TLS: '/tls',
   CRYPTANALYSIS: '/cryptanalysis',
+  POST_QUANTUM: '/post-quantum',
   COMPARE: '/compare',
   LEARNING_PATHS: '/learn',
   GLOSSARY: '/glossary',

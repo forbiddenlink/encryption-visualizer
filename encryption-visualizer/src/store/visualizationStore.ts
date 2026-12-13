@@ -6,8 +6,9 @@ import type { CryptanalysisStep } from '@/lib/types/cryptanalysis';
 import type { HMACStep } from '@/lib/types/hmac';
 import type { PaddingStep } from '@/lib/types/padding';
 import type { PasswordHashStep } from '@/lib/types/password-hashing';
+import type { PQStep } from '@/lib/types/post-quantum';
 
-export type VisualizationSteps = AESStep[] | RSAStep[] | HashStep[] | SignatureStep[] | DHStep[] | BlockModeStep[] | TLSStep[] | ECCStep[] | CryptanalysisStep[] | HMACStep[] | PaddingStep[] | PasswordHashStep[];
+export type VisualizationSteps = AESStep[] | RSAStep[] | HashStep[] | SignatureStep[] | DHStep[] | BlockModeStep[] | TLSStep[] | ECCStep[] | CryptanalysisStep[] | HMACStep[] | PaddingStep[] | PasswordHashStep[] | PQStep[];
 
 interface VisualizationStore extends VisualizationState {
   sessionPath: string | null;

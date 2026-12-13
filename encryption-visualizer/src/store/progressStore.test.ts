@@ -28,7 +28,7 @@ describe('learning progression', () => {
     expect(learningPaths.flatMap((path) => path.modules).every((module) => lessons.some((lesson) => module.algorithmPage === `/${lesson.slug}`))).toBe(true);
   });
 
-  it('counts all twelve lessons and awards completion and quiz achievements', () => {
+  it('counts every lesson and awards completion and quiz achievements', () => {
     const store = useProgressStore.getState();
     lessons.forEach((lesson) => store.saveQuizScore(lesson.slug, 9, 10));
     expect(store.getCompletionPercentage()).toBe(100);
@@ -40,7 +40,7 @@ describe('learning progression', () => {
     const store = useProgressStore.getState();
     lessons.forEach((lesson) => store.recordVisit(lesson.slug));
     store.recordVisit('aes');
-    expect(useProgressStore.getState().visitedAlgorithms).toHaveLength(12);
+    expect(useProgressStore.getState().visitedAlgorithms).toHaveLength(lessons.length);
     expect(useProgressStore.getState().lastVisitedAlgorithm).toBe('aes');
     expect(useProgressStore.getState().achievements).toContain('explorer');
     store.saveQuizScore('aes', 1, 0);

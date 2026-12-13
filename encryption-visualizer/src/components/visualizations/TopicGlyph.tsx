@@ -52,6 +52,9 @@ export const TopicGlyph = ({ slug }: { slug: string }) => {
     case 'tls':
       diagram = <><path d="M26 15V99M134 15V99M26 28H134M134 48H26M26 69H134M134 89H26" /><path d="M125 23L134 28L125 33M35 43L26 48L35 53M125 64L134 69L125 74M35 84L26 89L35 94" stroke={accent} />{label(80, 23, 'ClientHello')}{label(80, 43, 'ServerHello')}{label(80, 64, 'Finished')}{label(80, 84, 'Application data')}</>;
       break;
+    case 'post-quantum':
+      diagram = <><circle cx="80" cy="56" r="7" fill={accent} stroke={accent} /><ellipse cx="80" cy="56" rx="42" ry="16" /><ellipse cx="80" cy="56" rx="42" ry="16" transform="rotate(60 80 56)" /><ellipse cx="80" cy="56" rx="42" ry="16" transform="rotate(120 80 56)" />{label(80, 106, 'Shor · Grover')}</>;
+      break;
     default:
       diagram = <>{[24, 37, 18, 59, 33, 72, 27, 45, 20, 52, 31].map((height, i) => <path key={i} d={`M${24 + i * 11} 87V${87 - height}`} stroke={i === 5 ? accent : 'currentColor'} strokeWidth="5" />)}<path d="M14 88H153" />{label(80, 105, 'letter frequency')}</>;
   }

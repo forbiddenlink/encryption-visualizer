@@ -118,6 +118,14 @@
       ]
     },
     {
+      "path": "/post-quantum",
+      "heading": "What quantum computers break",
+      "body": [
+        "Shor's algorithm factors integers and solves discrete logarithms efficiently on a large quantum computer. That would break RSA, Diffie-Hellman, elliptic curve cryptography and the signatures built on them.",
+        "Grover's algorithm only speeds up brute-force search quadratically, so AES-256 and SHA-256 stay strong. NIST standardized ML-KEM, ML-DSA and SLH-DSA in 2024 as replacements, and hybrid key exchange is already deployed in major browsers."
+      ]
+    },
+    {
       "path": "/compare",
       "heading": "Compare algorithms",
       "body": [

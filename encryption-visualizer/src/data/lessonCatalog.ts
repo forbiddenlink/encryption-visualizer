@@ -17,4 +17,5 @@ export const lessons: Lesson[] = [
   { slug: 'password-hashing', title: 'Password Hashing', category: 'Hashing' },
   { slug: 'hmac', title: 'HMAC', category: 'Authentication' },
   { slug: 'padding', title: 'Padding Schemes', category: 'Symmetric' },
+  { slug: 'post-quantum', title: 'What Quantum Computers Break', category: 'Security' },
 ];

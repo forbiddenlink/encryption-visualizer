@@ -12,6 +12,7 @@ import { eccQuizQuestions } from '../src/data/quizzes/eccQuiz';
 import { aesQuizQuestions } from '../src/data/quizzes/aesQuiz';
 import { diffieHellmanQuizQuestions } from '../src/data/quizzes/diffieHellmanQuiz';
 import { tlsQuizQuestions } from '../src/data/quizzes/tlsQuiz';
+import { postQuantumQuizQuestions } from '../src/data/quizzes/postQuantumQuiz';
 
 const quizzes = {
   'password-hashing': passwordHashingQuizQuestions,
@@ -26,28 +27,30 @@ const quizzes = {
   'aes': aesQuizQuestions,
   'diffie-hellman': diffieHellmanQuizQuestions,
   'tls': tlsQuizQuestions,
+  'post-quantum': postQuantumQuizQuestions,
 };
 
 for (const [slug, questions] of Object.entries(quizzes)) {
   test(`${slug} quiz saves completion and feedback`, async ({ page }) => {
     await page.goto(`/${slug}`);
     const quiz = page.locator('#lesson-quiz');
-    for (let i = 0; i < 10; i++) {
+    const count = Math.min(10, questions.length);
+    for (let i = 0; i < count; i++) {
       const text = await quiz.locator('h3').last().innerText();
       const question = questions.find((item) => item.question === text);
       expect(question, text).toBeDefined();
       const answer = question!.options[i === 0 ? (question!.correct + 1) % question!.options.length : question!.correct];
       await quiz.getByRole('button', { name: answer, exact: true }).click();
       await expect(quiz.getByRole('button', { name: question!.options[question!.correct], exact: true })).toBeDisabled();
-      if (i < 9) {
+      if (i < count - 1) {
         await quiz.getByRole('button', { name: 'Next Question', exact: true }).click();
         await expect(quiz.locator('h3').last()).not.toHaveText(text);
       } else await quiz.getByRole('button', { name: 'See Results', exact: true }).click();
     }
     await expect.poll(async () => page.evaluate((id) => JSON.parse(localStorage.getItem('cryptoviz-progress')!).state.completedAlgorithms.includes(id), slug)).toBe(true);
     const state = await page.evaluate(() => JSON.parse(localStorage.getItem('cryptoviz-progress')!).state);
-    expect(state.quizScores[slug].score).toBe(9);
-    expect(state.quizScores[slug].total).toBe(10);
+    expect(state.quizScores[slug].score).toBe(count - 1);
+    expect(state.quizScores[slug].total).toBe(count);
     await mkdir('../design-research/screenshots/states', { recursive: true });
     await quiz.screenshot({ path: `../design-research/screenshots/states/${slug}-quiz-result-1440.png` });
     await page.reload();

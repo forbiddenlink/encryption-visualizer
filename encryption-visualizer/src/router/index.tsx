@@ -19,6 +19,7 @@ const PaddingPage = lazy(() => import('@/pages/PaddingPage').then(m => ({ defaul
 const PasswordHashingPage = lazy(() => import('@/pages/PasswordHashingPage').then(m => ({ default: m.PasswordHashingPage })));
 const TLSPage = lazy(() => import('@/pages/TLSPage').then(m => ({ default: m.TLSPage })));
 const CryptanalysisPage = lazy(() => import('@/pages/CryptanalysisPage').then(m => ({ default: m.CryptanalysisPage })));
+const PostQuantumPage = lazy(() => import('@/pages/PostQuantumPage').then(m => ({ default: m.PostQuantumPage })));
 const ComparePage = lazy(() => import('@/pages/ComparePage').then(m => ({ default: m.ComparePage })));
 const LearningPathsPage = lazy(() => import('@/pages/LearningPathsPage').then(m => ({ default: m.LearningPathsPage })));
 const GlossaryPage = lazy(() => import('@/pages/GlossaryPage').then(m => ({ default: m.GlossaryPage })));
@@ -51,6 +52,7 @@ export const router = createBrowserRouter([
       { path: ROUTES.PASSWORD_HASHING.slice(1), element: <LazyPage><PasswordHashingPage /></LazyPage> },
       { path: ROUTES.TLS.slice(1), element: <LazyPage><TLSPage /></LazyPage> },
       { path: ROUTES.CRYPTANALYSIS.slice(1), element: <LazyPage><CryptanalysisPage /></LazyPage> },
+      { path: ROUTES.POST_QUANTUM.slice(1), element: <LazyPage><PostQuantumPage /></LazyPage> },
       { path: ROUTES.COMPARE.slice(1), element: <LazyPage><ComparePage /></LazyPage> },
       { path: ROUTES.LEARNING_PATHS.slice(1), element: <LazyPage><LearningPathsPage /></LazyPage> },
       { path: ROUTES.GLOSSARY.slice(1), element: <LazyPage><GlossaryPage /></LazyPage> },
