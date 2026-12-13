@@ -81,8 +81,8 @@ export const ComparePage = () => {
           <thead>
             <tr className="border-b border-slate-200 dark:border-slate-700">
               <th className="text-left py-3 pr-4 text-slate-500 dark:text-slate-400 font-semibold">Feature</th>
-              <th className="text-left py-3 px-4 text-blue-600 dark:text-cyber-cyan font-semibold">{leftAlgorithm.toUpperCase()}</th>
-              <th className="text-left py-3 pl-4 text-purple-600 dark:text-purple-400 font-semibold">{rightAlgorithm.toUpperCase()}</th>
+              <th className="text-left py-3 px-4 text-[var(--accent)] dark:text-cyber-cyan font-semibold">{leftAlgorithm.toUpperCase()}</th>
+              <th className="text-left py-3 pl-4 text-[var(--accent)] font-semibold">{rightAlgorithm.toUpperCase()}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 dark:divide-slate-800">

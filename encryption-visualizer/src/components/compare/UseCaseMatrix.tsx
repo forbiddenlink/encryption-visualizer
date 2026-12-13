@@ -82,16 +82,16 @@ const algorithms: Algorithm[] = ['AES', 'RSA', 'SHA-256', 'HMAC', 'DH', 'Signatu
 const suitabilityConfig = {
   recommended: {
     icon: Star,
-    bg: 'bg-emerald-500/20',
-    text: 'text-emerald-400',
-    border: 'border-emerald-500/30',
+    bg: 'bg-[var(--success)]/15',
+    text: 'text-[var(--success)]',
+    border: 'border-[var(--success)]/30',
     label: 'Recommended',
   },
   possible: {
     icon: Check,
-    bg: 'bg-amber-500/20',
-    text: 'text-amber-400',
-    border: 'border-amber-500/30',
+    bg: 'bg-[var(--warn)]/15',
+    text: 'text-[var(--warn)]',
+    border: 'border-[var(--warn)]/30',
     label: 'Possible',
   },
   'not-suitable': {
