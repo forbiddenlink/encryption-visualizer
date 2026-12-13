@@ -3,6 +3,7 @@ import { LessonHeader } from '@/components/learning/LessonHeader';
 import { useExpandedSections } from '@/hooks/useExpandedSections';
 import { useAutoAdvance } from '@/hooks/useAutoAdvance';
 import { TriageBoard } from '@/components/visualizations/PostQuantum/TriageBoard';
+import { HarvestTimeline } from '@/components/visualizations/PostQuantum/HarvestTimeline';
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import { pqSteps } from '@/lib/crypto/post-quantum';
 import { useVisualizationStore } from '@/store/visualizationStore';
@@ -63,12 +64,12 @@ export const PostQuantumPage = () => {
               <div className="flex-1">
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1">Run the triage</h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                  Step through each attack and watch every algorithm move to Broken, Weakened, or Holds.
+                  Step through each attack, or switch the board to Pick an attack and apply Shor and Grover yourself.
                 </p>
               </div>
               <button
                 onClick={handleStart}
-                className="px-6 py-3 bg-indigo-600 rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
+                className="px-6 py-3 bg-[var(--action)] rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
               >
                 <Atom className="w-5 h-5" />
                 Start Quantum Triage
@@ -80,7 +81,7 @@ export const PostQuantumPage = () => {
             <div className="glass-card p-4 sm:p-6 space-y-4 sm:space-y-6">
               <div className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-indigo-600 transition-all duration-300"
+                  className="h-full bg-[var(--action)] transition-all duration-300"
                   style={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
                 />
               </div>
@@ -92,7 +93,7 @@ export const PostQuantumPage = () => {
                     aria-label="Reset visualization"
                     className="p-2 sm:p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 hover:scale-110 active:scale-95"
                   >
-                    <ArrowRightLeft className="w-4 h-4 sm:w-5 sm:h-5 text-indigo-600 dark:text-indigo-400" />
+                    <ArrowRightLeft className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--accent)] dark:text-[var(--accent)]" />
                   </button>
 
                   <button
@@ -106,7 +107,7 @@ export const PostQuantumPage = () => {
 
                   <button
                     onClick={isPlaying ? pause : play}
-                    className="px-6 sm:px-8 py-3 sm:py-4 bg-indigo-600 rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all"
+                    className="px-6 sm:px-8 py-3 sm:py-4 bg-[var(--action)] rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all"
                   >
                     {isPlaying ? 'Pause' : 'Play'}
                   </button>
@@ -130,7 +131,7 @@ export const PostQuantumPage = () => {
                         onClick={() => setSpeed(s)}
                         className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-bold transition-all ${
                           speed === s
-                            ? 'bg-indigo-600 text-white'
+                            ? 'bg-[var(--action)] text-white'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
                         }`}
                       >
@@ -150,6 +151,10 @@ export const PostQuantumPage = () => {
           <ErrorBoundary>
             <TriageBoard currentStep={currentStep} />
           </ErrorBoundary>
+
+          <ErrorBoundary>
+            <HarvestTimeline />
+          </ErrorBoundary>
         </div>
 
         {/* Right Column: Educational Content */}
@@ -160,8 +165,8 @@ export const PostQuantumPage = () => {
             onToggle={() => toggleSection('whatChanges')}
           >
             <div className="flex items-start gap-3">
-              <div className="p-2 bg-indigo-100 dark:bg-indigo-500/20 rounded-lg">
-                <Info className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+              <div className="p-2 bg-[var(--surface-quiet)] dark:bg-[var(--surface-quiet)] rounded-lg">
+                <Info className="w-5 h-5 text-[var(--accent)] dark:text-[var(--accent)]" />
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{content.whatChanges.content}</p>
             </div>
@@ -177,14 +182,14 @@ export const PostQuantumPage = () => {
                 <div key={item.name} className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl">
                   <div className="flex items-center justify-between mb-2">
                     <h4 className="font-bold text-slate-900 dark:text-white text-sm">{item.name}</h4>
-                    <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase bg-indigo-100 dark:bg-indigo-500/20 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-bold text-[var(--accent)] dark:text-[var(--accent)] uppercase bg-[var(--surface-quiet)] dark:bg-[var(--surface-quiet)] px-2 py-0.5 rounded-full">
                       {item.effect}
                     </span>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-slate-400 mb-2">{item.description}</p>
                   <a
                     href={item.link}
-                    className="text-xs text-indigo-500 dark:text-indigo-300 underline hover:text-indigo-700 dark:hover:text-indigo-200 transition-colors flex items-center gap-1"
+                    className="text-xs text-[var(--accent)] dark:text-[var(--accent)] underline hover:text-[var(--action-hover)]  transition-colors flex items-center gap-1"
                   >
                     <Link2 className="w-3 h-3" />
                     See the algorithm it targets
@@ -220,7 +225,7 @@ export const PostQuantumPage = () => {
                 <div key={item.name} className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl">
                   <div className="flex items-center justify-between mb-2">
                     <h4 className="font-bold text-slate-900 dark:text-white text-sm">{item.name}</h4>
-                    <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase bg-indigo-100 dark:bg-indigo-500/20 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-bold text-[var(--accent)] dark:text-[var(--accent)] uppercase bg-[var(--surface-quiet)] dark:bg-[var(--surface-quiet)] px-2 py-0.5 rounded-full">
                       {item.role}
                     </span>
                   </div>
@@ -266,8 +271,8 @@ export const PostQuantumPage = () => {
                 const Icon = iconMap[example.icon as keyof typeof iconMap] || Globe;
                 return (
                   <div key={idx} className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl flex items-center gap-3">
-                    <div className="p-2 bg-indigo-100 dark:bg-indigo-500/20 rounded-lg flex-shrink-0">
-                      <Icon className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                    <div className="p-2 bg-[var(--surface-quiet)] dark:bg-[var(--surface-quiet)] rounded-lg flex-shrink-0">
+                      <Icon className="w-4 h-4 text-[var(--accent)] dark:text-[var(--accent)]" />
                     </div>
                     <div>
                       <h4 className="text-xs font-bold text-slate-900 dark:text-white mb-0.5">{example.name}</h4>
@@ -316,10 +321,10 @@ export const PostQuantumPage = () => {
                   className="block bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-cyber-surface transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+                    <span className="text-[10px] font-semibold text-[var(--accent)] dark:text-[var(--accent)] uppercase tracking-wider">
                       {resource.type}
                     </span>
-                    <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-indigo-500 transition-colors" />
+                    <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[var(--action-hover)] transition-colors" />
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-0.5">{resource.name}</h4>
                   <p className="text-xs text-slate-500 dark:text-slate-400">{resource.description}</p>
