@@ -7,6 +7,7 @@ import { useAutoAdvance } from '@/hooks/useAutoAdvance';
 import { BlockModesVisualizer } from '@/components/visualizations/BlockModes/BlockModesVisualizer';
 import { ECBDiagram } from '@/components/visualizations/BlockModes/ECBDiagram';
 import { CBCDiagram } from '@/components/visualizations/BlockModes/CBCDiagram';
+import { EcbImageDemo } from '@/components/visualizations/BlockModes/EcbImageDemo';
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import {
   encryptECBWithSteps,
@@ -600,6 +601,10 @@ export const BlockModesPage = () => {
           />
         </div>
       </div>
+
+      <ErrorBoundary>
+        <EcbImageDemo />
+      </ErrorBoundary>
     </div>
   );
 };
