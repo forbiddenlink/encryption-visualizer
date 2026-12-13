@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { EcbImageDemo } from './EcbImageDemo';
 import { fitWithin, makePadlockImage } from './ecbImageSample';
 
@@ -28,6 +28,34 @@ describe('EcbImageDemo', () => {
   });
 });
 
+describe('EcbImageDemo controls', () => {
+  it('toggles the block grid overlay', () => {
+    render(<EcbImageDemo />);
+    expect(screen.queryAllByTestId('block-grid')).toHaveLength(0);
+    fireEvent.click(screen.getByRole('checkbox', { name: /block grid/i }));
+    expect(screen.getAllByTestId('block-grid').length).toBeGreaterThan(0);
+  });
+
+  it('switches to one mode with ECB, CBC and CTR choices', () => {
+    render(<EcbImageDemo />);
+    fireEvent.click(screen.getByRole('button', { name: 'One mode' }));
+    expect(screen.getByRole('figure', { name: /^Encrypted \(ECB\)/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'CTR' }));
+    expect(screen.getByRole('figure', { name: /^Encrypted \(CTR\)/ })).toBeInTheDocument();
+  });
+
+  it('shows how often the focused ECB block repeats', async () => {
+    render(<EcbImageDemo />);
+    const ecb = screen.getByRole('group', { name: /^ECB blocks/ });
+    // The padlock's top-left block is background, so it repeats many times.
+    // Keep nudging until the async encryption has finished and the inspector is live.
+    await waitFor(() => {
+      fireEvent.keyDown(ecb, { key: 'ArrowRight' });
+      expect(screen.getByText(/This block appears [\d,]{2,} times/)).toBeInTheDocument();
+    });
+  });
+});
+
 describe('ecbImageSample', () => {
   it('draws a 128x128 opaque padlock with a few flat colors', () => {
     const img = makePadlockImage();
@@ -44,5 +72,10 @@ describe('ecbImageSample', () => {
   it('downscales to at most 160px on the long side and never upscales', () => {
     expect(fitWithin(800, 400)).toEqual({ width: 160, height: 80 });
     expect(fitWithin(100, 50)).toEqual({ width: 100, height: 50 });
+  });
+
+  it('snaps the width to a multiple of 4', () => {
+    expect(fitWithin(150, 150).width % 4).toBe(0);
+    expect(fitWithin(101, 90)).toEqual({ width: 100, height: 90 });
   });
 });

@@ -429,10 +429,6 @@ export const BlockModesPage = () => {
             </div>
           </EducationalCard>
 
-          <ErrorBoundary>
-            <EcbImageDemo />
-          </ErrorBoundary>
-
           {/* Mode Comparison */}
           <EducationalCard
             title={blockModesEducationalContent.modeComparison.title}
@@ -605,6 +601,10 @@ export const BlockModesPage = () => {
           />
         </div>
       </div>
+
+      <ErrorBoundary>
+        <EcbImageDemo />
+      </ErrorBoundary>
     </div>
   );
 };

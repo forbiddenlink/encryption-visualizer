@@ -50,10 +50,15 @@ export function makePadlockImage(size = 128): RgbaImage {
 /** Largest allowed long side for uploaded images. */
 export const MAX_UPLOAD_SIDE = 160;
 
+/**
+ * Fit within `max` on the long side, never upscale, and snap the width down to
+ * a multiple of 4 pixels so every 16-byte AES block stays inside one row.
+ */
 export function fitWithin(width: number, height: number, max = MAX_UPLOAD_SIDE) {
   const scale = Math.min(1, max / Math.max(width, height));
+  const snapped = Math.max(4, Math.floor((width * scale) / 4) * 4);
   return {
-    width: Math.max(1, Math.round(width * scale)),
+    width: snapped,
     height: Math.max(1, Math.round(height * scale)),
   };
 }
