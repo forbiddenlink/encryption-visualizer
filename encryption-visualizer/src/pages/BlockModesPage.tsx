@@ -142,10 +142,10 @@ export const BlockModesPage = () => {
                   className={`px-4 py-2 rounded-lg font-bold text-sm transition-all ${
                     activeMode === mode
                       ? mode === 'ecb'
-                        ? 'bg-red-600 text-white'
+                        ? 'bg-red-700 text-white'
                         : mode === 'cbc'
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-green-600 text-white'
+                          ? 'bg-[var(--action)] text-white'
+                          : 'bg-green-700 text-white'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                   }`}
                 >
@@ -169,7 +169,7 @@ export const BlockModesPage = () => {
                   value={plaintext}
                   onChange={(e) => { setPlaintext(e.target.value); setInputError(''); }}
                   maxLength={MAX_VISUALIZATION_BYTES}
-                  className="w-full px-4 py-3 bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white font-mono text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-3 bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white font-mono text-sm resize-none focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                   rows={3}
                   placeholder="Enter message to encrypt..."
                 />
@@ -187,22 +187,22 @@ export const BlockModesPage = () => {
                   value={key}
                   onChange={(e) => { setKey(e.target.value); setInputError(''); setPatternDemo(null); }}
                   maxLength={16}
-                  className="w-full px-4 py-3 bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-3 bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                   placeholder="Shorter keys are zero-padded..."
                 />
               </div>
 
-              {inputError && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{inputError}</p>}
+              {inputError && <p role="alert" className="text-sm text-[var(--danger)]">{inputError}</p>}
 
               <div className="flex gap-3">
                 <button
                   onClick={handleEncrypt}
                   className={`flex-1 py-3 rounded-xl font-bold text-white transition-all hover:scale-105 active:scale-95 ${
                     activeMode === 'ecb'
-                      ? 'bg-red-600 hover:bg-red-700'
+                      ? 'bg-red-700 hover:bg-red-800'
                       : activeMode === 'cbc'
-                        ? 'bg-blue-600 hover:bg-blue-700'
-                        : 'bg-green-600 hover:bg-green-700'
+                        ? 'bg-[var(--accent)] hover:bg-[var(--action-hover)]'
+                        : 'bg-[var(--success)] hover:bg-[var(--success)]/20'
                   }`}
                 >
                   Encrypt with {activeMode.toUpperCase()}
@@ -227,10 +227,10 @@ export const BlockModesPage = () => {
                 <div
                   className={`h-full transition-all duration-300 ${
                     activeMode === 'ecb'
-                      ? 'bg-red-600'
+                      ? 'bg-[var(--danger)]'
                       : activeMode === 'cbc'
-                        ? 'bg-blue-600'
-                        : 'bg-green-600'
+                        ? 'bg-[var(--accent)]'
+                        : 'bg-[var(--success)]'
                   }`}
                   style={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
                 />
@@ -243,7 +243,7 @@ export const BlockModesPage = () => {
                       aria-label="Reset visualization"
                     className="p-2 sm:p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 hover:scale-110 active:scale-95"
                   >
-                    <Layers className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 dark:text-blue-400" />
+                    <Layers className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--accent)]" />
                   </button>
 
                   <button
@@ -259,10 +259,10 @@ export const BlockModesPage = () => {
                     onClick={isPlaying ? pause : play}
                     className={`px-6 sm:px-8 py-3 sm:py-4 rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all ${
                       activeMode === 'ecb'
-                        ? 'bg-red-600'
+                        ? 'bg-red-700'
                         : activeMode === 'cbc'
-                          ? 'bg-blue-600'
-                          : 'bg-green-600'
+                          ? 'bg-[var(--accent)]'
+                          : 'bg-[var(--success)]'
                     }`}
                   >
                     {isPlaying ? 'Pause' : 'Play'}
@@ -290,10 +290,10 @@ export const BlockModesPage = () => {
                         className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-bold transition-all ${
                           speed === s
                             ? activeMode === 'ecb'
-                              ? 'bg-red-600 text-white'
+                              ? 'bg-red-700 text-white'
                               : activeMode === 'cbc'
-                                ? 'bg-blue-600 text-white'
-                                : 'bg-green-600 text-white'
+                                ? 'bg-[var(--action)] text-white'
+                                : 'bg-green-700 text-white'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
                         }`}
                       >
@@ -342,7 +342,7 @@ export const BlockModesPage = () => {
           {patternDemo && (
             <div className="glass-card p-6 space-y-4">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-red-500" />
+                <AlertTriangle className="w-5 h-5 text-[var(--danger)]" />
                 ECB Pattern Problem Demonstration
               </h3>
               <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -350,36 +350,36 @@ export const BlockModesPage = () => {
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-4 bg-red-50 dark:bg-red-500/10 rounded-xl border border-red-200 dark:border-red-500/30">
-                  <div className="text-sm font-bold text-red-600 dark:text-red-400 mb-2">
+                <div className="p-4 bg-[var(--danger)]/10 rounded-xl border border-[var(--danger)]/40 dark:border-[var(--danger)]/30">
+                  <div className="text-sm font-bold text-[var(--danger)] mb-2">
                     ECB (Patterns Visible!)
                   </div>
                   {patternDemo.ecbCiphertext.map((block, idx) => (
                     <div
                       key={idx}
-                      className="text-xs font-mono text-red-700 dark:text-red-300 truncate"
+                      className="text-xs font-mono text-[var(--danger)] truncate"
                     >
                       Block {idx + 1}: {block.slice(0, 20)}...
                     </div>
                   ))}
-                  <div className="mt-2 text-xs text-red-600 dark:text-red-400 font-bold">
+                  <div className="mt-2 text-xs text-[var(--danger)] font-bold">
                     The four data blocks match; the final padding block differs.
                   </div>
                 </div>
 
-                <div className="p-4 bg-blue-50 dark:bg-blue-500/10 rounded-xl border border-blue-200 dark:border-blue-500/30">
-                  <div className="text-sm font-bold text-blue-600 dark:text-blue-400 mb-2">
+                <div className="p-4 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/10 rounded-xl border border-[var(--accent)]/40 dark:border-[var(--accent)]/30">
+                  <div className="text-sm font-bold text-[var(--accent)] mb-2">
                     CBC (Toy XOR Chaining)
                   </div>
                   {patternDemo.cbcCiphertext.map((block, idx) => (
                     <div
                       key={idx}
-                      className="text-xs font-mono text-blue-700 dark:text-blue-300 truncate"
+                      className="text-xs font-mono text-[var(--accent)] truncate"
                     >
                       Block {idx + 1}: {block.slice(0, 20)}...
                     </div>
                   ))}
-                  <div className="mt-2 text-xs text-blue-600 dark:text-blue-400 font-bold">
+                  <div className="mt-2 text-xs text-[var(--accent)] font-bold">
                     Distinct ciphertext blocks: {new Set(patternDemo.cbcCiphertext).size} of {patternDemo.cbcCiphertext.length}.
                   </div>
                 </div>
@@ -397,8 +397,8 @@ export const BlockModesPage = () => {
             onToggle={() => toggleSection('whatAreBlockModes')}
           >
             <div className="flex items-start gap-3">
-              <div className="p-2 bg-blue-100 dark:bg-blue-500/20 rounded-lg">
-                <Info className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+              <div className="p-2 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 rounded-lg">
+                <Info className="w-5 h-5 text-[var(--accent)]" />
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 {blockModesEducationalContent.whatAreBlockModes.content}
@@ -420,7 +420,7 @@ export const BlockModesPage = () => {
                 {blockModesEducationalContent.ecbPenguinProblem.lessons.map(
                   (lesson, idx) => (
                     <div key={idx} className="flex items-start gap-2">
-                      <AlertTriangle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
+                      <AlertTriangle className="w-4 h-4 text-[var(--danger)] flex-shrink-0 mt-0.5" />
                       <p className="text-xs text-slate-600 dark:text-slate-400">{lesson}</p>
                     </div>
                   )
@@ -446,20 +446,20 @@ export const BlockModesPage = () => {
                       {mode.name}
                     </h4>
                     {mode.authenticated && (
-                      <Shield className="w-3 h-3 text-green-500" />
+                      <Shield className="w-3 h-3 text-[var(--success)]" />
                     )}
                     {!mode.patternSafe && (
-                      <AlertTriangle className="w-3 h-3 text-red-500" />
+                      <AlertTriangle className="w-3 h-3 text-[var(--danger)]" />
                     )}
                   </div>
                   <div className="flex gap-2 mb-2">
                     <span
-                      className={`text-[10px] px-2 py-0.5 rounded ${mode.parallel ? 'bg-green-100 dark:bg-green-500/20 text-green-700 dark:text-green-400' : 'bg-slate-100 dark:bg-slate-700 text-slate-500'}`}
+                      className={`text-[10px] px-2 py-0.5 rounded ${mode.parallel ? 'bg-[var(--success)]/10 dark:bg-[var(--success)]/15 text-[var(--success)]' : 'bg-slate-100 dark:bg-slate-700 text-slate-500'}`}
                     >
                       {mode.parallel ? 'Parallel' : 'Sequential'}
                     </span>
                     <span
-                      className={`text-[10px] px-2 py-0.5 rounded ${mode.authenticated ? 'bg-green-100 dark:bg-green-500/20 text-green-700 dark:text-green-400' : 'bg-slate-100 dark:bg-slate-700 text-slate-500'}`}
+                      className={`text-[10px] px-2 py-0.5 rounded ${mode.authenticated ? 'bg-[var(--success)]/10 dark:bg-[var(--success)]/15 text-[var(--success)]' : 'bg-slate-100 dark:bg-slate-700 text-slate-500'}`}
                     >
                       {mode.authenticated ? 'Authenticated' : 'No Auth'}
                     </span>
@@ -482,16 +482,16 @@ export const BlockModesPage = () => {
               {blockModesEducationalContent.securityNotes.notes.map((note, idx) => (
                 <div key={idx} className="flex items-start gap-2">
                   {note.type === 'strength' && (
-                    <CheckCircle className="w-4 h-4 text-green-500 dark:text-green-400 flex-shrink-0 mt-0.5" />
+                    <CheckCircle className="w-4 h-4 text-[var(--success)] flex-shrink-0 mt-0.5" />
                   )}
                   {note.type === 'warning' && (
-                    <AlertTriangle className="w-4 h-4 text-yellow-500 dark:text-yellow-400 flex-shrink-0 mt-0.5" />
+                    <AlertTriangle className="w-4 h-4 text-[var(--warn)] flex-shrink-0 mt-0.5" />
                   )}
                   {note.type === 'danger' && (
-                    <XCircle className="w-4 h-4 text-red-500 dark:text-red-400 flex-shrink-0 mt-0.5" />
+                    <XCircle className="w-4 h-4 text-[var(--danger)] flex-shrink-0 mt-0.5" />
                   )}
                   {note.type === 'info' && (
-                    <Info className="w-4 h-4 text-blue-500 dark:text-blue-400 flex-shrink-0 mt-0.5" />
+                    <Info className="w-4 h-4 text-[var(--accent)] flex-shrink-0 mt-0.5" />
                   )}
                   <p className="text-xs text-slate-600 dark:text-slate-300">{note.text}</p>
                 </div>
@@ -513,8 +513,8 @@ export const BlockModesPage = () => {
                     key={idx}
                     className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl flex items-center gap-3"
                   >
-                    <div className="p-2 bg-blue-100 dark:bg-blue-500/20 rounded-lg flex-shrink-0">
-                      <Icon className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                    <div className="p-2 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 rounded-lg flex-shrink-0">
+                      <Icon className="w-4 h-4 text-[var(--accent)]" />
                     </div>
                     <div>
                       <h4 className="text-xs font-bold text-slate-900 dark:text-white mb-0.5">
@@ -544,15 +544,15 @@ export const BlockModesPage = () => {
                   className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl"
                 >
                   <div className="flex items-center gap-2 mb-2">
-                    <XCircle className="w-4 h-4 text-red-500 dark:text-red-400 flex-shrink-0" />
+                    <XCircle className="w-4 h-4 text-[var(--danger)] flex-shrink-0" />
                     <h4 className="font-bold text-slate-900 dark:text-white text-sm">
                       {mistake.mistake}
                     </h4>
                   </div>
-                  <p className="text-xs text-red-600 dark:text-red-400 mb-1">{mistake.why}</p>
+                  <p className="text-xs text-[var(--danger)] mb-1">{mistake.why}</p>
                   <div className="flex items-start gap-1.5 mt-2">
-                    <Lightbulb className="w-3 h-3 text-green-500 dark:text-green-400 flex-shrink-0 mt-0.5" />
-                    <p className="text-xs text-green-600 dark:text-green-400">
+                    <Lightbulb className="w-3 h-3 text-[var(--success)] flex-shrink-0 mt-0.5" />
+                    <p className="text-xs text-[var(--success)]">
                       {mistake.solution}
                     </p>
                   </div>
@@ -577,10 +577,10 @@ export const BlockModesPage = () => {
                   className="block bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-cyber-surface transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
+                    <span className="text-[10px] font-semibold text-[var(--accent)] uppercase tracking-wider">
                       {resource.type}
                     </span>
-                    <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-blue-500 transition-colors" />
+                    <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[var(--accent)] transition-colors" />
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-0.5">
                     {resource.name}

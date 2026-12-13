@@ -79,9 +79,9 @@ const performanceData: PerformanceEntry[] = [
 const maxOps = Math.max(...performanceData.map((d) => d.opsPerSecond));
 
 const categoryLabels: Record<string, { label: string; color: string }> = {
-  hash: { label: 'Hash Functions', color: 'text-emerald-400' },
-  symmetric: { label: 'Symmetric Ciphers', color: 'text-blue-400' },
-  asymmetric: { label: 'Asymmetric / Key Exchange', color: 'text-purple-400' },
+  hash: { label: 'Hash Functions', color: 'text-emerald-700 dark:text-emerald-400' },
+  symmetric: { label: 'Symmetric Ciphers', color: 'text-blue-700 dark:text-blue-400' },
+  asymmetric: { label: 'Asymmetric / Key Exchange', color: 'text-purple-700 dark:text-purple-400' },
 };
 
 function formatOps(ops: number): string {

@@ -35,8 +35,8 @@ export const CryptanalysisVisualizer: React.FC<CryptanalysisVisualizerProps> = (
   if (steps.length === 0) {
     return (
       <div className="glass-card p-8 text-center">
-        <div className="inline-block p-4 bg-amber-100 dark:bg-amber-500/20 rounded-2xl mb-4">
-          <Search className="w-12 h-12 text-amber-600 dark:text-amber-400" />
+        <div className="inline-block p-4 bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 rounded-2xl mb-4">
+          <Search className="w-12 h-12 text-[var(--accent)]" />
         </div>
         <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
           Ready to Attack
@@ -55,31 +55,31 @@ export const CryptanalysisVisualizer: React.FC<CryptanalysisVisualizerProps> = (
     switch (attack) {
       case 'frequency-analysis':
         return {
-          bg: 'from-amber-600 to-orange-500',
-          text: 'text-amber-400',
-          border: 'border-amber-500/30',
-          light: 'bg-amber-100 dark:bg-amber-500/20',
+          bg: 'from-[var(--action)] to-[var(--action-hover)]',
+          text: 'text-[var(--accent)]',
+          border: 'border-[var(--accent)]/30',
+          light: 'bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15',
         };
       case 'brute-force':
         return {
-          bg: 'from-red-600 to-pink-500',
-          text: 'text-red-400',
-          border: 'border-red-500/30',
-          light: 'bg-red-100 dark:bg-red-500/20',
+          bg: 'from-[var(--action)] to-[var(--action-hover)]',
+          text: 'text-[var(--accent)]',
+          border: 'border-[var(--accent)]/30',
+          light: 'bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15',
         };
       case 'padding-oracle':
         return {
-          bg: 'from-purple-600 to-violet-500',
-          text: 'text-purple-400',
-          border: 'border-purple-500/30',
-          light: 'bg-purple-100 dark:bg-purple-500/20',
+          bg: 'from-[var(--action)] to-[var(--action-hover)]',
+          text: 'text-[var(--accent)]',
+          border: 'border-[var(--accent)]/30',
+          light: 'bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15',
         };
       case 'timing-attack':
         return {
-          bg: 'from-cyan-600 to-blue-500',
-          text: 'text-cyan-400',
-          border: 'border-cyan-500/30',
-          light: 'bg-cyan-100 dark:bg-cyan-500/20',
+          bg: 'from-[var(--action)] to-[var(--action-hover)]',
+          text: 'text-[var(--accent)]',
+          border: 'border-[var(--accent)]/30',
+          light: 'bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15',
         };
     }
   };
@@ -153,9 +153,9 @@ export const CryptanalysisVisualizer: React.FC<CryptanalysisVisualizerProps> = (
             </div>
 
             {step.type === 'breakthrough' && (
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-green-100 dark:bg-green-500/20 rounded-lg animate-pulse">
-                <Shield className="w-4 h-4 text-green-600 dark:text-green-400" />
-                <span className="text-xs font-bold text-green-600 dark:text-green-400">
+              <div className="flex items-center gap-2 px-3 py-1.5 bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 rounded-lg animate-pulse">
+                <Shield className="w-4 h-4 text-[var(--accent)]" />
+                <span className="text-xs font-bold text-[var(--accent)]">
                   KEY FOUND
                 </span>
               </div>
@@ -219,26 +219,26 @@ export const CryptanalysisVisualizer: React.FC<CryptanalysisVisualizerProps> = (
                 transition={{ ...itemTransition, delay: idx * 0.1 }}
                 className={`flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono ${
                   attempt.isCorrect
-                    ? 'bg-green-100 dark:bg-green-500/20 border border-green-300 dark:border-green-500/40'
+                    ? 'bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 border border-[var(--accent)]/40'
                     : 'bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5'
                 }`}
               >
                 <span className={`font-bold min-w-[80px] ${
                   attempt.isCorrect
-                    ? 'text-green-700 dark:text-green-400'
+                    ? 'text-[var(--accent)]'
                     : 'text-slate-500 dark:text-slate-400'
                 }`}>
                   {attempt.key}
                 </span>
                 <span className={`flex-1 ${
                   attempt.isCorrect
-                    ? 'text-green-700 dark:text-green-300'
+                    ? 'text-[var(--accent)]'
                     : 'text-slate-600 dark:text-slate-400'
                 }`}>
                   {attempt.result}
                 </span>
                 {attempt.isCorrect && (
-                  <span className="px-2 py-0.5 bg-green-600 text-white rounded text-[10px] font-bold flex-shrink-0">
+                  <span className="px-2 py-0.5 bg-green-700 text-white rounded text-[10px] font-bold flex-shrink-0">
                     MATCH
                   </span>
                 )}

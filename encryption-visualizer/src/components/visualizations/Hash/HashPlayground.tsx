@@ -18,7 +18,7 @@ function HexBlock({ hex, highlight }: { hex: string; highlight?: boolean }) {
     <span
       className={`inline-block w-7 h-7 rounded text-center text-xs font-mono leading-7 transition-all duration-200 ${
         highlight
-          ? 'bg-red-500/30 text-red-300 ring-1 ring-red-500/50'
+          ? 'bg-[var(--accent)]/15 text-[var(--accent)] ring-1 ring-[var(--accent)]/50'
           : 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200'
       }`}
     >
@@ -71,10 +71,10 @@ export const HashPlayground: React.FC = () => {
     if (!h) return <span className="text-slate-400 italic text-sm">Shorten the message to calculate its SHA-256 hash</span>;
     switch (display) {
       case 'hex':
-        return <span className="font-mono text-lg text-emerald-600 dark:text-emerald-400 break-all">{h}</span>;
+        return <span className="font-mono text-lg text-[var(--accent)] break-all">{h}</span>;
       case 'binary':
         return (
-          <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400 break-all leading-relaxed">
+          <span className="font-mono text-xs text-[var(--accent)] break-all leading-relaxed">
             {hexToBinary(h)}
           </span>
         );
@@ -87,7 +87,7 @@ export const HashPlayground: React.FC = () => {
     <div className="glass-card p-6 space-y-5">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <h3 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
-          <div className="p-2 bg-emerald-600 rounded-xl">
+          <div className="p-2 bg-[var(--action)] rounded-xl">
             <FlaskConical className="w-5 h-5 text-white" />
           </div>
           Hash Playground
@@ -98,7 +98,7 @@ export const HashPlayground: React.FC = () => {
             onClick={() => setMode('single')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
               mode === 'single'
-                ? 'bg-emerald-600 text-white'
+                ? 'bg-[var(--action)] text-white'
                 : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
             }`}
           >
@@ -108,7 +108,7 @@ export const HashPlayground: React.FC = () => {
             onClick={() => setMode('compare')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
               mode === 'compare'
-                ? 'bg-emerald-600 text-white'
+                ? 'bg-[var(--action)] text-white'
                 : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
             }`}
           >
@@ -130,7 +130,7 @@ export const HashPlayground: React.FC = () => {
             onClick={() => setDisplay(d)}
             className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
               display === d
-                ? 'bg-emerald-600 text-white'
+                ? 'bg-[var(--action)] text-white'
                 : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
             }`}
           >
@@ -147,7 +147,7 @@ export const HashPlayground: React.FC = () => {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all pr-16"
+              className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[var(--accent)]/50 focus:ring-2 focus:ring-[var(--accent)]/20 transition-all pr-16"
               aria-invalid={inputTooLong}
               aria-describedby="playground-input-error"
               aria-label="Playground message" placeholder="Type to hash in real-time..."
@@ -157,7 +157,7 @@ export const HashPlayground: React.FC = () => {
             </span>
           </div>
 
-          <p id="playground-input-error" role="alert" className="text-sm text-red-600 dark:text-red-400">{inputTooLong ? `Use at most ${MAX_SHA256_TRACE_BYTES} UTF-8 bytes.` : ''}</p>
+          <p id="playground-input-error" role="alert" className="text-sm text-[var(--danger)]">{inputTooLong ? `Use at most ${MAX_SHA256_TRACE_BYTES} UTF-8 bytes.` : ''}</p>
           <AnimatePresence mode="wait">
             <m.div
               key={hash}
@@ -175,7 +175,7 @@ export const HashPlayground: React.FC = () => {
                   aria-label="Copy hash"
                 >
                   {copied ? (
-                    <Check className="w-4 h-4 text-emerald-500" />
+                    <Check className="w-4 h-4 text-[var(--success)]" />
                   ) : (
                     <Copy className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                   )}
@@ -192,13 +192,13 @@ export const HashPlayground: React.FC = () => {
               type="text"
               value={compareInput}
               onChange={(e) => setCompareInput(e.target.value)}
-              className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
+              className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[var(--accent)]/50 focus:ring-2 focus:ring-[var(--accent)]/20 transition-all"
               aria-invalid={compareTooLong}
               aria-describedby="playground-compare-error"
               aria-label="Comparison message" placeholder="Compare with..."
             />
 
-            <p id="playground-compare-error" role="alert" className="text-sm text-red-600 dark:text-red-400">{compareTooLong ? `Use at most ${MAX_SHA256_TRACE_BYTES} UTF-8 bytes.` : ''}</p>
+            <p id="playground-compare-error" role="alert" className="text-sm text-[var(--danger)]">{compareTooLong ? `Use at most ${MAX_SHA256_TRACE_BYTES} UTF-8 bytes.` : ''}</p>
             <AnimatePresence mode="wait">
               <m.div
                 key={comparison?.hash2 ?? ''}
@@ -220,20 +220,20 @@ export const HashPlayground: React.FC = () => {
         <m.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/30 rounded-xl p-4 flex items-center justify-around text-center"
+          className="bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/10 border border-[var(--accent)]/40 dark:border-[var(--accent)]/30 rounded-xl p-4 flex items-center justify-around text-center"
         >
           <div>
-            <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{comparison.bitsChanged}</div>
+            <div className="text-2xl font-bold text-[var(--accent)]">{comparison.bitsChanged}</div>
             <div className="text-xs text-slate-500 dark:text-slate-400">bits changed</div>
           </div>
-          <div className="w-px h-8 bg-blue-200 dark:bg-blue-500/30" />
+          <div className="w-px h-8 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/30" />
           <div>
-            <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{comparison.similarity}%</div>
+            <div className="text-2xl font-bold text-[var(--accent)]">{comparison.similarity}%</div>
             <div className="text-xs text-slate-500 dark:text-slate-400">similarity</div>
           </div>
-          <div className="w-px h-8 bg-blue-200 dark:bg-blue-500/30" />
+          <div className="w-px h-8 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/30" />
           <div>
-            <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+            <div className="text-2xl font-bold text-[var(--accent)]">
               {comparison.hash1.length * 4 - comparison.bitsChanged}/{comparison.hash1.length * 4}
             </div>
             <div className="text-xs text-slate-500 dark:text-slate-400">bits match</div>

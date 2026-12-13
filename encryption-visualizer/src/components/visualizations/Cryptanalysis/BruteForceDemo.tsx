@@ -10,10 +10,10 @@ interface BruteForceDemoProps {
 }
 
 const KEY_SIZE_DATA = [
-  { name: 'Caesar', bits: 5, keys: '26', time: '< 1 microsecond', color: 'bg-green-500', width: 1 },
-  { name: 'DES', bits: 56, keys: '7.2 x 10^16', time: '~1 day', color: 'bg-yellow-500', width: 8 },
-  { name: 'AES-128', bits: 128, keys: '3.4 x 10^38', time: '~10^18 years', color: 'bg-orange-500', width: 30 },
-  { name: 'AES-256', bits: 256, keys: '1.2 x 10^77', time: '~10^50 years', color: 'bg-red-600', width: 100 },
+  { name: 'Caesar', bits: 5, keys: '26', time: '< 1 microsecond', color: 'bg-[var(--accent)]', width: 1 },
+  { name: 'DES', bits: 56, keys: '7.2 x 10^16', time: '~1 day', color: 'bg-[var(--accent)]', width: 8 },
+  { name: 'AES-128', bits: 128, keys: '3.4 x 10^38', time: '~10^18 years', color: 'bg-[var(--accent)]', width: 30 },
+  { name: 'AES-256', bits: 256, keys: '1.2 x 10^77', time: '~10^50 years', color: 'bg-[var(--accent)]', width: 100 },
 ];
 
 const TIMELINE_EVENTS = [
@@ -62,8 +62,8 @@ export const BruteForceDemo: React.FC<BruteForceDemoProps> = ({
           className="glass-card p-4 flex items-center justify-between"
         >
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-amber-100 dark:bg-amber-500/20 rounded-lg">
-              <Zap className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+            <div className="p-2 bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 rounded-lg">
+              <Zap className="w-5 h-5 text-[var(--accent)]" />
             </div>
             <div>
               <div className="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase">
@@ -76,7 +76,7 @@ export const BruteForceDemo: React.FC<BruteForceDemoProps> = ({
           </div>
           <div className="text-right">
             <div className="text-xs text-slate-500 dark:text-slate-400">Progress</div>
-            <div className="text-lg font-bold text-amber-600 dark:text-amber-400">
+            <div className="text-lg font-bold text-[var(--accent)]">
               {Math.round(progress)}%
             </div>
           </div>
@@ -87,7 +87,7 @@ export const BruteForceDemo: React.FC<BruteForceDemoProps> = ({
       {progress > 0 && (
         <div className="w-full h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
           <m.div
-            className="h-full bg-gradient-to-r from-amber-500 to-red-500 rounded-full"
+            className="h-full bg-gradient-to-r from-[var(--action)] to-[var(--action-hover)] rounded-full"
             initial={{ width: 0 }}
             animate={{ width: `${progress}%` }}
             transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.8 }}
@@ -110,26 +110,26 @@ export const BruteForceDemo: React.FC<BruteForceDemoProps> = ({
                 transition={{ ...transition, delay: idx * 0.05 }}
                 className={`flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-mono ${
                   attempt.isCorrect
-                    ? 'bg-green-100 dark:bg-green-500/20 border border-green-300 dark:border-green-500/40'
+                    ? 'bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 border border-[var(--accent)]/40'
                     : 'bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5'
                 }`}
               >
                 <span className={`font-bold min-w-[60px] ${
                   attempt.isCorrect
-                    ? 'text-green-700 dark:text-green-400'
+                    ? 'text-[var(--accent)]'
                     : 'text-slate-500 dark:text-slate-400'
                 }`}>
                   Key: {attempt.key}
                 </span>
                 <span className={`flex-1 truncate ${
                   attempt.isCorrect
-                    ? 'text-green-700 dark:text-green-300'
+                    ? 'text-[var(--accent)]'
                     : 'text-slate-600 dark:text-slate-400'
                 }`}>
                   {attempt.result}
                 </span>
                 {attempt.isCorrect && (
-                  <span className="px-2 py-0.5 bg-green-600 text-white rounded text-[10px] font-bold flex-shrink-0">
+                  <span className="px-2 py-0.5 bg-green-700 text-white rounded text-[10px] font-bold flex-shrink-0">
                     MATCH
                   </span>
                 )}
@@ -142,7 +142,7 @@ export const BruteForceDemo: React.FC<BruteForceDemoProps> = ({
       {/* Key Space Comparison */}
       <div className="glass-card p-4 sm:p-6 space-y-4">
         <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <Shield className="w-4 h-4 text-blue-500" />
+          <Shield className="w-4 h-4 text-[var(--accent)]" />
           Key Size vs Brute Force Time
         </h4>
 
@@ -185,7 +185,7 @@ export const BruteForceDemo: React.FC<BruteForceDemoProps> = ({
       {/* Timeline */}
       <div className="glass-card p-4 sm:p-6 space-y-4">
         <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <Clock className="w-4 h-4 text-purple-500" />
+          <Clock className="w-4 h-4 text-[var(--accent)]" />
           Cosmic Timeline of Brute Force
         </h4>
 
@@ -204,9 +204,9 @@ export const BruteForceDemo: React.FC<BruteForceDemoProps> = ({
             >
               <div className={`text-xs sm:text-[10px] font-bold whitespace-nowrap ${
                 event.label.includes('AES') || event.label.includes('Heat')
-                  ? 'text-red-500 dark:text-red-400'
+                  ? 'text-[var(--accent)]'
                   : event.label.includes('Caesar')
-                    ? 'text-green-600 dark:text-green-400'
+                    ? 'text-[var(--accent)]'
                     : 'text-slate-600 dark:text-slate-400'
               }`}>
                 {event.label}
@@ -218,9 +218,9 @@ export const BruteForceDemo: React.FC<BruteForceDemoProps> = ({
               <div
                 className={`hidden sm:block absolute w-2 h-2 rounded-full ${
                   event.label.includes('AES')
-                    ? 'bg-red-500'
+                    ? 'bg-[var(--accent)]'
                     : event.label.includes('Caesar')
-                      ? 'bg-green-500'
+                      ? 'bg-[var(--accent)]'
                       : 'bg-slate-400'
                 }`}
                 style={{

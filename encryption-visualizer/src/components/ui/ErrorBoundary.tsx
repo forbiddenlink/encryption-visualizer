@@ -43,8 +43,8 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="glass-card p-6 text-center">
           <div className="flex flex-col items-center gap-4">
-            <div className="p-3 bg-red-100 dark:bg-red-500/20 rounded-full">
-              <AlertTriangle className="w-8 h-8 text-red-600 dark:text-red-400" />
+            <div className="p-3 bg-[var(--danger)]/10 dark:bg-[var(--danger)]/15 rounded-full">
+              <AlertTriangle className="w-8 h-8 text-[var(--danger)]" />
             </div>
             <div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">

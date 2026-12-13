@@ -43,21 +43,21 @@ function getStepIcon(type: TLSStep['type']) {
 function getStepGradient(type: TLSStep['type']): string {
   switch (type) {
     case 'client-hello':
-      return 'from-blue-600 to-blue-400';
+      return 'from-[var(--action)] to-[var(--action-hover)]';
     case 'server-hello':
-      return 'from-violet-600 to-violet-400';
+      return 'from-[var(--action)] to-[var(--action-hover)]';
     case 'key-share':
-      return 'from-pink-600 to-pink-400';
+      return 'from-[var(--action)] to-[var(--action-hover)]';
     case 'derive-keys':
-      return 'from-fuchsia-600 to-fuchsia-400';
+      return 'from-[var(--action)] to-[var(--action-hover)]';
     case 'certificate':
-      return 'from-amber-600 to-amber-400';
+      return 'from-[var(--action)] to-[var(--action-hover)]';
     case 'verify':
-      return 'from-orange-600 to-orange-400';
+      return 'from-[var(--action)] to-[var(--action-hover)]';
     case 'finished':
-      return 'from-teal-600 to-teal-400';
+      return 'from-[var(--action)] to-[var(--action-hover)]';
     case 'application-data':
-      return 'from-emerald-600 to-emerald-400';
+      return 'from-[var(--action)] to-[var(--action-hover)]';
     default:
       return 'from-gray-600 to-gray-400';
   }
@@ -127,21 +127,21 @@ export const TLSVisualizer: React.FC<TLSVisualizerProps> = ({ steps, currentStep
                 <span
                   className={`text-xs font-bold uppercase px-2 py-1 rounded-full ${
                     step.actor === 'client'
-                      ? 'bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400'
+                      ? 'bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 text-[var(--accent)]'
                       : step.actor === 'server'
-                      ? 'bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400'
-                      : 'bg-pink-100 dark:bg-pink-500/20 text-pink-600 dark:text-pink-400'
+                      ? 'bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 text-[var(--accent)]'
+                      : 'bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 text-[var(--accent)]'
                   }`}
                 >
                   {step.actor}
                 </span>
                 {isEncrypted ? (
-                  <span className="flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-500/20 px-2 py-1 rounded-full">
+                  <span className="flex items-center gap-1 text-xs font-bold text-[var(--accent)] bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 px-2 py-1 rounded-full">
                     <Lock className="w-3 h-3" />
                     Encrypted
                   </span>
                 ) : (
-                  <span className="flex items-center gap-1 text-xs font-bold text-red-600 dark:text-red-400 bg-red-100 dark:bg-red-500/20 px-2 py-1 rounded-full">
+                  <span className="flex items-center gap-1 text-xs font-bold text-[var(--accent)] bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 px-2 py-1 rounded-full">
                     <Unlock className="w-3 h-3" />
                     Plaintext
                   </span>
@@ -158,16 +158,16 @@ export const TLSVisualizer: React.FC<TLSVisualizerProps> = ({ steps, currentStep
 
         {/* Algorithm link */}
         {algorithmInfo && (
-          <div className="bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30 p-3 rounded-xl">
+          <div className="bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/10 border border-[var(--accent)]/40 dark:border-[var(--accent)]/30 p-3 rounded-xl">
             <div className="flex items-center gap-2">
-              <Key className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-              <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase">Algorithm Used</span>
+              <Key className="w-4 h-4 text-[var(--accent)]" />
+              <span className="text-xs font-semibold text-[var(--accent)] uppercase">Algorithm Used</span>
             </div>
             <div className="flex items-center gap-2 mt-1">
-              <span className="text-sm font-mono font-bold text-indigo-600 dark:text-indigo-400">{activeAlgorithm}</span>
+              <span className="text-sm font-mono font-bold text-[var(--accent)]">{activeAlgorithm}</span>
               <a
                 href={algorithmInfo.path}
-                className="text-xs text-indigo-500 dark:text-indigo-300 underline hover:text-indigo-700 dark:hover:text-indigo-200 transition-colors"
+                className="text-xs text-[var(--accent)] underline hover:text-[var(--accent)] transition-colors"
               >
                 Learn about {algorithmInfo.label} &rarr;
               </a>
@@ -191,10 +191,10 @@ export const TLSVisualizer: React.FC<TLSVisualizerProps> = ({ steps, currentStep
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -20 }}
           animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
           transition={itemTransition}
-          className={`glass-card p-6 border-2 ${step.actor === 'client' || step.actor === 'both' ? 'border-blue-500/50' : 'border-transparent'}`}
+          className={`glass-card p-6 border-2 ${step.actor === 'client' || step.actor === 'both' ? 'border-[var(--accent)]/50' : 'border-transparent'}`}
         >
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full bg-[var(--action)] flex items-center justify-center">
               <Monitor className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -216,10 +216,10 @@ export const TLSVisualizer: React.FC<TLSVisualizerProps> = ({ steps, currentStep
                     .map(([key, value]) => (
                       <div
                         key={key}
-                        className="bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/30 p-3 rounded-xl"
+                        className="bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/10 border border-[var(--accent)]/40 dark:border-[var(--accent)]/30 p-3 rounded-xl"
                       >
-                        <div className="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase mb-1">{key}</div>
-                        <div className="text-sm font-mono font-bold text-blue-700 dark:text-blue-300 break-all">{String(value)}</div>
+                        <div className="text-xs font-semibold text-[var(--accent)] uppercase mb-1">{key}</div>
+                        <div className="text-sm font-mono font-bold text-[var(--accent)] break-all">{String(value)}</div>
                       </div>
                     ))}
               </>
@@ -236,10 +236,10 @@ export const TLSVisualizer: React.FC<TLSVisualizerProps> = ({ steps, currentStep
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 20 }}
           animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
           transition={itemTransition}
-          className={`glass-card p-6 border-2 ${step.actor === 'server' || step.actor === 'both' ? 'border-violet-500/50' : 'border-transparent'}`}
+          className={`glass-card p-6 border-2 ${step.actor === 'server' || step.actor === 'both' ? 'border-[var(--accent)]/50' : 'border-transparent'}`}
         >
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-full bg-violet-500 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full bg-[var(--action)] flex items-center justify-center">
               <Server className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -261,10 +261,10 @@ export const TLSVisualizer: React.FC<TLSVisualizerProps> = ({ steps, currentStep
                     .map(([key, value]) => (
                       <div
                         key={key}
-                        className="bg-violet-50 dark:bg-violet-500/10 border border-violet-200 dark:border-violet-500/30 p-3 rounded-xl"
+                        className="bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/10 border border-[var(--accent)]/40 dark:border-[var(--accent)]/30 p-3 rounded-xl"
                       >
-                        <div className="text-xs font-semibold text-violet-600 dark:text-violet-400 uppercase mb-1">{key}</div>
-                        <div className="text-sm font-mono font-bold text-violet-700 dark:text-violet-300 break-all">{String(value)}</div>
+                        <div className="text-xs font-semibold text-[var(--accent)] uppercase mb-1">{key}</div>
+                        <div className="text-sm font-mono font-bold text-[var(--accent)] break-all">{String(value)}</div>
                       </div>
                     ))}
               </>
@@ -285,39 +285,39 @@ export const TLSVisualizer: React.FC<TLSVisualizerProps> = ({ steps, currentStep
           transition={itemTransition}
           className={`glass-card p-4 border-2 ${
             step.dataExchanged.encrypted
-              ? 'border-emerald-500/30 bg-gradient-to-r from-emerald-50/50 to-transparent dark:from-emerald-500/5'
-              : 'border-red-500/30 bg-gradient-to-r from-red-50/50 to-transparent dark:from-red-500/5'
+              ? 'border-[var(--accent)]/30 bg-gradient-to-r from-[var(--accent)]/15 to-transparent'
+              : 'border-[var(--accent)]/30 bg-gradient-to-r from-[var(--accent)]/15 to-transparent'
           }`}
         >
           <div className="flex items-center gap-4">
-            <div className={`p-2 rounded-xl ${step.dataExchanged.encrypted ? 'bg-emerald-100 dark:bg-emerald-500/20' : 'bg-red-100 dark:bg-red-500/20'}`}>
+            <div className={`p-2 rounded-xl ${step.dataExchanged.encrypted ? 'bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15' : 'bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15'}`}>
               {step.dataExchanged.encrypted ? (
-                <Lock className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                <Lock className="w-5 h-5 text-[var(--accent)]" />
               ) : (
-                <Unlock className="w-5 h-5 text-red-600 dark:text-red-400" />
+                <Unlock className="w-5 h-5 text-[var(--accent)]" />
               )}
             </div>
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Data Flow</span>
                 {step.dataExchanged.direction === 'client-to-server' ? (
-                  <ArrowRight className="w-4 h-4 text-blue-500" />
+                  <ArrowRight className="w-4 h-4 text-[var(--accent)]" />
                 ) : (
-                  <ArrowLeft className="w-4 h-4 text-violet-500" />
+                  <ArrowLeft className="w-4 h-4 text-[var(--accent)]" />
                 )}
               </div>
               <p className={`text-sm font-mono ${
                 step.dataExchanged.encrypted
-                  ? 'text-emerald-700 dark:text-emerald-300'
-                  : 'text-red-700 dark:text-red-300'
+                  ? 'text-[var(--accent)]'
+                  : 'text-[var(--accent)]'
               }`}>
                 {step.dataExchanged.content}
               </p>
             </div>
             <span className={`text-xs font-bold px-2 py-1 rounded-full ${
               step.dataExchanged.encrypted
-                ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
-                : 'bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-400'
+                ? 'bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 text-[var(--accent)]'
+                : 'bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 text-[var(--accent)]'
             }`}>
               {step.dataExchanged.encrypted ? 'ENCRYPTED' : 'PLAINTEXT'}
             </span>
@@ -331,34 +331,34 @@ export const TLSVisualizer: React.FC<TLSVisualizerProps> = ({ steps, currentStep
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
           animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
           transition={itemTransition}
-          className="glass-card p-6 border-2 border-emerald-500/50 bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-500/10 dark:to-teal-500/10"
+          className="glass-card p-6 border-2 border-[var(--accent)]/50 bg-gradient-to-br from-[var(--action)] to-[var(--action-hover)] dark:from-[var(--accent)]/10 dark:to-[var(--accent)]/10"
         >
           <div className="flex items-center justify-center gap-4 mb-4">
-            <Shield className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
+            <Shield className="w-8 h-8 text-[var(--accent)]" />
             <h4 className="text-xl font-bold text-slate-900 dark:text-white">TLS Handshake Complete</h4>
           </div>
 
           <div className="flex items-center justify-center gap-4">
             <div className="text-center">
-              <div className="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center mx-auto mb-2">
+              <div className="w-12 h-12 rounded-full bg-[var(--action)] flex items-center justify-center mx-auto mb-2">
                 <Monitor className="w-6 h-6 text-white" />
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">Client</p>
             </div>
 
             <div className="flex-1 max-w-xs">
-              <div className="h-1 bg-gradient-to-r from-blue-500 via-emerald-500 to-violet-500 rounded-full" />
+              <div className="h-1 bg-gradient-to-r from-[var(--action)] via-[var(--action)] to-[var(--action-hover)] rounded-full" />
               <div className="text-center mt-3">
                 <div className="flex items-center justify-center gap-2">
-                  <Lock className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-                  <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400">AES-128-GCM</span>
+                  <Lock className="w-5 h-5 text-[var(--accent)]" />
+                  <span className="text-lg font-bold text-[var(--accent)]">AES-128-GCM</span>
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">All traffic encrypted with forward secrecy</p>
               </div>
             </div>
 
             <div className="text-center">
-              <div className="w-12 h-12 rounded-full bg-violet-500 flex items-center justify-center mx-auto mb-2">
+              <div className="w-12 h-12 rounded-full bg-[var(--action)] flex items-center justify-center mx-auto mb-2">
                 <Server className="w-6 h-6 text-white" />
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">Server</p>

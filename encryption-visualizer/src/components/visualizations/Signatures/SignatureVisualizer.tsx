@@ -29,8 +29,8 @@ export const SignatureVisualizer: React.FC<SignatureVisualizerProps> = ({ steps,
   if (steps.length === 0) {
     return (
       <div className="glass-card p-8 text-center">
-        <div className="inline-block p-4 bg-amber-100 dark:bg-amber-500/20 rounded-2xl mb-4">
-          <FileSignature className="w-12 h-12 text-amber-600 dark:text-amber-400" />
+        <div className="inline-block p-4 bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 rounded-2xl mb-4">
+          <FileSignature className="w-12 h-12 text-[var(--accent)]" />
         </div>
         <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Ready to Sign</h3>
         <p className="text-slate-600 dark:text-slate-400">
@@ -46,21 +46,21 @@ export const SignatureVisualizer: React.FC<SignatureVisualizerProps> = ({ steps,
     switch (type) {
       case 'message-input':
       case 'verify-input':
-        return { bg: 'from-blue-600 to-indigo-500', text: 'text-blue-400', border: 'border-blue-500/30' };
+        return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
       case 'hash-generation':
       case 'verify-hash':
-        return { bg: 'from-emerald-600 to-teal-500', text: 'text-emerald-400', border: 'border-emerald-500/30' };
+        return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
       case 'sign-hash':
       case 'decrypt-signature':
-        return { bg: 'from-amber-500 to-orange-500', text: 'text-amber-400', border: 'border-amber-500/30' };
+        return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
       case 'signature-complete':
-        return { bg: 'from-violet-600 to-purple-500', text: 'text-violet-400', border: 'border-violet-500/30' };
+        return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
       case 'compare-hashes':
-        return { bg: 'from-yellow-500 to-amber-500', text: 'text-yellow-400', border: 'border-yellow-500/30' };
+        return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
       case 'verify-result':
         return step.values?.isValid
-          ? { bg: 'from-green-600 to-emerald-500', text: 'text-green-400', border: 'border-green-500/30' }
-          : { bg: 'from-red-600 to-rose-500', text: 'text-red-400', border: 'border-red-500/30' };
+          ? { bg: 'from-green-600 to-emerald-500', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' }
+          : { bg: 'from-red-600 to-rose-500', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
       default:
         return { bg: 'from-gray-600 to-gray-500', text: 'text-gray-400', border: 'border-gray-500/30' };
     }
@@ -149,13 +149,13 @@ export const SignatureVisualizer: React.FC<SignatureVisualizerProps> = ({ steps,
                   animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
                   transition={itemTransition}
                   className={`glass-card p-4 text-center col-span-2 sm:col-span-1 ${
-                    value ? 'border-2 border-green-500/30' : 'border-2 border-red-500/30'
+                    value ? 'border-2 border-[var(--accent)]/30' : 'border-2 border-[var(--accent)]/30'
                   }`}
                 >
                   <div className="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase mb-2">
                     Result
                   </div>
-                  <div className={`text-2xl font-bold ${value ? 'text-green-500' : 'text-red-500'}`}>
+                  <div className={`text-2xl font-bold ${value ? 'text-[var(--accent)]' : 'text-[var(--accent)]'}`}>
                     {value ? 'VALID' : 'INVALID'}
                   </div>
                 </m.div>
@@ -189,9 +189,9 @@ export const SignatureVisualizer: React.FC<SignatureVisualizerProps> = ({ steps,
 
       {/* Signature Complete Display */}
       {step.type === 'signature-complete' && step.values && (
-        <div className="glass-card p-6 border-2 border-amber-500/30">
+        <div className="glass-card p-6 border-2 border-[var(--accent)]/30">
           <div className="flex items-center gap-3 mb-4">
-            <div className="p-3 bg-amber-500 rounded-xl">
+            <div className="p-3 bg-[var(--action)] rounded-xl">
               <Shield className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -210,13 +210,13 @@ export const SignatureVisualizer: React.FC<SignatureVisualizerProps> = ({ steps,
             )}
             <div className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-lg">
               <span className="text-xs text-slate-500 dark:text-slate-400 block mb-1">Hash:</span>
-              <span className="text-lg font-mono font-bold text-emerald-600 dark:text-emerald-400">
+              <span className="text-lg font-mono font-bold text-[var(--accent)]">
                 {step.values.messageHash}
               </span>
             </div>
-            <div className="bg-amber-50 dark:bg-amber-500/10 p-3 rounded-lg border border-amber-200 dark:border-amber-500/30">
-              <span className="text-xs text-amber-600 dark:text-amber-400 block mb-1">Signature:</span>
-              <span className="text-2xl font-mono font-bold text-amber-600 dark:text-amber-400">
+            <div className="bg-[var(--accent)]/10 p-3 rounded-lg border border-[var(--accent)]/40 dark:border-[var(--accent)]/30">
+              <span className="text-xs text-[var(--accent)] block mb-1">Signature:</span>
+              <span className="text-2xl font-mono font-bold text-[var(--accent)]">
                 {step.values.signature}
               </span>
             </div>
@@ -226,9 +226,9 @@ export const SignatureVisualizer: React.FC<SignatureVisualizerProps> = ({ steps,
 
       {/* Verification Result Display */}
       {step.type === 'verify-result' && (
-        <div className={`glass-card p-6 border-2 ${step.values?.isValid ? 'border-green-500/30' : 'border-red-500/30'}`}>
+        <div className={`glass-card p-6 border-2 ${step.values?.isValid ? 'border-[var(--success)]/30' : 'border-[var(--danger)]/30'}`}>
           <div className="flex items-center gap-3 mb-4">
-            <div className={`p-3 rounded-xl ${step.values?.isValid ? 'bg-green-500' : 'bg-red-500'}`}>
+            <div className={`p-3 rounded-xl ${step.values?.isValid ? 'bg-[var(--success)]' : 'bg-[var(--danger)]'}`}>
               {step.values?.isValid ? (
                 <CheckCircle className="w-6 h-6 text-white" />
               ) : (

@@ -128,13 +128,13 @@ export const AESPage = () => {
               </div>
               <div className="h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-purple-500 dark:bg-purple-400 rounded-full transition-all duration-500"
+                  className="h-full bg-[var(--accent)] rounded-full transition-all duration-500"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
             </div>
             {progressPct === 100 && (
-              <CheckCircle className="w-5 h-5 text-green-500 dark:text-green-400 flex-shrink-0" />
+              <CheckCircle className="w-5 h-5 text-[var(--success)] flex-shrink-0" />
             )}
           </div>
 
@@ -142,7 +142,7 @@ export const AESPage = () => {
           <EducationalCard
             title={
               <span className="flex items-center gap-2">
-                {isSectionViewed('whatIsAES') && <Check className="w-3.5 h-3.5 text-green-500 dark:text-green-400" />}
+                {isSectionViewed('whatIsAES') && <Check className="w-3.5 h-3.5 text-[var(--success)]" />}
                 {aesEducationalContent.whatIsAES.title}
               </span>
             }
@@ -150,8 +150,8 @@ export const AESPage = () => {
             onToggle={() => handleToggleSection('whatIsAES')}
           >
             <div className="flex items-start gap-3">
-              <div className="p-2 bg-blue-100 dark:bg-cyber-blue/20 rounded-lg">
-                <Info className="w-5 h-5 text-blue-600 dark:text-cyber-cyan" />
+              <div className="p-2 bg-[var(--surface-quiet)] dark:bg-cyber-blue/20 rounded-lg">
+                <Info className="w-5 h-5 text-[var(--accent)] dark:text-cyber-cyan" />
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 {aesEducationalContent.whatIsAES.content}
@@ -163,7 +163,7 @@ export const AESPage = () => {
           <EducationalCard
             title={
               <span className="flex items-center gap-2">
-                {isSectionViewed('fourOperations') && <Check className="w-3.5 h-3.5 text-green-500 dark:text-green-400" />}
+                {isSectionViewed('fourOperations') && <Check className="w-3.5 h-3.5 text-[var(--success)]" />}
                 {aesEducationalContent.fourOperations.title}
               </span>
             }
@@ -191,7 +191,7 @@ export const AESPage = () => {
           <EducationalCard
             title={
               <span className="flex items-center gap-2">
-                {isSectionViewed('keySizes') && <Check className="w-3.5 h-3.5 text-green-500 dark:text-green-400" />}
+                {isSectionViewed('keySizes') && <Check className="w-3.5 h-3.5 text-[var(--success)]" />}
                 {aesEducationalContent.keySize.title}
               </span>
             }
@@ -202,7 +202,7 @@ export const AESPage = () => {
               {aesEducationalContent.keySize.variants.map((variant, idx) => (
                 <div key={idx} className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-lg">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-bold text-blue-600 dark:text-cyber-cyan">{variant.bits}</span>
+                    <span className="font-bold text-[var(--accent)] dark:text-cyber-cyan">{variant.bits}</span>
                     <span className="text-xs text-slate-500 dark:text-slate-400">{variant.rounds} rounds</span>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-slate-300 mb-1">{variant.description}</p>
@@ -216,7 +216,7 @@ export const AESPage = () => {
           <EducationalCard
             title={
               <span className="flex items-center gap-2">
-                {isSectionViewed('security') && <Check className="w-3.5 h-3.5 text-green-500 dark:text-green-400" />}
+                {isSectionViewed('security') && <Check className="w-3.5 h-3.5 text-[var(--success)]" />}
                 {aesEducationalContent.securityNotes.title}
               </span>
             }
@@ -226,9 +226,9 @@ export const AESPage = () => {
             <div className="space-y-2">
               {aesEducationalContent.securityNotes.notes.map((note, idx) => (
                 <div key={idx} className="flex items-start gap-2">
-                  {note.type === 'strength' && <CheckCircle className="w-4 h-4 text-green-500 dark:text-green-400 flex-shrink-0 mt-0.5" />}
-                  {note.type === 'warning' && <AlertTriangle className="w-4 h-4 text-yellow-500 dark:text-yellow-400 flex-shrink-0 mt-0.5" />}
-                  {note.type === 'info' && <Info className="w-4 h-4 text-blue-500 dark:text-blue-400 flex-shrink-0 mt-0.5" />}
+                  {note.type === 'strength' && <CheckCircle className="w-4 h-4 text-[var(--success)] flex-shrink-0 mt-0.5" />}
+                  {note.type === 'warning' && <AlertTriangle className="w-4 h-4 text-[var(--warn)] flex-shrink-0 mt-0.5" />}
+                  {note.type === 'info' && <Info className="w-4 h-4 text-[var(--accent)] flex-shrink-0 mt-0.5" />}
                   <p className="text-xs text-slate-600 dark:text-slate-300">{note.text}</p>
                 </div>
               ))}
@@ -239,7 +239,7 @@ export const AESPage = () => {
           <EducationalCard
             title={
               <span className="flex items-center gap-2">
-                {isSectionViewed('realWorld') && <Check className="w-3.5 h-3.5 text-green-500 dark:text-green-400" />}
+                {isSectionViewed('realWorld') && <Check className="w-3.5 h-3.5 text-[var(--success)]" />}
                 {aesEducationalContent.realWorldUse.title}
               </span>
             }
@@ -252,8 +252,8 @@ export const AESPage = () => {
                 return (
                   <div key={idx} className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-lg text-center">
                     <div className="flex justify-center mb-2">
-                      <div className="p-2 bg-blue-100 dark:bg-cyber-blue/20 rounded-lg">
-                        <Icon className="w-4 h-4 text-blue-600 dark:text-cyber-cyan" />
+                      <div className="p-2 bg-[var(--surface-quiet)] dark:bg-cyber-blue/20 rounded-lg">
+                        <Icon className="w-4 h-4 text-[var(--accent)] dark:text-cyber-cyan" />
                       </div>
                     </div>
                     <h4 className="text-xs font-bold text-slate-900 dark:text-white mb-1">{example.name}</h4>
@@ -269,7 +269,7 @@ export const AESPage = () => {
           <EducationalCard
             title={
               <span className="flex items-center gap-2">
-                {isSectionViewed('commonMistakes') && <Check className="w-3.5 h-3.5 text-green-500 dark:text-green-400" />}
+                {isSectionViewed('commonMistakes') && <Check className="w-3.5 h-3.5 text-[var(--success)]" />}
                 {aesEducationalContent.commonMistakes.title}
               </span>
             }
@@ -280,13 +280,13 @@ export const AESPage = () => {
               {aesEducationalContent.commonMistakes.mistakes.map((mistake, idx) => (
                 <div key={idx} className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl">
                   <div className="flex items-center gap-2 mb-2">
-                    <XCircle className="w-4 h-4 text-red-500 dark:text-red-400 flex-shrink-0" />
+                    <XCircle className="w-4 h-4 text-[var(--danger)] flex-shrink-0" />
                     <h4 className="font-bold text-slate-900 dark:text-white text-sm">{mistake.mistake}</h4>
                   </div>
-                  <p className="text-xs text-red-600 dark:text-red-400 mb-1">{mistake.why}</p>
+                  <p className="text-xs text-[var(--danger)] mb-1">{mistake.why}</p>
                   <div className="flex items-start gap-1.5 mt-2">
-                    <Lightbulb className="w-3 h-3 text-green-500 dark:text-green-400 flex-shrink-0 mt-0.5" />
-                    <p className="text-xs text-green-600 dark:text-green-400">{mistake.solution}</p>
+                    <Lightbulb className="w-3 h-3 text-[var(--success)] flex-shrink-0 mt-0.5" />
+                    <p className="text-xs text-[var(--success)]">{mistake.solution}</p>
                   </div>
                 </div>
               ))}
@@ -297,7 +297,7 @@ export const AESPage = () => {
           <EducationalCard
             title={
               <span className="flex items-center gap-2">
-                {isSectionViewed('furtherLearning') && <Check className="w-3.5 h-3.5 text-green-500 dark:text-green-400" />}
+                {isSectionViewed('furtherLearning') && <Check className="w-3.5 h-3.5 text-[var(--success)]" />}
                 {aesEducationalContent.furtherLearning.title}
               </span>
             }
@@ -314,10 +314,10 @@ export const AESPage = () => {
                   className="block bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-cyber-surface transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-semibold text-blue-600 dark:text-cyber-cyan uppercase tracking-wider">
+                    <span className="text-[10px] font-semibold text-[var(--accent)] dark:text-cyber-cyan uppercase tracking-wider">
                       {resource.type}
                     </span>
-                    <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-blue-500 transition-colors" />
+                    <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[var(--accent)] transition-colors" />
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-0.5">{resource.name}</h4>
                   <p className="text-xs text-slate-500 dark:text-slate-400">{resource.description}</p>

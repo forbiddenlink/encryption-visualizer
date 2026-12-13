@@ -80,11 +80,11 @@
 
   /* Focus utilities - visible only for keyboard navigation */
   *:focus-visible {
-    @apply outline-none ring-2 ring-blue-500 ring-offset-2 ring-offset-white;
+    @apply outline-none ring-2 ring-[var(--accent)] ring-offset-2 ring-offset-[var(--canvas)];
   }
 
   .dark *:focus-visible {
-    @apply ring-cyber-cyan ring-offset-slate-950;
+    @apply ring-[var(--accent)] ring-offset-[var(--canvas)];
   }
 
   /* Remove focus ring on mouse click for elements that handle it */
@@ -339,6 +339,7 @@
   --canvas: #f4f0e7; --surface: #faf8f2; --surface-quiet: #eae5d9;
   --ink: #242a30; --muted: #64645f; --line: #d6d0c4;
   --accent: #a63c25; --action: #a63c25; --action-hover: #852e1c;
+  --success: #17612f; --danger: #a8201a; --warn: #7d4d00;
   --font-display: 'Newsreader', Georgia, serif; --font-body: 'DM Sans', sans-serif;
   --space-section: clamp(4rem, 7vw, 7rem);
   --color-slate-50: #faf8f2; --color-slate-100: #eeeae1; --color-slate-200: #ddd7cb;
@@ -350,6 +351,7 @@
   --canvas: #171c20; --surface: #22292e; --surface-quiet: #2b3338;
   --ink: #f2eadd; --muted: #b9b8af; --line: #41484a;
   --accent: #ed987d; --action: #a63c25; --action-hover: #bd4b30;
+  --success: #6fcf8f; --danger: #f08a82; --warn: #e3b448;
 }
 html { scroll-padding-top: 7rem; }
 body { font-family: var(--font-body); line-height: 1.65; font-kerning: normal; padding-bottom: var(--install-prompt-h, 0px); /* set by InstallPrompt while shown */ }
@@ -833,6 +835,7 @@ progress::-webkit-progress-value { background: var(--accent); }
 .lesson-plate { width: min(32%, 400px); }
 .lesson-chapters .lesson-actions { width: auto; }
 .site-main h3 > div:has(> svg) { background: transparent; padding: 0; border-radius: 0; color: var(--accent); }
+.site-main h3 > div:has(> svg) > svg.text-white { color: var(--accent); }
 .site-main .glass-card > h3, .site-main .glass-card > div > h3 { font-family: var(--font-display); font-weight: 500; }
 .curriculum-path-meta { min-width: 0; }
 .curriculum-chapter { grid-template-columns: 48px minmax(0,1fr) 110px; }

@@ -40,16 +40,16 @@ export const QuizResults: React.FC<QuizResultsProps> = ({
 
     if (percentage === 100) {
         message = "Flawless! You've mastered this topic completely.";
-        color = "text-yellow-400";
+        color = "text-[var(--warn)]";
     } else if (percentage >= 90) {
         message = "Outstanding! You're a cryptography master!";
-        color = "text-yellow-400";
+        color = "text-[var(--warn)]";
     } else if (percentage >= 80) {
         message = "Excellent work! You have a strong understanding.";
-        color = "text-green-400";
+        color = "text-[var(--success)]";
     } else if (percentage >= 70) {
         message = "Great job! You have a solid foundation.";
-        color = "text-green-400";
+        color = "text-[var(--success)]";
     } else if (percentage >= 50) {
         message = "Good effort! Review the sections you missed and try again.";
         color = "text-cyber-blue";
@@ -85,8 +85,8 @@ export const QuizResults: React.FC<QuizResultsProps> = ({
                     transition={{ type: "spring", stiffness: 300, damping: 15, bounce: 0.5 }}
                     className="inline-block"
                 >
-                    <div className="w-24 h-24 rounded-full bg-yellow-100 dark:bg-yellow-500/20 flex items-center justify-center border-4 border-yellow-500/30 mb-4 mx-auto">
-                        <Trophy className="w-12 h-12 text-yellow-500 dark:text-yellow-400" />
+                    <div className="w-24 h-24 rounded-full bg-[var(--warn)]/10 dark:bg-[var(--warn)]/15 flex items-center justify-center border-4 border-[var(--warn)]/30 mb-4 mx-auto">
+                        <Trophy className="w-12 h-12 text-[var(--warn)]" />
                     </div>
                 </m.div>
 
@@ -96,8 +96,8 @@ export const QuizResults: React.FC<QuizResultsProps> = ({
                 </div>
 
                 <div className="grid grid-cols-2 gap-4 max-w-xs mx-auto">
-                    <div className="glass-card p-3 rounded-xl bg-green-100 dark:bg-green-500/10 border-green-500/20">
-                        <div className="text-2xl font-black text-green-600 dark:text-green-400">{score}</div>
+                    <div className="glass-card p-3 rounded-xl bg-[var(--success)]/10 border-[var(--success)]/20">
+                        <div className="text-2xl font-black text-[var(--success)]">{score}</div>
                         <div className="text-xs text-slate-500 dark:text-slate-400">Correct</div>
                     </div>
                     <div className="glass-card p-3 rounded-xl bg-cyber-blue/10 dark:bg-cyber-blue/10 border-cyber-blue/30">
@@ -116,9 +116,9 @@ export const QuizResults: React.FC<QuizResultsProps> = ({
                         if (total === 0) return null;
                         const pct = Math.round((correct / total) * 100);
                         const colorMap = {
-                            beginner: { bar: 'bg-green-500', text: 'text-green-600 dark:text-green-400' },
-                            intermediate: { bar: 'bg-yellow-500', text: 'text-yellow-600 dark:text-yellow-400' },
-                            advanced: { bar: 'bg-red-500', text: 'text-red-600 dark:text-red-400' },
+                            beginner: { bar: 'bg-[var(--success)]', text: 'text-[var(--success)]' },
+                            intermediate: { bar: 'bg-[var(--warn)]', text: 'text-[var(--warn)]' },
+                            advanced: { bar: 'bg-[var(--danger)]', text: 'text-[var(--danger)]' },
                         };
                         return (
                             <div key={diff} className="flex items-center gap-3">
@@ -146,27 +146,27 @@ export const QuizResults: React.FC<QuizResultsProps> = ({
             {wrongAnswers.length > 0 && (
                 <div className="space-y-2">
                     <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                        <XCircle className="w-4 h-4 text-red-500" />
+                        <XCircle className="w-4 h-4 text-[var(--danger)]" />
                         Questions to Review ({wrongAnswers.length})
                     </h4>
                     <div className="space-y-2 max-h-60 overflow-y-auto">
                         {wrongAnswers.map((aq) => (
                             <div
                                 key={aq.question.id}
-                                className="glass-card p-3 rounded-xl border-red-500/10 bg-red-50 dark:bg-red-500/5 space-y-1.5"
+                                className="glass-card p-3 rounded-xl border-[var(--danger)]/10 bg-[var(--danger)]/10 dark:bg-[var(--danger)]/5 space-y-1.5"
                             >
                                 <p className="text-xs font-semibold text-slate-900 dark:text-white">
                                     {aq.question.question}
                                 </p>
                                 <div className="flex items-start gap-1.5">
-                                    <XCircle className="w-3 h-3 text-red-500 flex-shrink-0 mt-0.5" />
-                                    <p className="text-xs text-red-600 dark:text-red-400 line-through">
+                                    <XCircle className="w-3 h-3 text-[var(--danger)] flex-shrink-0 mt-0.5" />
+                                    <p className="text-xs text-[var(--danger)] line-through">
                                         {aq.question.options[aq.selectedOption]}
                                     </p>
                                 </div>
                                 <div className="flex items-start gap-1.5">
-                                    <CheckCircle className="w-3 h-3 text-green-500 flex-shrink-0 mt-0.5" />
-                                    <p className="text-xs text-green-600 dark:text-green-400">
+                                    <CheckCircle className="w-3 h-3 text-[var(--success)] flex-shrink-0 mt-0.5" />
+                                    <p className="text-xs text-[var(--success)]">
                                         {aq.question.options[aq.question.correct]}
                                     </p>
                                 </div>
@@ -202,10 +202,10 @@ export const QuizResults: React.FC<QuizResultsProps> = ({
                     initial={{ opacity: 0, y: 10, scale: 0.9 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ type: "spring", stiffness: 400, damping: 25, delay: 0.4 }}
-                    className="glass-card p-3 rounded-xl border-yellow-500/30 bg-yellow-100 dark:bg-yellow-500/5 mt-4 flex items-center justify-center gap-3"
+                    className="glass-card p-3 rounded-xl border-[var(--warn)]/30 bg-[var(--warn)]/10 dark:bg-[var(--warn)]/5 mt-4 flex items-center justify-center gap-3"
                 >
-                    <Award className="w-5 h-5 text-yellow-500 dark:text-yellow-400" />
-                    <span className="text-sm text-yellow-700 dark:text-yellow-200">Hash Master Achievement Unlocked!</span>
+                    <Award className="w-5 h-5 text-[var(--warn)]" />
+                    <span className="text-sm text-[var(--warn)]">Hash Master Achievement Unlocked!</span>
                 </m.div>
             )}
         </div>

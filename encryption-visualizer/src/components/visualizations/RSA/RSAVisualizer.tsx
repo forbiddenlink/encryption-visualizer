@@ -29,8 +29,8 @@ export const RSAVisualizer: React.FC<RSAVisualizerProps> = ({ steps, currentStep
   if (steps.length === 0) {
     return (
       <div className="glass-card p-8 text-center">
-        <div className="inline-block p-4 bg-purple-100 dark:bg-purple-500/20 rounded-2xl mb-4">
-          <Key className="w-12 h-12 text-purple-600 dark:text-purple-400" />
+        <div className="inline-block p-4 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 rounded-2xl mb-4">
+          <Key className="w-12 h-12 text-[var(--accent)]" />
         </div>
         <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Ready to Generate Keys</h3>
         <p className="text-slate-600 dark:text-slate-400">
@@ -44,12 +44,12 @@ export const RSAVisualizer: React.FC<RSAVisualizerProps> = ({ steps, currentStep
   
   const getStepColor = (type: RSAStep['type']) => {
     switch (type) {
-      case 'prime-selection': return { bg: 'from-blue-600 to-indigo-500', text: 'text-blue-400', border: 'border-blue-500/30' };
-      case 'modulus-calculation': return { bg: 'from-purple-600 to-pink-500', text: 'text-purple-400', border: 'border-purple-500/30' };
-      case 'phi-calculation': return { bg: 'from-green-600 to-emerald-500', text: 'text-green-400', border: 'border-green-500/30' };
-      case 'e-selection': return { bg: 'from-yellow-600 to-orange-500', text: 'text-yellow-400', border: 'border-yellow-500/30' };
-      case 'd-calculation': return { bg: 'from-red-600 to-pink-500', text: 'text-red-400', border: 'border-red-500/30' };
-      case 'complete': return { bg: 'from-emerald-600 to-teal-500', text: 'text-emerald-400', border: 'border-emerald-500/30' };
+      case 'prime-selection': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'modulus-calculation': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'phi-calculation': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'e-selection': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'd-calculation': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'complete': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
       default: return { bg: 'from-gray-600 to-gray-500', text: 'text-gray-400', border: 'border-gray-500/30' };
     }
   };
@@ -129,9 +129,9 @@ export const RSAVisualizer: React.FC<RSAVisualizerProps> = ({ steps, currentStep
       {/* Key Pair Display (for final step) */}
       {step.type === 'complete' && step.values && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="glass-card p-6 border-2 border-green-500/30">
+          <div className="glass-card p-6 border-2 border-[var(--accent)]/30">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 bg-green-600 rounded-xl">
+              <div className="p-3 bg-[var(--action)] rounded-xl">
                 <Lock className="w-6 h-6 text-white" />
               </div>
               <div>
@@ -142,18 +142,18 @@ export const RSAVisualizer: React.FC<RSAVisualizerProps> = ({ steps, currentStep
             <div className="space-y-2">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-slate-600 dark:text-slate-400">e:</span>
-                <span className="text-lg font-mono font-bold text-green-600 dark:text-green-400">{step.values.e}</span>
+                <span className="text-lg font-mono font-bold text-[var(--accent)]">{step.values.e}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-slate-600 dark:text-slate-400">n:</span>
-                <span className="text-lg font-mono font-bold text-green-600 dark:text-green-400">{step.values.n}</span>
+                <span className="text-lg font-mono font-bold text-[var(--accent)]">{step.values.n}</span>
               </div>
             </div>
           </div>
 
-          <div className="glass-card p-6 border-2 border-red-500/30">
+          <div className="glass-card p-6 border-2 border-[var(--accent)]/30">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 bg-red-600 rounded-xl">
+              <div className="p-3 bg-[var(--action)] rounded-xl">
                 <Key className="w-6 h-6 text-white" />
               </div>
               <div>
@@ -164,11 +164,11 @@ export const RSAVisualizer: React.FC<RSAVisualizerProps> = ({ steps, currentStep
             <div className="space-y-2">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-slate-600 dark:text-slate-400">d:</span>
-                <span className="text-lg font-mono font-bold text-red-600 dark:text-red-400">{step.values.d}</span>
+                <span className="text-lg font-mono font-bold text-[var(--accent)]">{step.values.d}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-slate-600 dark:text-slate-400">n:</span>
-                <span className="text-lg font-mono font-bold text-red-600 dark:text-red-400">{step.values.n}</span>
+                <span className="text-lg font-mono font-bold text-[var(--accent)]">{step.values.n}</span>
               </div>
             </div>
           </div>

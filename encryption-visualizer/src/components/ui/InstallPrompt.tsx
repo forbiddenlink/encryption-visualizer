@@ -72,8 +72,8 @@ export const InstallPrompt: React.FC = () => {
           exit={{ opacity: 0, y: 60 }}
           className="fixed bottom-3 left-3 right-3 sm:bottom-6 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-50 glass-card px-3 py-2 sm:px-5 sm:py-3 flex items-center gap-3 sm:gap-4 shadow-xl border border-slate-200 dark:border-white/10 sm:max-w-md"
         >
-          <div className="p-2 bg-blue-100 dark:bg-blue-500/20 rounded-lg flex-shrink-0">
-            <Download className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+          <div className="p-2 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 rounded-lg flex-shrink-0">
+            <Download className="w-5 h-5 text-[var(--accent)]" />
           </div>
           <p className="text-sm text-slate-700 dark:text-slate-300">
             Install CryptoViz for offline learning
@@ -81,7 +81,7 @@ export const InstallPrompt: React.FC = () => {
           <div className="flex items-center gap-2 flex-shrink-0">
             <button
               onClick={handleInstall}
-              className="px-3 py-1.5 min-h-11 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition-colors"
+              className="px-3 py-1.5 min-h-11 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white text-xs font-semibold rounded-lg transition-colors"
             >
               Install
             </button>

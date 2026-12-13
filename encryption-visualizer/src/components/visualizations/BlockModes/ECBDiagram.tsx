@@ -55,8 +55,8 @@ export const ECBDiagram: React.FC<ECBDiagramProps> = ({
           ECB Mode Diagram
         </h4>
         {showPatternWarning && hasPatterns && (
-          <div className="flex items-center gap-2 px-3 py-1.5 bg-red-100 dark:bg-red-500/20 rounded-lg animate-pulse">
-            <span className="text-xs font-bold text-red-600 dark:text-red-400">
+          <div className="flex items-center gap-2 px-3 py-1.5 bg-[var(--danger)]/10 dark:bg-[var(--danger)]/15 rounded-lg animate-pulse">
+            <span className="text-xs font-bold text-[var(--danger)]">
               PATTERN DETECTED!
             </span>
           </div>
@@ -76,7 +76,7 @@ export const ECBDiagram: React.FC<ECBDiagramProps> = ({
             <div
               className={`w-full p-3 rounded-lg border-2 transition-all ${
                 currentBlock === idx
-                  ? 'border-red-500 bg-red-50 dark:bg-red-500/10'
+                  ? 'border-[var(--danger)]/50 bg-[var(--danger)]/10'
                   : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-cyber-dark'
               }`}
             >
@@ -95,7 +95,7 @@ export const ECBDiagram: React.FC<ECBDiagramProps> = ({
             <div
               className={`w-full p-2 rounded-lg flex items-center justify-center gap-2 ${
                 currentBlock === idx
-                  ? 'bg-red-600 text-white'
+                  ? 'bg-red-700 text-white'
                   : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
               }`}
             >
@@ -110,22 +110,22 @@ export const ECBDiagram: React.FC<ECBDiagramProps> = ({
             <div
               className={`w-full p-3 rounded-lg border-2 transition-all ${
                 duplicateIndices.has(idx)
-                  ? 'border-red-500 bg-red-50 dark:bg-red-500/10'
+                  ? 'border-[var(--danger)]/50 bg-[var(--danger)]/10'
                   : currentBlock === idx
-                    ? 'border-orange-500 bg-orange-50 dark:bg-orange-500/10'
+                    ? 'border-[var(--accent)] bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/10'
                     : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-cyber-dark'
               }`}
             >
               <div className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold mb-1">
                 C{idx + 1}
                 {duplicateIndices.has(idx) && (
-                  <span className="text-red-500 ml-1">(DUPLICATE!)</span>
+                  <span className="text-[var(--danger)] ml-1">(DUPLICATE!)</span>
                 )}
               </div>
               <div
                 className={`text-xs font-mono truncate ${
                   duplicateIndices.has(idx)
-                    ? 'text-red-600 dark:text-red-400'
+                    ? 'text-[var(--danger)]'
                     : 'text-slate-700 dark:text-slate-300'
                 }`}
               >
@@ -143,7 +143,7 @@ export const ECBDiagram: React.FC<ECBDiagramProps> = ({
           <span>Parallel Processing</span>
         </div>
         <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
-          <div className="w-3 h-3 bg-red-500 rounded" />
+          <div className="w-3 h-3 bg-[var(--danger)] rounded" />
           <span>Pattern Leakage Risk</span>
         </div>
         <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">

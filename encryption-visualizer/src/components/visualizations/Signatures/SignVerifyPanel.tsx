@@ -83,7 +83,7 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
     <div className="space-y-6">
       <div className="glass-card p-6">
         <h3 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3 mb-6">
-          <div className="p-2 bg-amber-500 rounded-xl">
+          <div className="p-2 bg-[var(--action)] rounded-xl">
             <Shield className="w-5 h-5 text-white" />
           </div>
           Interactive Sign & Verify
@@ -95,7 +95,7 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
             onClick={() => setActiveTab('sign')}
             className={`flex-1 py-3 px-4 rounded-xl font-semibold transition-all ${
               activeTab === 'sign'
-                ? 'bg-amber-500 text-white'
+                ? 'bg-[var(--action)] text-white'
                 : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
             }`}
           >
@@ -106,7 +106,7 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
             onClick={() => setActiveTab('verify')}
             className={`flex-1 py-3 px-4 rounded-xl font-semibold transition-all ${
               activeTab === 'verify'
-                ? 'bg-amber-500 text-white'
+                ? 'bg-[var(--action)] text-white'
                 : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
             }`}
           >
@@ -132,7 +132,7 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
                   setSignMessage_input(e.target.value);
                   setGeneratedSignature(null);
                 }}
-                className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all resize-none"
+                className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[var(--accent)]/50 focus:ring-2 focus:ring-[var(--accent)]/20 transition-all resize-none"
                 placeholder="Type your message here..."
                 rows={3}
               />
@@ -141,7 +141,7 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
             <button
               onClick={handleSign}
               disabled={!signMessage_input.trim()}
-              className="w-full btn-primary justify-center py-3 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full btn-primary justify-center py-3 bg-[var(--accent)] hover:bg-[var(--accent)]/20 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <FileSignature className="w-4 h-4" />
               Generate Signature
@@ -151,7 +151,7 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
               <m.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-amber-50 dark:bg-amber-500/10 border-2 border-amber-300 dark:border-amber-500/30 rounded-xl p-6"
+                className="bg-[var(--accent)]/10 border-2 border-[var(--accent)]/40 dark:border-[var(--accent)]/30 rounded-xl p-6"
               >
                 <div className="flex items-center justify-between mb-4">
                   <div>
@@ -162,11 +162,11 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
                       Using private key (d={keyPair.privateKey.d}, n={keyPair.privateKey.n})
                     </p>
                   </div>
-                  <Shield className="w-8 h-8 text-amber-500 dark:text-amber-400" />
+                  <Shield className="w-8 h-8 text-[var(--accent)]" />
                 </div>
                 <div className="bg-white dark:bg-slate-800 p-4 rounded-xl mb-4">
                   <div className="text-sm text-slate-500 dark:text-slate-400 mb-1">Signature:</div>
-                  <div className="text-3xl font-bold font-mono text-amber-600 dark:text-amber-400">
+                  <div className="text-3xl font-bold font-mono text-[var(--accent)]">
                     {generatedSignature}
                   </div>
                 </div>
@@ -176,7 +176,7 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
                   </button>
                   <button
                     onClick={useGeneratedForVerify}
-                    className="flex-1 btn-primary text-sm py-2 bg-emerald-500 hover:bg-emerald-600"
+                    className="flex-1 btn-primary text-sm py-2 bg-[var(--accent)] hover:bg-[var(--accent)]/20"
                   >
                     Test Verification
                     <ArrowRight className="w-4 h-4" />
@@ -214,7 +214,7 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
                   setVerificationResult(null);
                   setVerificationError('');
                 }}
-                className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all resize-none"
+                className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[var(--accent)]/50 focus:ring-2 focus:ring-[var(--accent)]/20 transition-all resize-none"
                 placeholder="Enter the message..."
                 rows={3}
               />
@@ -236,7 +236,7 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
                   setVerificationResult(null);
                   setVerificationError('');
                 }}
-                className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all font-mono"
+                className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[var(--accent)]/50 focus:ring-2 focus:ring-[var(--accent)]/20 transition-all font-mono"
                 placeholder="Enter the signature number..."
               />
             </div>
@@ -244,14 +244,14 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
             <button
               onClick={handleVerify}
               disabled={!verifyMessage.trim() || !verifySignature_input.trim()}
-              className="w-full btn-primary justify-center py-3 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full btn-primary justify-center py-3 bg-[var(--accent)] hover:bg-[var(--accent)]/20 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <CheckCircle className="w-4 h-4" />
               Verify Signature
             </button>
 
             {verificationError && (
-              <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+              <p role="alert" className="text-sm text-[var(--danger)]">
                 {verificationError}
               </p>
             )}
@@ -262,8 +262,8 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
                 animate={{ opacity: 1, y: 0 }}
                 className={`border-2 rounded-xl p-6 ${
                   verificationResult
-                    ? 'bg-green-50 dark:bg-green-500/10 border-green-300 dark:border-green-500/30'
-                    : 'bg-red-50 dark:bg-red-500/10 border-red-300 dark:border-red-500/30'
+                    ? 'bg-[var(--accent)]/10 border-[var(--accent)]/40 dark:border-[var(--accent)]/30'
+                    : 'bg-[var(--accent)]/10 border-[var(--accent)]/40 dark:border-[var(--accent)]/30'
                 }`}
               >
                 <div className="flex items-center justify-between mb-4">
@@ -276,23 +276,23 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
                     </p>
                   </div>
                   {verificationResult ? (
-                    <CheckCircle className="w-8 h-8 text-green-500 dark:text-green-400" />
+                    <CheckCircle className="w-8 h-8 text-[var(--success)]" />
                   ) : (
-                    <XCircle className="w-8 h-8 text-red-500 dark:text-red-400" />
+                    <XCircle className="w-8 h-8 text-[var(--danger)]" />
                   )}
                 </div>
                 <div
                   className={`p-4 rounded-xl ${
                     verificationResult
-                      ? 'bg-green-100 dark:bg-green-500/20'
-                      : 'bg-red-100 dark:bg-red-500/20'
+                      ? 'bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15'
+                      : 'bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15'
                   }`}
                 >
                   <p
                     className={`text-sm font-medium ${
                       verificationResult
-                        ? 'text-green-700 dark:text-green-300'
-                        : 'text-red-700 dark:text-red-300'
+                        ? 'text-[var(--accent)]'
+                        : 'text-[var(--accent)]'
                     }`}
                   >
                     {verificationResult ? (
@@ -327,11 +327,11 @@ export const SignVerifyPanel: React.FC<SignVerifyPanelProps> = ({ keyPair }) => 
       </div>
 
       {/* Info Box */}
-      <div className="bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 rounded-xl p-4">
+      <div className="bg-[var(--accent)]/10 border border-[var(--accent)]/40 dark:border-[var(--accent)]/30 rounded-xl p-4">
         <div className="flex items-start gap-2">
-          <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
+          <Sparkles className="w-4 h-4 text-[var(--accent)] mt-0.5 flex-shrink-0" />
           <div className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-            <span className="font-semibold text-amber-600 dark:text-amber-400">Key Insight:</span>{' '}
+            <span className="font-semibold text-[var(--accent)]">Key Insight:</span>{' '}
             {activeTab === 'sign'
               ? 'Anyone can verify your signature with your public key, but only you (with the private key) can create it. This is opposite to encryption!'
               : 'Verification compares truncated FNV-1a hashes with small RSA keys. Different messages can collide, so this demonstration does not provide message integrity.'}

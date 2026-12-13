@@ -58,48 +58,48 @@ export const AESVisualizer: React.FC<AESVisualizerProps> = ({ steps: propSteps }
         };
       case 'subBytes':
         return {
-          bg: 'from-blue-600 to-blue-700',
-          icon: 'text-blue-300',
+          bg: 'from-[var(--action)] to-[var(--action-hover)]',
+          icon: 'text-[var(--accent)]',
           badge: 'SUBSTITUTE',
-          badgeBorder: 'border-blue-500/30',
-          badgeBg: 'bg-blue-500/10',
-          infoBg: 'bg-blue-600'
+          badgeBorder: 'border-[var(--accent)]/30',
+          badgeBg: 'bg-[var(--accent)]/10',
+          infoBg: 'bg-[var(--action)]'
         };
       case 'shiftRows':
         return {
-          bg: 'from-cyan-600 to-cyan-700',
-          icon: 'text-cyan-300',
+          bg: 'from-[var(--action)] to-[var(--action-hover)]',
+          icon: 'text-[var(--accent)]',
           badge: 'SHIFT',
-          badgeBorder: 'border-cyan-500/30',
-          badgeBg: 'bg-cyan-500/10',
-          infoBg: 'bg-cyan-600'
+          badgeBorder: 'border-[var(--accent)]/30',
+          badgeBg: 'bg-[var(--accent)]/10',
+          infoBg: 'bg-[var(--action)]'
         };
       case 'mixColumns':
         return {
-          bg: 'from-teal-600 to-teal-700',
-          icon: 'text-teal-300',
+          bg: 'from-[var(--action)] to-[var(--action-hover)]',
+          icon: 'text-[var(--accent)]',
           badge: 'MIX',
-          badgeBorder: 'border-teal-500/30',
-          badgeBg: 'bg-teal-500/10',
-          infoBg: 'bg-teal-600'
+          badgeBorder: 'border-[var(--accent)]/30',
+          badgeBg: 'bg-[var(--accent)]/10',
+          infoBg: 'bg-[var(--action)]'
         };
       case 'addRoundKey':
         return {
-          bg: 'from-purple-600 to-purple-700',
-          icon: 'text-purple-300',
+          bg: 'from-[var(--action)] to-[var(--action-hover)]',
+          icon: 'text-[var(--accent)]',
           badge: 'XOR KEY',
-          badgeBorder: 'border-purple-500/30',
-          badgeBg: 'bg-purple-500/10',
-          infoBg: 'bg-purple-600'
+          badgeBorder: 'border-[var(--accent)]/30',
+          badgeBg: 'bg-[var(--accent)]/10',
+          infoBg: 'bg-[var(--action)]'
         };
       case 'final':
         return {
-          bg: 'from-emerald-600 to-emerald-700',
-          icon: 'text-emerald-300',
+          bg: 'from-[var(--action)] to-[var(--action-hover)]',
+          icon: 'text-[var(--accent)]',
           badge: 'COMPLETE',
-          badgeBorder: 'border-emerald-500/30',
-          badgeBg: 'bg-emerald-500/10',
-          infoBg: 'bg-emerald-600'
+          badgeBorder: 'border-[var(--accent)]/30',
+          badgeBg: 'bg-[var(--accent)]/10',
+          infoBg: 'bg-[var(--accent)]'
         };
       default:
         return {
@@ -191,13 +191,13 @@ export const AESVisualizer: React.FC<AESVisualizerProps> = ({ steps: propSteps }
             <>
               <div className="flex flex-row lg:flex-col items-center gap-3 px-6">
                 <div className="relative">
-                  <div className="absolute inset-0 bg-purple-500 rounded-2xl blur-lg opacity-30 animate-[pulse_4s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
-                  <div className="relative p-3 sm:p-4 bg-gradient-to-br from-purple-600 to-purple-700 rounded-2xl shadow-lg">
+                  <div className="absolute inset-0 bg-[var(--accent)] rounded-2xl blur-lg opacity-30 animate-[pulse_4s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
+                  <div className="relative p-3 sm:p-4 bg-gradient-to-br from-[var(--action)] to-[var(--action-hover)] rounded-2xl shadow-lg">
                     <ArrowRight className="w-6 h-6 sm:w-8 sm:h-8 text-white lg:rotate-90" strokeWidth={2.5} />
                   </div>
                 </div>
                 <div className="text-center">
-                  <div className="text-xs sm:text-sm font-black text-purple-600 dark:text-purple-400 tracking-wider">XOR</div>
+                  <div className="text-xs sm:text-sm font-black text-[var(--accent)] tracking-wider">XOR</div>
                   <div className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">Bitwise Operation</div>
                 </div>
               </div>
@@ -217,19 +217,19 @@ export const AESVisualizer: React.FC<AESVisualizerProps> = ({ steps: propSteps }
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <div className="glass-card p-3 sm:p-4 space-y-2">
           <div className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">Transformation</div>
-          <div className="text-base sm:text-lg font-bold text-blue-600 dark:text-cyber-cyan">{step.type}</div>
+          <div className="text-base sm:text-lg font-bold text-[var(--accent)] dark:text-cyber-cyan">{step.type}</div>
         </div>
 
         <div className="glass-card p-3 sm:p-4 space-y-2">
           <div className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">Progress</div>
-          <div className="text-base sm:text-lg font-bold text-blue-600 dark:text-cyber-cyan">
+          <div className="text-base sm:text-lg font-bold text-[var(--accent)] dark:text-cyber-cyan">
             {Math.round((currentStep / totalSteps) * 100)}%
           </div>
         </div>
 
         <div className="glass-card p-3 sm:p-4 space-y-2">
           <div className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">Round</div>
-          <div className="text-base sm:text-lg font-bold text-teal-600 dark:text-teal-400">
+          <div className="text-base sm:text-lg font-bold text-[var(--accent)]">
             {roundDisplayValue}
           </div>
         </div>

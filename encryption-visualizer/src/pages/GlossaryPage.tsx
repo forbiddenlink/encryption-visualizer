@@ -27,7 +27,7 @@ export const GlossaryPage = () => {
             <div className="lesson-header">
                 <div>
                     <h1 className="section-title mb-4 flex items-center gap-3">
-                        <Book className="w-8 h-8 sm:w-10 sm:h-10 text-blue-600 dark:text-cyber-cyan" />
+                        <Book className="w-8 h-8 sm:w-10 sm:h-10 text-[var(--accent)] dark:text-cyber-cyan" />
                         Crypto Glossary
                     </h1>
                     <p className="text-slate-600 dark:text-slate-400 text-lg">
@@ -92,7 +92,7 @@ export const GlossaryPage = () => {
                                 <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 flex flex-wrap gap-2">
                                     <span className="text-xs text-slate-400 dark:text-slate-500 mr-1">Related:</span>
                                     {term.relatedTerms.map((related) => (
-                                        glossaryTerms.some((item) => item.term.toLowerCase().includes(related.toLowerCase())) ? <button key={related} className="text-xs text-blue-600 dark:text-cyber-cyan font-medium min-h-[44px] underline underline-offset-4" onClick={() => { setSelectedCategory('All'); setSearchTerm(related); document.querySelector<HTMLInputElement>('input[type="search"]')?.focus(); }}>
+                                        glossaryTerms.some((item) => item.term.toLowerCase().includes(related.toLowerCase())) ? <button key={related} className="text-xs text-[var(--accent)] dark:text-cyber-cyan font-medium min-h-[44px] underline underline-offset-4" onClick={() => { setSelectedCategory('All'); setSearchTerm(related); document.querySelector<HTMLInputElement>('input[type="search"]')?.focus(); }}>
                                             {related}
                                         </button>
                                         : <span key={related} className="text-xs text-slate-600 dark:text-slate-400 self-center">{related}</span>

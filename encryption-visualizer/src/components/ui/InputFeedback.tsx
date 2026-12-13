@@ -44,16 +44,16 @@ export const InputFeedback: React.FC<InputFeedbackProps> = ({
         {validation && (
           <>
             {validation.valid ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
+              <Check className="w-3.5 h-3.5 text-[var(--success)]" />
             ) : (
-              <AlertCircle className="w-3.5 h-3.5 text-red-500 dark:text-red-400" />
+              <AlertCircle className="w-3.5 h-3.5 text-[var(--danger)]" />
             )}
             {validation.message && (
               <span
                 className={`text-xs font-medium ${
                   validation.valid
-                    ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-red-600 dark:text-red-400'
+                    ? 'text-[var(--success)]'
+                    : 'text-[var(--danger)]'
                 }`}
               >
                 {validation.message}
@@ -67,7 +67,7 @@ export const InputFeedback: React.FC<InputFeedbackProps> = ({
         <span
           className={`text-xs font-mono tabular-nums ${
             nearLimit
-              ? 'text-amber-600 dark:text-amber-400'
+              ? 'text-[var(--warn)]'
               : 'text-slate-400 dark:text-slate-500'
           }`}
         >

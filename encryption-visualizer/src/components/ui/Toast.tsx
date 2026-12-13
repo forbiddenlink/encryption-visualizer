@@ -11,15 +11,15 @@ const iconMap: Record<ToastType, React.FC<{ className?: string }>> = {
 };
 
 const colorMap: Record<ToastType, string> = {
-  success: 'text-emerald-500 dark:text-emerald-400',
-  error: 'text-red-500 dark:text-red-400',
+  success: 'text-[var(--success)]',
+  error: 'text-[var(--danger)]',
   info: 'text-cyber-blue dark:text-cyber-cyan',
 };
 
 const borderMap: Record<ToastType, string> = {
-  success: 'border-emerald-200 dark:border-emerald-500/20',
-  error: 'border-red-200 dark:border-red-500/20',
-  info: 'border-blue-200 dark:border-cyber-blue/20',
+  success: 'border-[var(--success)]/40 dark:border-[var(--success)]/20',
+  error: 'border-[var(--danger)]/40 dark:border-[var(--danger)]/20',
+  info: 'border-[var(--accent)]/40 dark:border-cyber-blue/20',
 };
 
 export const ToastContainer: React.FC = () => {

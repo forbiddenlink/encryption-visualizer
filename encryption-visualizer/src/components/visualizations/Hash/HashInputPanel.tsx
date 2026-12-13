@@ -24,7 +24,7 @@ export const HashInputPanel: React.FC<{ onHash: (input: string) => void }> = ({ 
     <div className="glass-card p-6 space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
-          <div className="p-2 bg-emerald-600 rounded-xl">
+          <div className="p-2 bg-[var(--action)] rounded-xl">
             <Hash className="w-5 h-5 text-white" />
           </div>
           Hash Function Input
@@ -42,7 +42,7 @@ export const HashInputPanel: React.FC<{ onHash: (input: string) => void }> = ({ 
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="min-w-0 flex-1 px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
+              className="min-w-0 flex-1 px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[var(--accent)]/50 focus:ring-2 focus:ring-[var(--accent)]/20 transition-all"
               aria-invalid={Boolean(error)}
               aria-describedby="hash-input-hint hash-input-error"
               placeholder="Enter any text..."
@@ -56,7 +56,7 @@ export const HashInputPanel: React.FC<{ onHash: (input: string) => void }> = ({ 
             </button>
           </div>
           <p id="hash-input-hint" className="text-xs text-slate-500 dark:text-slate-400 mt-2">SHA-256 · {byteLength} / {MAX_SHA256_TRACE_BYTES} UTF-8 bytes. Empty input is supported.</p>
-          <p id="hash-input-error" role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>
+          <p id="hash-input-error" role="alert" className="text-sm text-[var(--danger)]">{error}</p>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -68,7 +68,7 @@ export const HashInputPanel: React.FC<{ onHash: (input: string) => void }> = ({ 
                 setInput(example);
                 submit(example);
               }}
-              className="px-3 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-emerald-500/30 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all"
+              className="px-3 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-[var(--accent)]/30 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all"
             >
               {example}
             </button>
@@ -76,11 +76,11 @@ export const HashInputPanel: React.FC<{ onHash: (input: string) => void }> = ({ 
         </div>
       </div>
 
-      <div className="bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 rounded-xl p-4">
+      <div className="bg-[var(--accent)]/10 border border-[var(--accent)]/40 dark:border-[var(--accent)]/30 rounded-xl p-4">
         <div className="flex items-start gap-2">
-          <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400 mt-0.5 flex-shrink-0" />
+          <Sparkles className="w-4 h-4 text-[var(--accent)] mt-0.5 flex-shrink-0" />
           <div className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-            <span className="font-semibold text-emerald-600 dark:text-emerald-400">Hash Functions:</span> Transform any input into a fixed-size output. Same input always produces the same hash, but even tiny changes create completely different hashes!
+            <span className="font-semibold text-[var(--accent)]">Hash Functions:</span> Transform any input into a fixed-size output. Same input always produces the same hash, but even tiny changes create completely different hashes!
           </div>
         </div>
       </div>

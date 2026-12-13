@@ -20,8 +20,8 @@ const PaddingVisualizer: React.FC<{ steps: PaddingStep[]; currentStep: number }>
   if (steps.length === 0) {
     return (
       <div className="glass-card p-8 text-center">
-        <div className="inline-block p-4 bg-violet-100 dark:bg-violet-500/20 rounded-2xl mb-4">
-          <Layers className="w-12 h-12 text-violet-600 dark:text-violet-400" />
+        <div className="inline-block p-4 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 rounded-2xl mb-4">
+          <Layers className="w-12 h-12 text-[var(--accent)]" />
         </div>
         <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Ready to Pad</h3>
         <p className="text-slate-600 dark:text-slate-400">
@@ -35,12 +35,12 @@ const PaddingVisualizer: React.FC<{ steps: PaddingStep[]; currentStep: number }>
 
   const getStepColor = (type: PaddingStep['type']) => {
     switch (type) {
-      case 'input': return { bg: 'from-blue-600 to-indigo-500', text: 'text-blue-400', border: 'border-blue-500/30' };
-      case 'measure': return { bg: 'from-violet-600 to-purple-500', text: 'text-violet-400', border: 'border-violet-500/30' };
-      case 'calculate-padding': return { bg: 'from-amber-600 to-orange-500', text: 'text-amber-400', border: 'border-amber-500/30' };
-      case 'apply-padding': return { bg: 'from-green-600 to-emerald-500', text: 'text-green-400', border: 'border-green-500/30' };
-      case 'show-blocks': return { bg: 'from-cyan-600 to-teal-500', text: 'text-cyan-400', border: 'border-cyan-500/30' };
-      case 'verify': return { bg: 'from-indigo-600 to-blue-500', text: 'text-indigo-400', border: 'border-indigo-500/30' };
+      case 'input': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'measure': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'calculate-padding': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'apply-padding': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'show-blocks': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
+      case 'verify': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
       default: return { bg: 'from-gray-600 to-gray-500', text: 'text-gray-400', border: 'border-gray-500/30' };
     }
   };
@@ -98,7 +98,7 @@ const PaddingVisualizer: React.FC<{ steps: PaddingStep[]; currentStep: number }>
                           transition={{ delay: bIdx * 0.02 }}
                           className={`w-10 h-10 flex items-center justify-center rounded-lg text-xs font-mono font-bold border-2 ${
                             isPadding
-                              ? 'bg-violet-100 dark:bg-violet-500/20 border-violet-400 dark:border-violet-500/50 text-violet-700 dark:text-violet-300'
+                              ? 'bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 border-[var(--accent)] dark:border-[var(--accent)]/50 text-[var(--accent)]'
                               : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300'
                           }`}
                         >
@@ -117,7 +117,7 @@ const PaddingVisualizer: React.FC<{ steps: PaddingStep[]; currentStep: number }>
               <span className="text-slate-500 dark:text-slate-400">Data</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-violet-100 dark:bg-violet-500/20 border-2 border-violet-400 dark:border-violet-500/50 rounded" />
+              <div className="w-4 h-4 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 border-2 border-[var(--accent)] dark:border-[var(--accent)]/50 rounded" />
               <span className="text-slate-500 dark:text-slate-400">Padding</span>
             </div>
           </div>
@@ -137,7 +137,7 @@ const PaddingVisualizer: React.FC<{ steps: PaddingStep[]; currentStep: number }>
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: idx * 0.05 }}
-                className="w-12 h-12 flex items-center justify-center rounded-lg bg-violet-100 dark:bg-violet-500/20 border-2 border-violet-400 dark:border-violet-500/50 text-sm font-mono font-bold text-violet-700 dark:text-violet-300"
+                className="w-12 h-12 flex items-center justify-center rounded-lg bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 border-2 border-[var(--accent)] dark:border-[var(--accent)]/50 text-sm font-mono font-bold text-[var(--accent)]"
               >
                 {byte.toString(16).padStart(2, '0')}
               </m.div>
@@ -228,7 +228,7 @@ export const PaddingPage = () => {
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                    className="w-full bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                     placeholder="Enter text to pad..."
                   />
                 </div>
@@ -244,7 +244,7 @@ export const PaddingPage = () => {
                           aria-pressed={blockSize === size}
                           className={`flex-1 py-2 rounded-xl text-sm font-bold transition-all ${
                             blockSize === size
-                              ? 'bg-violet-600 text-white'
+                              ? 'bg-[var(--action)] text-white'
                               : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700'
                           }`}
                         >
@@ -258,7 +258,7 @@ export const PaddingPage = () => {
                     <select id="padding-field-2"
                       value={scheme}
                       onChange={(e) => setScheme(e.target.value as PaddingScheme)}
-                      className="w-full bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                      className="w-full bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                     >
                       <option value="pkcs7">PKCS#7</option>
                       <option value="zero">Zero Padding</option>
@@ -270,7 +270,7 @@ export const PaddingPage = () => {
                 <button
                   onClick={handleApply}
                   disabled={!input}
-                  className="px-6 py-3 bg-violet-600 rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                  className="px-6 py-3 bg-[var(--action)] rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                 >
                   <Layers className="w-5 h-5" />
                   Apply Padding
@@ -283,7 +283,7 @@ export const PaddingPage = () => {
               <div className="glass-card p-4 sm:p-6 space-y-4 sm:space-y-6">
                 <div className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-violet-600 transition-all duration-300"
+                    className="h-full bg-[var(--accent)] transition-all duration-300"
                     style={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
                   />
                 </div>
@@ -295,7 +295,7 @@ export const PaddingPage = () => {
                       aria-label="Reset visualization"
                       className="p-2 sm:p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 hover:scale-110 active:scale-95"
                     >
-                      <Layers className="w-4 h-4 sm:w-5 sm:h-5 text-violet-600 dark:text-violet-400" />
+                      <Layers className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--accent)]" />
                     </button>
 
                     <button
@@ -309,7 +309,7 @@ export const PaddingPage = () => {
 
                     <button
                       onClick={isPlaying ? pause : play}
-                      className="px-6 sm:px-8 py-3 sm:py-4 bg-violet-600 rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all"
+                      className="px-6 sm:px-8 py-3 sm:py-4 bg-[var(--action)] rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all"
                     >
                       {isPlaying ? 'Pause' : 'Play'}
                     </button>
@@ -333,7 +333,7 @@ export const PaddingPage = () => {
                           onClick={() => setSpeed(s)}
                           className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-bold transition-all ${
                             speed === s
-                              ? 'bg-violet-600 text-white'
+                              ? 'bg-[var(--action)] text-white'
                               : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
                           }`}
                         >
@@ -365,8 +365,8 @@ export const PaddingPage = () => {
               onToggle={() => toggleSection('whyPaddingMatters')}
             >
               <div className="flex items-start gap-3">
-                <div className="p-2 bg-violet-100 dark:bg-violet-500/20 rounded-lg">
-                  <Info className="w-5 h-5 text-violet-600 dark:text-violet-400" />
+                <div className="p-2 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 rounded-lg">
+                  <Info className="w-5 h-5 text-[var(--accent)]" />
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {paddingEducationalContent.whyPaddingMatters.content}
@@ -476,13 +476,13 @@ export const PaddingPage = () => {
                 {paddingEducationalContent.commonMistakes.mistakes.map((mistake, idx) => (
                   <div key={idx} className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl">
                     <div className="flex items-center gap-2 mb-2">
-                      <XCircle className="w-4 h-4 text-red-500 dark:text-red-400 flex-shrink-0" />
+                      <XCircle className="w-4 h-4 text-[var(--danger)] flex-shrink-0" />
                       <h4 className="font-bold text-slate-900 dark:text-white text-sm">{mistake.mistake}</h4>
                     </div>
-                    <p className="text-xs text-red-600 dark:text-red-400 mb-1">{mistake.why}</p>
+                    <p className="text-xs text-[var(--danger)] mb-1">{mistake.why}</p>
                     <div className="flex items-start gap-1.5 mt-2">
-                      <Lightbulb className="w-3 h-3 text-green-500 dark:text-green-400 flex-shrink-0 mt-0.5" />
-                      <p className="text-xs text-green-600 dark:text-green-400">{mistake.solution}</p>
+                      <Lightbulb className="w-3 h-3 text-[var(--success)] flex-shrink-0 mt-0.5" />
+                      <p className="text-xs text-[var(--success)]">{mistake.solution}</p>
                     </div>
                   </div>
                 ))}
@@ -505,10 +505,10 @@ export const PaddingPage = () => {
                     className="block bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-cyber-surface transition-colors group"
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] font-semibold text-violet-600 dark:text-violet-400 uppercase tracking-wider">
+                      <span className="text-[10px] font-semibold text-[var(--accent)] uppercase tracking-wider">
                         {resource.type}
                       </span>
-                      <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-violet-500 transition-colors" />
+                      <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[var(--accent)] transition-colors" />
                     </div>
                     <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-0.5">{resource.name}</h4>
                     <p className="text-xs text-slate-500 dark:text-slate-400">{resource.description}</p>

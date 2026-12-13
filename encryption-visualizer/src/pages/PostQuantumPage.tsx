@@ -252,9 +252,9 @@ export const PostQuantumPage = () => {
             <div className="space-y-2">
               {content.securityNotes.notes.map((note, idx) => (
                 <div key={idx} className="flex items-start gap-2">
-                  {note.type === 'strength' && <CheckCircle className="w-4 h-4 text-green-500 dark:text-green-400 flex-shrink-0 mt-0.5" />}
-                  {note.type === 'warning' && <AlertTriangle className="w-4 h-4 text-yellow-500 dark:text-yellow-400 flex-shrink-0 mt-0.5" />}
-                  {note.type === 'info' && <Info className="w-4 h-4 text-blue-500 dark:text-blue-400 flex-shrink-0 mt-0.5" />}
+                  {note.type === 'strength' && <CheckCircle className="w-4 h-4 text-[var(--success)] flex-shrink-0 mt-0.5" />}
+                  {note.type === 'warning' && <AlertTriangle className="w-4 h-4 text-[var(--warn)] flex-shrink-0 mt-0.5" />}
+                  {note.type === 'info' && <Info className="w-4 h-4 text-[var(--accent)] flex-shrink-0 mt-0.5" />}
                   <p className="text-xs text-slate-600 dark:text-slate-300">{note.text}</p>
                 </div>
               ))}
@@ -293,13 +293,13 @@ export const PostQuantumPage = () => {
               {content.commonMistakes.mistakes.map((mistake, idx) => (
                 <div key={idx} className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl">
                   <div className="flex items-center gap-2 mb-2">
-                    <XCircle className="w-4 h-4 text-red-500 dark:text-red-400 flex-shrink-0" />
+                    <XCircle className="w-4 h-4 text-[var(--danger)] flex-shrink-0" />
                     <h4 className="font-bold text-slate-900 dark:text-white text-sm">{mistake.mistake}</h4>
                   </div>
-                  <p className="text-xs text-red-600 dark:text-red-400 mb-1">{mistake.why}</p>
+                  <p className="text-xs text-[var(--danger)] mb-1">{mistake.why}</p>
                   <div className="flex items-start gap-1.5 mt-2">
-                    <Lightbulb className="w-3 h-3 text-green-500 dark:text-green-400 flex-shrink-0 mt-0.5" />
-                    <p className="text-xs text-green-600 dark:text-green-400">{mistake.solution}</p>
+                    <Lightbulb className="w-3 h-3 text-[var(--success)] flex-shrink-0 mt-0.5" />
+                    <p className="text-xs text-[var(--success)]">{mistake.solution}</p>
                   </div>
                 </div>
               ))}

@@ -177,7 +177,7 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
             {/* Quiz Header */}
             <div className="p-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
                 <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-yellow-500 dark:text-yellow-400" />
+                    <Zap className="w-4 h-4 text-[var(--accent)]" />
                     {isReviewMode ? `${title} - Review` : title}
                 </h3>
                 {!isCompleted && (

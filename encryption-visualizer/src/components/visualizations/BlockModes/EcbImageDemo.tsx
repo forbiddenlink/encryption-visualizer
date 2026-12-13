@@ -133,7 +133,7 @@ const Panel: React.FC<PanelProps> = ({ label, note, image, fade, showGrid, inspe
     >
       {/* Keyboard and pointer inspector. Arrow keys move between blocks. */}
       <div
-        className="relative mx-auto w-full max-w-[520px] rounded-lg border border-slate-200 dark:border-white/10 overflow-hidden bg-slate-100 dark:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500"
+        className="relative mx-auto w-full max-w-[520px] rounded-lg border border-slate-200 dark:border-white/10 overflow-hidden bg-slate-100 dark:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
         style={{ aspectRatio: `${width} / ${height}` }}
         {...(inspect
           ? {
@@ -258,7 +258,7 @@ export const EcbImageDemo: React.FC = () => {
   const chip = (active: boolean) =>
     `px-4 py-2 text-sm font-medium rounded-lg border transition-colors ${
       active
-        ? 'bg-blue-600 text-white border-blue-600'
+        ? 'bg-[var(--action)] text-white border-[var(--accent)]'
         : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200 dark:bg-cyber-surface dark:text-slate-300 dark:border-cyber-border dark:hover:bg-slate-800'
     }`;
 
@@ -287,7 +287,7 @@ export const EcbImageDemo: React.FC = () => {
           </button>
         </div>
         <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
-          <input type="checkbox" checked={showGrid} onChange={(e) => setShowGrid(e.target.checked)} className="h-4 w-4 accent-blue-600" />
+          <input type="checkbox" checked={showGrid} onChange={(e) => setShowGrid(e.target.checked)} className="h-4 w-4 accent-[var(--action)]" />
           Block grid (16 bytes = 4 pixels)
         </label>
       </div>
@@ -331,7 +331,7 @@ export const EcbImageDemo: React.FC = () => {
           <KeyRound className="w-4 h-4" aria-hidden="true" />
           New key
         </button>
-        <label className="btn-secondary py-2 text-sm cursor-pointer focus-within:ring-2 focus-within:ring-blue-500">
+        <label className="btn-secondary py-2 text-sm cursor-pointer focus-within:ring-2 focus-within:ring-[var(--accent)]">
           <ImageUp className="w-4 h-4" aria-hidden="true" />
           Upload an image
           <input type="file" accept="image/*" onChange={onFile} className="sr-only" />
@@ -349,7 +349,7 @@ export const EcbImageDemo: React.FC = () => {
       </p>
       <p className="text-xs text-slate-600 dark:text-slate-400 font-mono break-all">Demo key: {hex(key)}</p>
       {error && (
-        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+        <p role="alert" className="text-sm text-[var(--danger)]">
           {error}
         </p>
       )}

@@ -84,7 +84,7 @@ export const SecurityLevelChart: React.FC = () => {
           ECC
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-emerald-400" />
+          <span className="w-2 h-2 rounded-full bg-[var(--success)]" />
           NIST Recommended
         </span>
       </div>
@@ -98,14 +98,14 @@ export const SecurityLevelChart: React.FC = () => {
             transition={{ delay: levelIndex * 0.1 }}
             className={`p-4 rounded-xl border ${
               level.nistRecommended
-                ? 'bg-emerald-500/5 border-emerald-500/20'
+                ? 'bg-[var(--success)]/5 border-[var(--success)]/20'
                 : 'bg-slate-100 dark:bg-slate-800/50 border-slate-200 dark:border-white/5'
             }`}
           >
             <div className="flex items-center gap-2 mb-3">
-              <h4 className="text-sm font-bold text-white">{level.label}</h4>
+              <h4 className="text-sm font-bold text-[var(--ink)]">{level.label}</h4>
               {level.nistRecommended && (
-                <span className="px-2 py-0.5 text-[10px] font-bold bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 rounded-full">
+                <span className="px-2 py-0.5 text-[10px] font-bold bg-[var(--success)]/10 text-[var(--success)] border border-[var(--success)]/30 rounded-full">
                   NIST
                 </span>
               )}

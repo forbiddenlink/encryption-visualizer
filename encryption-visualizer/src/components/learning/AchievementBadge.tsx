@@ -39,9 +39,9 @@ export const AchievementBadge: React.FC<AchievementBadgeProps> = ({
 
   const categoryColors: Record<string, string> = {
     completion: 'from-cyber-cyan to-cyber-blue',
-    quiz: 'from-amber-400 to-orange-500',
-    speed: 'from-rose-400 to-pink-600',
-    exploration: 'from-emerald-400 to-teal-600',
+    quiz: 'from-[var(--action)] to-[var(--action-hover)]',
+    speed: 'from-[var(--action)] to-[var(--action-hover)]',
+    exploration: 'from-[var(--action)] to-[var(--action-hover)]',
   };
 
   const gradient = categoryColors[achievement.category] ?? 'from-slate-400 to-slate-600';
