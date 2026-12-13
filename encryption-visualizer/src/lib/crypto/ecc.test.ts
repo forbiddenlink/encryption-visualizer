@@ -342,10 +342,20 @@ describe('ECC Crypto Functions', () => {
     });
 
     it('tampered message fails verification', () => {
+      // MEDIUM_CURVE has only 61 points, so with a random key and nonce a
+      // tampered message still verifies about 1 time in 61 (-k and k share an
+      // x-coordinate). Pin the key and nonce so the test cannot flake.
       const curve = MEDIUM_CURVE;
-      const kp = generateKeyPair(curve);
-      const sig = ecdsaSign(42, kp.privateKey, curve);
-      expect(ecdsaVerify(99, sig, kp.publicKey, curve)).toBe(false);
+      const privateKey = 7;
+      const publicKey = scalarMultiply(privateKey, curve.G, curve);
+      const random = vi.spyOn(Math, 'random').mockReturnValue(0.5);
+      try {
+        const sig = ecdsaSign(42, privateKey, curve);
+        expect(ecdsaVerify(42, sig, publicKey, curve)).toBe(true);
+        expect(ecdsaVerify(99, sig, publicKey, curve)).toBe(false);
+      } finally {
+        random.mockRestore();
+      }
     });
 
     it('wrong public key fails verification', () => {
