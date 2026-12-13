@@ -9,6 +9,7 @@ import {
   verifySignatureWithSteps,
   signMessage,
   verifySignature,
+  findForgery,
 } from './signatures';
 import { generateRSAKeyPairWithSteps } from './rsa';
 import type { RSAKeyPair } from '../types/index';
@@ -18,7 +19,9 @@ describe('Digital Signatures', () => {
   const keyPair: RSAKeyPair = {
     publicKey: { n: 3233, e: 17 },
     privateKey: { n: 3233, d: 2753 },
-    p: 61, q: 53, phi: 3120,
+    p: 61,
+    q: 53,
+    phi: 3120,
   };
 
   describe('signMessage', () => {
@@ -123,12 +126,7 @@ describe('Digital Signatures', () => {
     it('steps have correct types in order', () => {
       const { steps } = signMessageWithSteps('Test', keyPair);
 
-      const expectedTypes = [
-        'message-input',
-        'hash-generation',
-        'sign-hash',
-        'signature-complete',
-      ];
+      const expectedTypes = ['message-input', 'hash-generation', 'sign-hash', 'signature-complete'];
 
       expect(steps.map((s) => s.type)).toEqual(expectedTypes);
     });
@@ -288,27 +286,69 @@ describe('Digital Signatures', () => {
   });
 });
 
-
 describe('Signature representative validation', () => {
   const publicKey = { n: 3233, e: 17 };
   const privateKey = { n: 3233, d: 2753 };
-  it.each([-1, 1.5, NaN, Infinity, 3233, Number.MAX_SAFE_INTEGER + 1])('rejects malformed representative %s', (signature) => {
-    expect(verifySignature('message', signature, publicKey)).toBe(false);
-    expect(verifySignatureWithSteps('message', signature, publicKey).isValid).toBe(false);
-  });
+  it.each([-1, 1.5, NaN, Infinity, 3233, Number.MAX_SAFE_INTEGER + 1])(
+    'rejects malformed representative %s',
+    (signature) => {
+      expect(verifySignature('message', signature, publicKey)).toBe(false);
+      expect(verifySignatureWithSteps('message', signature, publicKey).isValid).toBe(false);
+    }
+  );
   it('rejects a congruent signature outside the modulus', () => {
     const signature = signMessage('message', privateKey);
     expect(verifySignature('message', signature + publicKey.n, publicKey)).toBe(false);
   });
 });
 
-
 describe('Signature text parsing', () => {
-  it.each(['123junk', '12.5', '1e2', '-1', 'Infinity', '3233', ''])('rejects %s without truncating it', (input) => {
-    expect(parseSignature(input, 3233)).toBeNull();
-  });
+  it.each(['123junk', '12.5', '1e2', '-1', 'Infinity', '3233', ''])(
+    'rejects %s without truncating it',
+    (input) => {
+      expect(parseSignature(input, 3233)).toBeNull();
+    }
+  );
   it('accepts only a complete in-range decimal integer', () => {
     expect(parseSignature(' 123 ', 3233)).toBe(123);
     expect(parseSignature('0', 3233)).toBe(0);
+  });
+});
+
+describe('findForgery', () => {
+  const keyPair: RSAKeyPair = {
+    publicKey: { n: 3233, e: 17 },
+    privateKey: { n: 3233, d: 2753 },
+    p: 61,
+    q: 53,
+    phi: 3120,
+  };
+  const message = 'Pay Bob $100';
+  const signature = signMessage(message, keyPair.privateKey);
+
+  it('finds a different message that the same signature verifies', () => {
+    const result = findForgery(message, signature, keyPair.publicKey);
+
+    expect(result).not.toBeNull();
+    expect(result!.forgedMessage).not.toBe(message);
+    expect(verifySignature(result!.forgedMessage, signature, keyPair.publicKey)).toBe(true);
+    expect(result!.attempts).toBeGreaterThan(0);
+  });
+
+  it('tampers with the amount when the message contains a number', () => {
+    const result = findForgery(message, signature, keyPair.publicKey);
+
+    expect(result!.forgedMessage).toMatch(/^Pay Bob \$\d+$/);
+  });
+
+  it('appends a counter when the message has no number', () => {
+    const plain = 'Meet at noon';
+    const result = findForgery(plain, signMessage(plain, keyPair.privateKey), keyPair.publicKey);
+
+    expect(result!.forgedMessage.startsWith(plain)).toBe(true);
+  });
+
+  it('returns null when no forgery is found within the attempt budget', () => {
+    expect(findForgery(message, signature, keyPair.publicKey, 0)).toBeNull();
   });
 });
