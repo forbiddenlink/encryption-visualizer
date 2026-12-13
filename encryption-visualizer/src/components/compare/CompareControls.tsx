@@ -3,12 +3,12 @@ import { useCompareStore, type ComparableAlgorithm } from '@/store/compareStore'
 import { Link2, Link2Off } from 'lucide-react';
 
 const algorithms: { id: ComparableAlgorithm; label: string; color: string }[] = [
-  { id: 'aes', label: 'AES', color: 'bg-blue-600' },
-  { id: 'rsa', label: 'RSA', color: 'bg-purple-600' },
-  { id: 'hashing', label: 'Hashing', color: 'bg-emerald-600' },
-  { id: 'signatures', label: 'Signatures', color: 'bg-amber-600' },
-  { id: 'diffie-hellman', label: 'Diffie-Hellman', color: 'bg-indigo-600' },
-  { id: 'block-modes', label: 'Block Modes', color: 'bg-red-600' },
+  { id: 'aes', label: 'AES', color: 'bg-[var(--series-sym-tint)] text-[var(--series-sym-text)] ring-2 ring-inset ring-[var(--series-sym)]' },
+  { id: 'rsa', label: 'RSA', color: 'bg-[var(--series-rsa-tint)] text-[var(--series-rsa-text)] ring-2 ring-inset ring-[var(--series-rsa)]' },
+  { id: 'hashing', label: 'Hashing', color: 'bg-[var(--series-hash-tint)] text-[var(--series-hash-text)] ring-2 ring-inset ring-[var(--series-hash)]' },
+  { id: 'signatures', label: 'Signatures', color: 'bg-[var(--series-sig-tint)] text-[var(--series-sig-text)] ring-2 ring-inset ring-[var(--series-sig)]' },
+  { id: 'diffie-hellman', label: 'Diffie-Hellman', color: 'bg-[var(--series-dh-tint)] text-[var(--series-dh-text)] ring-2 ring-inset ring-[var(--series-dh)]' },
+  { id: 'block-modes', label: 'Block Modes', color: 'bg-[var(--series-modes-tint)] text-[var(--series-modes-text)] ring-2 ring-inset ring-[var(--series-modes)]' },
 ];
 
 export const CompareControls: React.FC = () => {
@@ -66,7 +66,7 @@ export const CompareControls: React.FC = () => {
                 disabled={alg.id === rightAlgorithm}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                   leftAlgorithm === alg.id
-                    ? `${alg.color} text-white`
+                    ? alg.color
                     : alg.id === rightAlgorithm
                     ? 'bg-slate-200 dark:bg-slate-700 text-slate-400 dark:text-slate-500 cursor-not-allowed'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -92,7 +92,7 @@ export const CompareControls: React.FC = () => {
                 disabled={alg.id === leftAlgorithm}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                   rightAlgorithm === alg.id
-                    ? `${alg.color} text-white`
+                    ? alg.color
                     : alg.id === leftAlgorithm
                     ? 'bg-slate-200 dark:bg-slate-700 text-slate-400 dark:text-slate-500 cursor-not-allowed'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'

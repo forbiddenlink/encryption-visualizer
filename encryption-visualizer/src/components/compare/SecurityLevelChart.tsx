@@ -15,9 +15,9 @@ const securityLevels: SecurityLevel[] = [
     label: '80-bit (Legacy)',
     nistRecommended: false,
     algorithms: [
-      { name: 'RSA-1024', keySize: 1024, color: 'bg-purple-500', family: 'Asymmetric' },
-      { name: 'ECC-160', keySize: 160, color: 'bg-indigo-500', family: 'Asymmetric' },
-      { name: '2-Key 3DES', keySize: 112, color: 'bg-blue-500', family: 'Symmetric' },
+      { name: 'RSA-1024', keySize: 1024, color: 'bg-[var(--series-rsa)]', family: 'Asymmetric' },
+      { name: 'ECC-160', keySize: 160, color: 'bg-[var(--series-ecc)]', family: 'Asymmetric' },
+      { name: '2-Key 3DES', keySize: 112, color: 'bg-[var(--series-sym)]', family: 'Symmetric' },
     ],
   },
   {
@@ -25,9 +25,9 @@ const securityLevels: SecurityLevel[] = [
     label: '128-bit (Standard)',
     nistRecommended: true,
     algorithms: [
-      { name: 'AES-128', keySize: 128, color: 'bg-blue-500', family: 'Symmetric' },
-      { name: 'RSA-3072', keySize: 3072, color: 'bg-purple-500', family: 'Asymmetric' },
-      { name: 'ECC-256', keySize: 256, color: 'bg-indigo-500', family: 'Asymmetric' },
+      { name: 'AES-128', keySize: 128, color: 'bg-[var(--series-sym)]', family: 'Symmetric' },
+      { name: 'RSA-3072', keySize: 3072, color: 'bg-[var(--series-rsa)]', family: 'Asymmetric' },
+      { name: 'ECC-256', keySize: 256, color: 'bg-[var(--series-ecc)]', family: 'Asymmetric' },
     ],
   },
   {
@@ -35,9 +35,9 @@ const securityLevels: SecurityLevel[] = [
     label: '192-bit (High)',
     nistRecommended: true,
     algorithms: [
-      { name: 'AES-192', keySize: 192, color: 'bg-blue-500', family: 'Symmetric' },
-      { name: 'RSA-7680', keySize: 7680, color: 'bg-purple-500', family: 'Asymmetric' },
-      { name: 'ECC-384', keySize: 384, color: 'bg-indigo-500', family: 'Asymmetric' },
+      { name: 'AES-192', keySize: 192, color: 'bg-[var(--series-sym)]', family: 'Symmetric' },
+      { name: 'RSA-7680', keySize: 7680, color: 'bg-[var(--series-rsa)]', family: 'Asymmetric' },
+      { name: 'ECC-384', keySize: 384, color: 'bg-[var(--series-ecc)]', family: 'Asymmetric' },
     ],
   },
   {
@@ -45,9 +45,9 @@ const securityLevels: SecurityLevel[] = [
     label: '256-bit (Top Secret)',
     nistRecommended: true,
     algorithms: [
-      { name: 'AES-256', keySize: 256, color: 'bg-blue-500', family: 'Symmetric' },
-      { name: 'RSA-15360', keySize: 15360, color: 'bg-purple-500', family: 'Asymmetric' },
-      { name: 'ECC-512', keySize: 512, color: 'bg-indigo-500', family: 'Asymmetric' },
+      { name: 'AES-256', keySize: 256, color: 'bg-[var(--series-sym)]', family: 'Symmetric' },
+      { name: 'RSA-15360', keySize: 15360, color: 'bg-[var(--series-rsa)]', family: 'Asymmetric' },
+      { name: 'ECC-512', keySize: 512, color: 'bg-[var(--series-ecc)]', family: 'Asymmetric' },
     ],
   },
 ];
@@ -72,15 +72,15 @@ export const SecurityLevelChart: React.FC = () => {
       {/* Legend */}
       <div className="flex flex-wrap gap-4 text-xs">
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-blue-500" />
+          <span className="w-3 h-3 rounded bg-[var(--series-sym)]" />
           Symmetric
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-purple-500" />
+          <span className="w-3 h-3 rounded bg-[var(--series-rsa)]" />
           RSA
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-indigo-500" />
+          <span className="w-3 h-3 rounded bg-[var(--series-ecc)]" />
           ECC
         </span>
         <span className="flex items-center gap-1.5">
@@ -120,12 +120,12 @@ export const SecurityLevelChart: React.FC = () => {
 
                 return (
                   <div key={alg.name} className="flex items-center gap-3">
-                    <span className="text-xs text-slate-400 font-mono w-24 flex-shrink-0 text-right">
+                    <span className="text-xs text-[var(--muted)] font-mono w-24 flex-shrink-0 text-right">
                       {alg.name}
                     </span>
-                    <div className="flex-1 h-6 bg-slate-900/50 rounded-lg overflow-hidden">
+                    <div className="flex-1 h-6 rounded-lg overflow-hidden ring-1 ring-inset ring-[var(--line)]">
                       <motion.div
-                        className={`h-full ${alg.color} rounded-lg flex items-center justify-end pr-2`}
+                        className={`h-full ${alg.color} rounded-lg`}
                         initial={{ width: 0 }}
                         animate={{ width: `${widthPercent}%` }}
                         transition={{
@@ -133,12 +133,11 @@ export const SecurityLevelChart: React.FC = () => {
                           duration: 0.6,
                           ease: 'easeOut',
                         }}
-                      >
-                        <span className="text-[10px] font-bold text-white/90 whitespace-nowrap">
-                          {alg.keySize} bits
-                        </span>
-                      </motion.div>
+                      />
                     </div>
+                    <span className="text-[10px] font-bold text-[var(--ink)] whitespace-nowrap w-16 flex-shrink-0">
+                      {alg.keySize} bits
+                    </span>
                   </div>
                 );
               })}
@@ -148,7 +147,7 @@ export const SecurityLevelChart: React.FC = () => {
       </div>
 
       <div className="p-4 rounded-xl bg-cyber-blue/5 border border-cyber-blue/20">
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-[var(--muted)]">
           <span className="font-bold text-cyber-cyan">Key insight:</span> RSA needs
           dramatically larger keys than AES or ECC for the same security.
           RSA-3072 (3072 bits) provides the same security as AES-128 (128 bits) or ECC-256 (256 bits).

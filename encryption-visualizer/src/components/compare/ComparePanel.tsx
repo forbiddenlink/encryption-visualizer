@@ -24,7 +24,7 @@ const algorithmInfo: Record<ComparableAlgorithm, {
     description: 'Block cipher with substitution-permutation network',
     keyFeature: '128/192/256-bit keys',
     Icon: Cpu,
-    color: 'blue',
+    color: 'sym',
     route: ROUTES.AES,
   },
   rsa: {
@@ -33,7 +33,7 @@ const algorithmInfo: Record<ComparableAlgorithm, {
     description: 'Public-key cryptosystem based on prime factorization',
     keyFeature: 'Public/Private key pairs',
     Icon: Key,
-    color: 'purple',
+    color: 'rsa',
     route: ROUTES.RSA,
   },
   hashing: {
@@ -42,7 +42,7 @@ const algorithmInfo: Record<ComparableAlgorithm, {
     description: 'One-way function producing fixed-size output',
     keyFeature: 'Avalanche effect',
     Icon: Fingerprint,
-    color: 'emerald',
+    color: 'hash',
     route: ROUTES.HASHING,
   },
   signatures: {
@@ -51,7 +51,7 @@ const algorithmInfo: Record<ComparableAlgorithm, {
     description: 'Prove authenticity without hiding content',
     keyFeature: 'Non-repudiation',
     Icon: FileSignature,
-    color: 'amber',
+    color: 'sig',
     route: ROUTES.SIGNATURES,
   },
   'diffie-hellman': {
@@ -60,7 +60,7 @@ const algorithmInfo: Record<ComparableAlgorithm, {
     description: 'Secure key exchange over insecure channel',
     keyFeature: 'Shared secret',
     Icon: Users,
-    color: 'indigo',
+    color: 'dh',
     route: ROUTES.DIFFIE_HELLMAN,
   },
   'block-modes': {
@@ -69,18 +69,18 @@ const algorithmInfo: Record<ComparableAlgorithm, {
     description: 'ECB, CBC, GCM - how to handle multiple blocks',
     keyFeature: 'Pattern hiding',
     Icon: Layers,
-    color: 'red',
+    color: 'modes',
     route: ROUTES.BLOCK_MODES,
   },
 };
 
 const colorClasses: Record<string, { bg: string; border: string; text: string }> = {
-  blue: { bg: 'bg-blue-100 dark:bg-blue-500/20', border: 'border-blue-500', text: 'text-blue-600 dark:text-blue-400' },
-  purple: { bg: 'bg-purple-100 dark:bg-purple-500/20', border: 'border-purple-500', text: 'text-purple-600 dark:text-purple-400' },
-  emerald: { bg: 'bg-emerald-100 dark:bg-emerald-500/20', border: 'border-emerald-500', text: 'text-emerald-600 dark:text-emerald-400' },
-  amber: { bg: 'bg-amber-100 dark:bg-amber-500/20', border: 'border-amber-500', text: 'text-amber-600 dark:text-amber-400' },
-  indigo: { bg: 'bg-indigo-100 dark:bg-indigo-500/20', border: 'border-indigo-500', text: 'text-indigo-600 dark:text-indigo-400' },
-  red: { bg: 'bg-red-100 dark:bg-red-500/20', border: 'border-red-500', text: 'text-red-600 dark:text-red-400' },
+  sym: { bg: 'bg-[var(--series-sym-tint)]', border: 'border-[var(--series-sym)]', text: 'text-[var(--series-sym-text)]' },
+  rsa: { bg: 'bg-[var(--series-rsa-tint)]', border: 'border-[var(--series-rsa)]', text: 'text-[var(--series-rsa-text)]' },
+  hash: { bg: 'bg-[var(--series-hash-tint)]', border: 'border-[var(--series-hash)]', text: 'text-[var(--series-hash-text)]' },
+  sig: { bg: 'bg-[var(--series-sig-tint)]', border: 'border-[var(--series-sig)]', text: 'text-[var(--series-sig-text)]' },
+  dh: { bg: 'bg-[var(--series-dh-tint)]', border: 'border-[var(--series-dh)]', text: 'text-[var(--series-dh-text)]' },
+  modes: { bg: 'bg-[var(--series-modes-tint)]', border: 'border-[var(--series-modes)]', text: 'text-[var(--series-modes-text)]' },
 };
 
 export const ComparePanel: React.FC<ComparePanelProps> = ({ algorithm }) => {
@@ -121,7 +121,7 @@ export const ComparePanel: React.FC<ComparePanelProps> = ({ algorithm }) => {
 
       {/* Key Feature */}
       <div className={`p-3 rounded-xl ${colors.bg}`}>
-        <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+        <div className="text-[10px] font-semibold text-[var(--muted)] uppercase tracking-wider mb-1">
           Key Feature
         </div>
         <div className={`font-bold ${colors.text}`}>
