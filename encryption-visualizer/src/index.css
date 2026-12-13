@@ -522,7 +522,8 @@ svg { flex-shrink: 0; }
 .eve-row[data-visibility="public-by-design"] .eve-chip { color: var(--ink); border-color: var(--ink); border-style: double; border-width: 3px; }
 .eve-value { margin: 0; font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; font-size: .8125rem; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
 .eve-redacted { color: var(--muted); letter-spacing: .04em; user-select: none; }
-.eve-verdict { font-size: .75rem; font-weight: 700; color: var(--accent); }
+.eve-verdict { font-size: .75rem; font-weight: 600; color: var(--muted); }
+.eve-verdict[data-miss="true"] { font-weight: 700; color: var(--accent); }
 .eve-note { margin: 0; padding: 0 12px 12px; font-size: .8125rem; line-height: 1.55; color: var(--muted); max-width: 70ch; }
 .eve-footnote { margin: 14px 0 0; font-size: .8125rem; line-height: 1.55; color: var(--muted); max-width: 65ch; }
 @media (max-width: 560px) {
