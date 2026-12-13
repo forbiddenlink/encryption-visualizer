@@ -69,11 +69,36 @@ export async function cbcEncryptBytes(
   return new Uint8Array(ct, 0, data.length).slice();
 }
 
-export type ImageMode = 'ecb' | 'cbc';
+/** AES-128 CTR. Output has the same length as the input. */
+export async function ctrEncryptBytes(
+  data: Uint8Array,
+  key: Uint8Array,
+  counter: Uint8Array
+): Promise<Uint8Array> {
+  requireLength(counter, 'Counter');
+  requireLength(key, 'Key');
+  const cryptoKey = await crypto.subtle.importKey('raw', key as BufferSource, { name: 'AES-CTR' }, false, [
+    'encrypt',
+  ]);
+  const ct = await crypto.subtle.encrypt(
+    { name: 'AES-CTR', counter: counter as BufferSource, length: 64 },
+    cryptoKey,
+    data as BufferSource
+  );
+  return new Uint8Array(ct);
+}
+
+export type ImageMode = 'ecb' | 'cbc' | 'ctr';
+
+/** Pixels per 16-byte block when each pixel is 4 bytes (RGBA). */
+export const PIXELS_PER_BLOCK = AES_BLOCK_BYTES / 4;
 
 /**
- * Encrypt the RGB bytes of RGBA pixel data and write them back as pixels.
- * Alpha is forced to 255 so every ciphertext byte shows up as color.
+ * Encrypt RGBA pixel data (4 bytes per pixel) and write the bytes back as
+ * pixels. Plaintext alpha is 255 and output alpha is forced to 255, so every
+ * flat-color region of 4 pixels is exactly one AES block of identical bytes.
+ * That gives ECB one repeating ciphertext block per flat region, and a crisp
+ * outline. Width should be a multiple of 4 so blocks do not straddle rows.
  */
 export async function encryptRgbaPixels(
   rgba: Uint8ClampedArray,
@@ -81,20 +106,43 @@ export async function encryptRgbaPixels(
   key: Uint8Array,
   iv: Uint8Array
 ): Promise<Uint8ClampedArray> {
-  const pixels = rgba.length / 4;
-  const rgb = new Uint8Array(pixels * 3);
-  for (let p = 0; p < pixels; p++) {
-    rgb[p * 3] = rgba[p * 4];
-    rgb[p * 3 + 1] = rgba[p * 4 + 1];
-    rgb[p * 3 + 2] = rgba[p * 4 + 2];
-  }
-  const enc = mode === 'ecb' ? await ecbEncryptBytes(rgb, key) : await cbcEncryptBytes(rgb, key, iv);
-  const out = new Uint8ClampedArray(rgba.length);
-  for (let p = 0; p < pixels; p++) {
-    out[p * 4] = enc[p * 3];
-    out[p * 4 + 1] = enc[p * 3 + 1];
-    out[p * 4 + 2] = enc[p * 3 + 2];
-    out[p * 4 + 3] = 255;
-  }
+  const plain = new Uint8Array(rgba);
+  for (let i = 3; i < plain.length; i += 4) plain[i] = 255;
+  let enc: Uint8Array;
+  if (mode === 'ecb') enc = await ecbEncryptBytes(plain, key);
+  else if (mode === 'cbc') enc = await cbcEncryptBytes(plain, key, iv);
+  else enc = await ctrEncryptBytes(plain, key, iv);
+  const out = new Uint8ClampedArray(enc);
+  for (let i = 3; i < out.length; i += 4) out[i] = 255;
   return out;
+}
+
+export interface BlockGroups {
+  /** Group id for each 16-byte block, in reading order. */
+  ids: Uint32Array;
+  /** How many blocks share each group id. */
+  counts: Uint32Array;
+}
+
+/** Group identical 16-byte blocks of RGB data (alpha is constant 255). */
+export function groupIdenticalBlocks(rgba: Uint8ClampedArray): BlockGroups {
+  const blockCount = Math.floor(rgba.length / AES_BLOCK_BYTES);
+  const ids = new Uint32Array(blockCount);
+  const seen = new Map<string, number>();
+  const counts: number[] = [];
+  for (let b = 0; b < blockCount; b++) {
+    const key = Array.prototype.join.call(
+      rgba.subarray(b * AES_BLOCK_BYTES, (b + 1) * AES_BLOCK_BYTES),
+      ','
+    );
+    let id = seen.get(key);
+    if (id === undefined) {
+      id = counts.length;
+      seen.set(key, id);
+      counts.push(0);
+    }
+    counts[id]++;
+    ids[b] = id;
+  }
+  return { ids, counts: Uint32Array.from(counts) };
 }

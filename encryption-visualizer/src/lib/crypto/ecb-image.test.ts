@@ -4,6 +4,8 @@ import {
   generateAesKey,
   ecbEncryptBytes,
   cbcEncryptBytes,
+  ctrEncryptBytes,
+  groupIdenticalBlocks,
   encryptRgbaPixels,
 } from './ecb-image';
 
@@ -78,16 +80,25 @@ describe('cbcEncryptBytes', () => {
   });
 });
 
+describe('ctrEncryptBytes', () => {
+  it('gives different ciphertext blocks for identical plaintext blocks', async () => {
+    const ct = blocks(await ctrEncryptBytes(repeated(), KEY, IV));
+    expect(new Set(ct.slice(0, 3)).size).toBe(3);
+  });
+
+  it('keeps the input length', async () => {
+    expect(await ctrEncryptBytes(new Uint8Array(37), KEY, IV)).toHaveLength(37);
+  });
+});
+
 describe('encryptRgbaPixels', () => {
   function flatImage(pixels: number): Uint8ClampedArray {
     const data = new Uint8ClampedArray(pixels * 4);
-    for (let i = 0; i < pixels; i++) {
-      data.set([200, 30, 60, 255], i * 4);
-    }
+    for (let i = 0; i < pixels; i++) data.set([200, 30, 60, 255], i * 4);
     return data;
   }
 
-  it('encrypts RGB only and forces alpha to 255', async () => {
+  it('forces alpha to 255 and keeps the length', async () => {
     const src = flatImage(64);
     src[3] = 128;
     const out = await encryptRgbaPixels(src, 'ecb', KEY, IV);
@@ -95,18 +106,37 @@ describe('encryptRgbaPixels', () => {
     for (let i = 3; i < out.length; i += 4) expect(out[i]).toBe(255);
   });
 
-  it('ECB keeps repeats visible and CBC hides them on a flat image', async () => {
-    // 768 RGB bytes = 48 blocks. A 3-byte pixel against a 16-byte block repeats
-    // every 48 bytes, so a flat color gives 3 distinct plaintext blocks.
-    const src = flatImage(256);
-    const rgbBlocks = (rgba: Uint8ClampedArray) => {
-      const rgb: number[] = [];
-      for (let i = 0; i < rgba.length; i += 4) rgb.push(rgba[i], rgba[i + 1], rgba[i + 2]);
-      return blocks(Uint8Array.from(rgb));
-    };
-    const ecb = rgbBlocks(await encryptRgbaPixels(src, 'ecb', KEY, IV));
-    const cbc = rgbBlocks(await encryptRgbaPixels(src, 'cbc', KEY, IV));
-    expect(new Set(ecb).size).toBe(3);
-    expect(new Set(cbc).size).toBe(cbc.length);
+  it('ECB turns a flat region into one repeating block at pixel-aligned offsets', async () => {
+    // 256 flat pixels = 64 blocks of exactly 4 identical pixels each.
+    const out = await encryptRgbaPixels(flatImage(256), 'ecb', KEY, IV);
+    const { counts } = groupIdenticalBlocks(out);
+    expect(counts).toHaveLength(1);
+    expect(counts[0]).toBe(64);
+  });
+
+  it('keeps an outline: two flat colors give exactly two ECB blocks', async () => {
+    const src = flatImage(64);
+    for (let p = 32; p < 64; p++) src.set([10, 20, 200, 255], p * 4);
+    const { counts } = groupIdenticalBlocks(await encryptRgbaPixels(src, 'ecb', KEY, IV));
+    expect(Array.from(counts).sort()).toEqual([8, 8]);
+  });
+
+  it('CBC and CTR give every block of a flat region a different ciphertext', async () => {
+    for (const mode of ['cbc', 'ctr'] as const) {
+      const { counts } = groupIdenticalBlocks(await encryptRgbaPixels(flatImage(256), mode, KEY, IV));
+      expect(counts).toHaveLength(64);
+    }
+  });
+});
+
+describe('groupIdenticalBlocks', () => {
+  it('assigns shared ids to equal blocks and counts them', () => {
+    const data = new Uint8ClampedArray(48);
+    data.fill(5, 0, 16);
+    data.fill(9, 16, 32);
+    data.fill(5, 32, 48);
+    const { ids, counts } = groupIdenticalBlocks(data);
+    expect(Array.from(ids)).toEqual([0, 1, 0]);
+    expect(Array.from(counts)).toEqual([2, 1]);
   });
 });
