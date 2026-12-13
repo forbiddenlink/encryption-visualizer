@@ -15,63 +15,63 @@ const performanceData: PerformanceEntry[] = [
     name: 'SHA-256',
     category: 'hash',
     opsPerSecond: 2_000_000,
-    color: 'bg-emerald-500',
+    color: 'bg-[var(--series-hash)]',
     description: 'Fastest category - no key operations needed',
   },
   {
     name: 'AES-128-GCM',
     category: 'symmetric',
     opsPerSecond: 1_500_000,
-    color: 'bg-blue-500',
+    color: 'bg-[var(--series-sym)]',
     description: 'Hardware-accelerated on modern CPUs (AES-NI)',
   },
   {
     name: 'AES-256-CBC',
     category: 'symmetric',
     opsPerSecond: 1_200_000,
-    color: 'bg-blue-400',
+    color: 'bg-[var(--series-sym)]',
     description: 'Slightly slower due to larger key schedule',
   },
   {
     name: 'HMAC-SHA256',
     category: 'hash',
     opsPerSecond: 1_000_000,
-    color: 'bg-emerald-400',
+    color: 'bg-[var(--series-hash)]',
     description: 'Hash-based authentication is very fast',
   },
   {
     name: 'ECC Sign (P-256)',
     category: 'asymmetric',
     opsPerSecond: 30_000,
-    color: 'bg-indigo-500',
+    color: 'bg-[var(--series-ecc)]',
     description: 'Much faster than RSA at equivalent security',
   },
   {
     name: 'ECC Verify (P-256)',
     category: 'asymmetric',
     opsPerSecond: 15_000,
-    color: 'bg-indigo-400',
+    color: 'bg-[var(--series-ecc)]',
     description: 'Verification slightly slower than signing',
   },
   {
     name: 'RSA-2048 Sign',
     category: 'asymmetric',
     opsPerSecond: 1_000,
-    color: 'bg-purple-500',
+    color: 'bg-[var(--series-rsa)]',
     description: 'Large number exponentiation is expensive',
   },
   {
     name: 'RSA-2048 Verify',
     category: 'asymmetric',
     opsPerSecond: 20_000,
-    color: 'bg-purple-400',
+    color: 'bg-[var(--series-rsa)]',
     description: 'Verification faster due to small public exponent',
   },
   {
     name: 'DH Key Exchange',
     category: 'asymmetric',
     opsPerSecond: 2_000,
-    color: 'bg-amber-500',
+    color: 'bg-[var(--series-dh)]',
     description: 'One-time cost per session establishment',
   },
 ];
@@ -79,9 +79,9 @@ const performanceData: PerformanceEntry[] = [
 const maxOps = Math.max(...performanceData.map((d) => d.opsPerSecond));
 
 const categoryLabels: Record<string, { label: string; color: string }> = {
-  hash: { label: 'Hash Functions', color: 'text-emerald-700 dark:text-emerald-400' },
-  symmetric: { label: 'Symmetric Ciphers', color: 'text-blue-700 dark:text-blue-400' },
-  asymmetric: { label: 'Asymmetric / Key Exchange', color: 'text-purple-700 dark:text-purple-400' },
+  hash: { label: 'Hash Functions', color: 'text-[var(--series-hash-text)]' },
+  symmetric: { label: 'Symmetric Ciphers', color: 'text-[var(--series-sym-text)]' },
+  asymmetric: { label: 'Asymmetric / Key Exchange', color: 'text-[var(--series-rsa-text)]' },
 };
 
 function formatOps(ops: number): string {
@@ -131,12 +131,12 @@ export const PerformanceChart: React.FC = () => {
               return (
                 <div key={entry.name} className="group">
                   <div className="flex items-center gap-3">
-                    <span className="text-xs text-slate-400 font-mono w-36 flex-shrink-0 text-right">
+                    <span className="text-xs text-[var(--muted)] font-mono w-36 flex-shrink-0 text-right">
                       {entry.name}
                     </span>
-                    <div className="flex-1 h-7 bg-slate-900/50 rounded-lg overflow-hidden">
+                    <div className="flex-1 h-7 rounded-lg overflow-hidden ring-1 ring-inset ring-[var(--line)]">
                       <motion.div
-                        className={`h-full ${entry.color} rounded-lg flex items-center justify-end pr-2`}
+                        className={`h-full ${entry.color} rounded-lg`}
                         initial={{ width: 0 }}
                         animate={{ width: `${widthPercent}%` }}
                         transition={{
@@ -144,14 +144,13 @@ export const PerformanceChart: React.FC = () => {
                           duration: 0.7,
                           ease: 'easeOut',
                         }}
-                      >
-                        <span className="text-[10px] font-bold text-white/90 whitespace-nowrap">
-                          {formatOps(entry.opsPerSecond)} ops/s
-                        </span>
-                      </motion.div>
+                      />
                     </div>
+                    <span className="text-[10px] font-bold text-[var(--ink)] whitespace-nowrap w-20 flex-shrink-0">
+                      {formatOps(entry.opsPerSecond)} ops/s
+                    </span>
                   </div>
-                  <p className="text-[10px] text-slate-500 ml-[9.5rem] mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <p className="text-[10px] text-[var(--muted)] ml-[9.5rem] mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
                     {entry.description}
                   </p>
                 </div>
@@ -162,7 +161,7 @@ export const PerformanceChart: React.FC = () => {
       ))}
 
       <div className="p-4 rounded-xl bg-cyber-blue/5 border border-cyber-blue/20">
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-[var(--muted)]">
           <span className="font-bold text-cyber-cyan">Key insight:</span> Symmetric encryption
           (AES) can be 1000x faster than asymmetric (RSA). This is why TLS uses RSA/DH only
           for key exchange, then switches to AES for bulk data.
