@@ -1,4 +1,6 @@
 import { LessonHeader } from '@/components/learning/LessonHeader';
+import { EveView } from '@/components/learning/EveView';
+import { blockModeEveItems, BLOCK_MODES_EVE_FOOTNOTE } from '@/lib/eve-view-items';
 import { useState } from 'react';
 import { useExpandedSections } from '@/hooks/useExpandedSections';
 import { useAutoAdvance } from '@/hooks/useAutoAdvance';
@@ -306,6 +308,8 @@ export const BlockModesPage = () => {
               </div>
             </div>
           )}
+
+          {steps.length > 0 && <EveView items={blockModeEveItems(blockModeSteps, currentStep)} footnote={BLOCK_MODES_EVE_FOOTNOTE} />}
 
           {/* Visualizer */}
           <ErrorBoundary>

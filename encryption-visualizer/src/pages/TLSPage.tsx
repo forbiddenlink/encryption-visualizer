@@ -1,4 +1,6 @@
 import { LessonHeader } from '@/components/learning/LessonHeader';
+import { EveView } from '@/components/learning/EveView';
+import { tlsEveItems, TLS_EVE_FOOTNOTE } from '@/lib/eve-view-items';
 import { useExpandedSections } from '@/hooks/useExpandedSections';
 import { useAutoAdvance } from '@/hooks/useAutoAdvance';
 import { TLSVisualizer } from '@/components/visualizations/TLS/TLSVisualizer';
@@ -146,6 +148,8 @@ export const TLSPage = () => {
               </div>
             </div>
           )}
+
+          {steps.length > 0 && <EveView items={tlsEveItems(tlsSteps, currentStep)} footnote={TLS_EVE_FOOTNOTE} />}
 
           {/* Visualizer */}
           <ErrorBoundary>
