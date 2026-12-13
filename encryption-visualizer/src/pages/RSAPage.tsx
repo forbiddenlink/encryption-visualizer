@@ -83,7 +83,7 @@ export const RSAPage = () => {
           {/* Progress Bar */}
           <div className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
             <div
-              className="h-full bg-purple-600 transition-all duration-300"
+              className="h-full bg-[var(--accent)] transition-all duration-300"
               style={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
             />
           </div>
@@ -95,7 +95,7 @@ export const RSAPage = () => {
                       aria-label="Reset visualization"
                 className="p-2 sm:p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 hover:scale-110 active:scale-95"
               >
-                <Key className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600 dark:text-purple-400" />
+                <Key className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--accent)]" />
               </button>
 
               <button
@@ -109,7 +109,7 @@ export const RSAPage = () => {
 
               <button
                 onClick={isPlaying ? pause : play}
-                className="px-6 sm:px-8 py-3 sm:py-4 bg-purple-600 rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all"
+                className="px-6 sm:px-8 py-3 sm:py-4 bg-[var(--action)] rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all"
               >
                 {isPlaying ? 'Pause' : 'Play'}
               </button>
@@ -132,7 +132,7 @@ export const RSAPage = () => {
                     key={s}
                     onClick={() => setSpeed(s)}
                     className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-bold transition-all ${speed === s
-                      ? 'bg-purple-600 text-white'
+                      ? 'bg-[var(--action)] text-white'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
                       }`}
                   >
@@ -169,8 +169,8 @@ export const RSAPage = () => {
             onToggle={() => toggleSection('whatIsRSA')}
           >
             <div className="flex items-start gap-3">
-              <div className="p-2 bg-purple-100 dark:bg-purple-500/20 rounded-lg">
-                <Info className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+              <div className="p-2 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 rounded-lg">
+                <Info className="w-5 h-5 text-[var(--accent)]" />
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 {rsaEducationalContent.whatIsRSA.content}
@@ -210,9 +210,9 @@ export const RSAPage = () => {
             <div className="space-y-2">
               {rsaEducationalContent.securitySecurity.notes.map((note, idx) => (
                 <div key={idx} className="flex items-start gap-2">
-                  {note.type === 'strength' && <CheckCircle className="w-4 h-4 text-green-500 dark:text-green-400 flex-shrink-0 mt-0.5" />}
-                  {note.type === 'warning' && <AlertTriangle className="w-4 h-4 text-yellow-500 dark:text-yellow-400 flex-shrink-0 mt-0.5" />}
-                  {note.type === 'info' && <Info className="w-4 h-4 text-blue-500 dark:text-blue-400 flex-shrink-0 mt-0.5" />}
+                  {note.type === 'strength' && <CheckCircle className="w-4 h-4 text-[var(--success)] flex-shrink-0 mt-0.5" />}
+                  {note.type === 'warning' && <AlertTriangle className="w-4 h-4 text-[var(--warn)] flex-shrink-0 mt-0.5" />}
+                  {note.type === 'info' && <Info className="w-4 h-4 text-[var(--accent)] flex-shrink-0 mt-0.5" />}
                   <p className="text-xs text-slate-600 dark:text-slate-300">{note.text}</p>
                 </div>
               ))}
@@ -230,8 +230,8 @@ export const RSAPage = () => {
                 const Icon = iconMap[example.icon as keyof typeof iconMap] || Globe;
                 return (
                   <div key={idx} className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl flex items-center gap-3">
-                      <div className="p-2 bg-purple-100 dark:bg-purple-500/20 rounded-lg flex-shrink-0">
-                        <Icon className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                      <div className="p-2 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 rounded-lg flex-shrink-0">
+                        <Icon className="w-4 h-4 text-[var(--accent)]" />
                       </div>
                       <div>
                           <h4 className="text-xs font-bold text-slate-900 dark:text-white mb-0.5">{example.name}</h4>
@@ -253,13 +253,13 @@ export const RSAPage = () => {
               {rsaEducationalContent.commonMistakes.mistakes.map((mistake, idx) => (
                 <div key={idx} className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl">
                   <div className="flex items-center gap-2 mb-2">
-                    <XCircle className="w-4 h-4 text-red-500 dark:text-red-400 flex-shrink-0" />
+                    <XCircle className="w-4 h-4 text-[var(--danger)] flex-shrink-0" />
                     <h4 className="font-bold text-slate-900 dark:text-white text-sm">{mistake.mistake}</h4>
                   </div>
-                  <p className="text-xs text-red-600 dark:text-red-400 mb-1">{mistake.why}</p>
+                  <p className="text-xs text-[var(--danger)] mb-1">{mistake.why}</p>
                   <div className="flex items-start gap-1.5 mt-2">
-                    <Lightbulb className="w-3 h-3 text-green-500 dark:text-green-400 flex-shrink-0 mt-0.5" />
-                    <p className="text-xs text-green-600 dark:text-green-400">{mistake.solution}</p>
+                    <Lightbulb className="w-3 h-3 text-[var(--success)] flex-shrink-0 mt-0.5" />
+                    <p className="text-xs text-[var(--success)]">{mistake.solution}</p>
                   </div>
                 </div>
               ))}
@@ -282,10 +282,10 @@ export const RSAPage = () => {
                   className="block bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-cyber-surface transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-semibold text-purple-600 dark:text-purple-400 uppercase tracking-wider">
+                    <span className="text-[10px] font-semibold text-[var(--accent)] uppercase tracking-wider">
                       {resource.type}
                     </span>
-                    <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-purple-500 transition-colors" />
+                    <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[var(--accent)] transition-colors" />
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-0.5">{resource.name}</h4>
                   <p className="text-xs text-slate-500 dark:text-slate-400">{resource.description}</p>
