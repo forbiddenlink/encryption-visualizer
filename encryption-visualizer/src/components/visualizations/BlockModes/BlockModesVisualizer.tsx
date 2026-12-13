@@ -31,8 +31,8 @@ export const BlockModesVisualizer: React.FC<BlockModesVisualizerProps> = ({
   if (steps.length === 0) {
     return (
       <div className="glass-card p-8 text-center">
-        <div className="inline-block p-4 bg-blue-100 dark:bg-blue-500/20 rounded-2xl mb-4">
-          <Layers className="w-12 h-12 text-blue-600 dark:text-blue-400" />
+        <div className="inline-block p-4 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 rounded-2xl mb-4">
+          <Layers className="w-12 h-12 text-[var(--accent)]" />
         </div>
         <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
           Ready to Visualize
@@ -51,24 +51,24 @@ export const BlockModesVisualizer: React.FC<BlockModesVisualizerProps> = ({
     switch (mode) {
       case 'ecb':
         return {
-          bg: 'from-red-600 to-orange-500',
-          text: 'text-red-400',
-          border: 'border-red-500/30',
-          light: 'bg-red-100 dark:bg-red-500/20',
+          bg: 'from-[var(--action)] to-[var(--action-hover)]',
+          text: 'text-[var(--danger)]',
+          border: 'border-[var(--danger)]/30',
+          light: 'bg-[var(--danger)]/10 dark:bg-[var(--danger)]/15',
         };
       case 'cbc':
         return {
-          bg: 'from-blue-600 to-cyan-500',
-          text: 'text-blue-400',
-          border: 'border-blue-500/30',
-          light: 'bg-blue-100 dark:bg-blue-500/20',
+          bg: 'from-[var(--action)] to-[var(--action-hover)]',
+          text: 'text-[var(--accent)]',
+          border: 'border-[var(--accent)]/30',
+          light: 'bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15',
         };
       case 'gcm':
         return {
-          bg: 'from-green-600 to-emerald-500',
-          text: 'text-green-400',
-          border: 'border-green-500/30',
-          light: 'bg-green-100 dark:bg-green-500/20',
+          bg: 'from-[var(--action)] to-[var(--action-hover)]',
+          text: 'text-[var(--success)]',
+          border: 'border-[var(--success)]/30',
+          light: 'bg-[var(--success)]/10 dark:bg-[var(--success)]/15',
         };
     }
   };
@@ -123,9 +123,9 @@ export const BlockModesVisualizer: React.FC<BlockModesVisualizerProps> = ({
             </div>
           </div>
           {step.mode === 'ecb' && step.type === 'output' && (
-            <div className="flex items-center gap-2 px-3 py-1.5 bg-red-100 dark:bg-red-500/20 rounded-lg">
-              <AlertTriangle className="w-4 h-4 text-red-600 dark:text-red-400" />
-              <span className="text-xs font-bold text-red-600 dark:text-red-400">
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-[var(--danger)]/10 dark:bg-[var(--danger)]/15 rounded-lg">
+              <AlertTriangle className="w-4 h-4 text-[var(--danger)]" />
+              <span className="text-xs font-bold text-[var(--danger)]">
                 INSECURE
               </span>
             </div>
@@ -152,11 +152,11 @@ export const BlockModesVisualizer: React.FC<BlockModesVisualizerProps> = ({
 
         {/* Auth Tag Display (GCM) */}
         {step.authTag && (
-          <div className="bg-green-50 dark:bg-green-500/10 p-4 border-2 border-green-500/30 rounded-xl">
+          <div className="bg-[var(--success)]/10 p-4 border-2 border-[var(--success)]/30 rounded-xl">
             <div className="text-xs text-slate-500 dark:text-slate-400 font-semibold mb-1">
               AUTHENTICATION TAG:
             </div>
-            <div className="text-sm font-mono font-bold text-green-600 dark:text-green-400 break-all">
+            <div className="text-sm font-mono font-bold text-[var(--success)] break-all">
               {step.authTag}
             </div>
           </div>
@@ -241,7 +241,7 @@ export const BlockModesVisualizer: React.FC<BlockModesVisualizerProps> = ({
       {step.counter !== undefined && (
         <div className="glass-card p-4 flex items-center justify-between">
           <div className="text-sm text-slate-600 dark:text-slate-400">Counter Value:</div>
-          <div className="text-2xl font-mono font-bold text-green-600 dark:text-green-400">
+          <div className="text-2xl font-mono font-bold text-[var(--success)]">
             {step.counter}
           </div>
         </div>
@@ -253,7 +253,7 @@ export const BlockModesVisualizer: React.FC<BlockModesVisualizerProps> = ({
           <div className="text-xs text-slate-500 dark:text-slate-400 font-semibold mb-2">
             PREVIOUS CIPHERTEXT (for XOR):
           </div>
-          <div className="text-sm font-mono text-blue-600 dark:text-blue-400 break-all">
+          <div className="text-sm font-mono text-[var(--accent)] break-all">
             {step.previousCiphertext}
           </div>
         </div>

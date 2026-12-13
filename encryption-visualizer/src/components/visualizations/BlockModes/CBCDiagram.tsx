@@ -29,8 +29,8 @@ export const CBCDiagram: React.FC<CBCDiagramProps> = ({
         <h4 className="text-lg font-bold text-slate-900 dark:text-white">
           CBC Mode Diagram
         </h4>
-        <div className="flex items-center gap-2 px-3 py-1.5 bg-blue-100 dark:bg-blue-500/20 rounded-lg">
-          <span className="text-xs font-bold text-blue-600 dark:text-blue-400">
+        <div className="flex items-center gap-2 px-3 py-1.5 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 rounded-lg">
+          <span className="text-xs font-bold text-[var(--accent)]">
             CHAINED
           </span>
         </div>
@@ -38,15 +38,15 @@ export const CBCDiagram: React.FC<CBCDiagramProps> = ({
 
       {/* IV Display */}
       <div className="flex items-center gap-4">
-        <div className="p-3 bg-cyan-100 dark:bg-cyan-500/20 rounded-lg border-2 border-cyan-500/30">
-          <div className="text-[10px] text-cyan-600 dark:text-cyan-400 font-semibold mb-1">
+        <div className="p-3 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 rounded-lg border-2 border-[var(--accent)]/30">
+          <div className="text-[10px] text-[var(--accent)] font-semibold mb-1">
             IV (Initialization Vector)
           </div>
-          <div className="text-xs font-mono text-cyan-700 dark:text-cyan-300 truncate max-w-[150px]">
+          <div className="text-xs font-mono text-[var(--accent)] truncate max-w-[150px]">
             {iv.slice(0, 16)}...
           </div>
         </div>
-        <ArrowRight className="w-5 h-5 text-cyan-500" />
+        <ArrowRight className="w-5 h-5 text-[var(--accent)]" />
         <span className="text-xs text-slate-500 dark:text-slate-400">
           XOR with first block
         </span>
@@ -66,7 +66,7 @@ export const CBCDiagram: React.FC<CBCDiagramProps> = ({
               <div
                 className={`w-32 p-3 rounded-lg border-2 transition-all ${
                   currentBlock === idx
-                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-500/10'
+                    ? 'border-[var(--accent)] bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/10'
                     : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-cyber-dark'
                 }`}
               >
@@ -86,8 +86,8 @@ export const CBCDiagram: React.FC<CBCDiagramProps> = ({
               <div
                 className={`w-full p-2 rounded-lg flex items-center justify-center ${
                   currentBlock === idx
-                    ? 'bg-cyan-600 text-white'
-                    : 'bg-cyan-100 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300'
+                    ? 'bg-[var(--action)] text-white'
+                    : 'bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 text-[var(--accent)]'
                 }`}
               >
                 <span className="text-xs font-bold">XOR</span>
@@ -100,7 +100,7 @@ export const CBCDiagram: React.FC<CBCDiagramProps> = ({
               <div
                 className={`w-full p-2 rounded-lg flex items-center justify-center gap-2 ${
                   currentBlock === idx
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-[var(--action)] text-white'
                     : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                 }`}
               >
@@ -115,14 +115,14 @@ export const CBCDiagram: React.FC<CBCDiagramProps> = ({
               <div
                 className={`w-32 p-3 rounded-lg border-2 transition-all ${
                   currentBlock === idx
-                    ? 'border-blue-500 bg-blue-50 dark:bg-blue-500/10'
+                    ? 'border-[var(--accent)] bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/10'
                     : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-cyber-dark'
                 }`}
               >
                 <div className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold mb-1">
                   C{idx + 1}
                 </div>
-                <div className="text-xs font-mono text-blue-600 dark:text-blue-400 truncate">
+                <div className="text-xs font-mono text-[var(--accent)] truncate">
                   {ciphertextBlocks[idx]?.slice(0, 12) || '...'}...
                 </div>
               </div>
@@ -135,13 +135,13 @@ export const CBCDiagram: React.FC<CBCDiagramProps> = ({
                   transition={{ ...transition, delay: (idx + 1) * 0.15 }}
                   className="absolute -right-6 top-[140px] flex items-center"
                 >
-                  <div className="w-8 h-0.5 bg-blue-500" />
+                  <div className="w-8 h-0.5 bg-[var(--accent)]" />
                   <div className="absolute -right-2 w-0 h-0 border-t-4 border-t-transparent border-b-4 border-b-transparent border-l-8 border-l-blue-500" />
                 </m.div>
               )}
 
               {/* XOR Input Label */}
-              <div className="absolute -left-14 top-[100px] text-[10px] text-cyan-600 dark:text-cyan-400 font-semibold whitespace-nowrap">
+              <div className="absolute -left-14 top-[100px] text-[10px] text-[var(--accent)] font-semibold whitespace-nowrap">
                 {idx === 0 ? 'IV' : `C${idx}`} →
               </div>
             </m.div>
@@ -152,11 +152,11 @@ export const CBCDiagram: React.FC<CBCDiagramProps> = ({
       {/* Legend */}
       <div className="flex flex-wrap gap-4 pt-4 border-t border-slate-200 dark:border-slate-700">
         <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
-          <div className="w-3 h-3 bg-cyan-500 rounded" />
+          <div className="w-3 h-3 bg-[var(--accent)] rounded" />
           <span>XOR Operation</span>
         </div>
         <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
-          <div className="w-8 h-0.5 bg-blue-500" />
+          <div className="w-8 h-0.5 bg-[var(--accent)]" />
           <span>Chaining (C→XOR)</span>
         </div>
         <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
@@ -166,8 +166,8 @@ export const CBCDiagram: React.FC<CBCDiagramProps> = ({
       </div>
 
       {/* Key Insight */}
-      <div className="p-4 bg-blue-50 dark:bg-blue-500/10 rounded-xl border border-blue-200 dark:border-blue-500/30">
-        <p className="text-sm text-blue-700 dark:text-blue-300">
+      <div className="p-4 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/10 rounded-xl border border-[var(--accent)]/40 dark:border-[var(--accent)]/30">
+        <p className="text-sm text-[var(--accent)]">
           <strong>Key Insight:</strong> Each ciphertext block depends on ALL previous
           blocks. Changing one plaintext byte affects all following ciphertext blocks.
         </p>
