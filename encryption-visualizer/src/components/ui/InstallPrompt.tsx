@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Download, X } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
 
@@ -10,6 +10,7 @@ interface BeforeInstallPromptEvent extends Event {
 export const InstallPrompt: React.FC = () => {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [visible, setVisible] = useState(false);
+  const toastRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
@@ -27,6 +28,22 @@ export const InstallPrompt: React.FC = () => {
     window.addEventListener('beforeinstallprompt', handler);
     return () => window.removeEventListener('beforeinstallprompt', handler);
   }, []);
+
+  // Layout only: reserve page space equal to the toast height while it is shown, so the
+  // fixed toast never sits on top of the lower hero or lab text on short or narrow screens.
+  useEffect(() => {
+    const el = toastRef.current;
+    if (!visible || !el) return;
+    const root = document.documentElement;
+    const sync = () => root.style.setProperty('--install-prompt-h', `${el.offsetHeight + 24}px`);
+    sync();
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(sync);
+    observer?.observe(el);
+    return () => {
+      observer?.disconnect();
+      root.style.removeProperty('--install-prompt-h');
+    };
+  }, [visible]);
 
   const handleInstall = async () => {
     if (!deferredPrompt) return;
@@ -49,10 +66,11 @@ export const InstallPrompt: React.FC = () => {
     <AnimatePresence>
       {visible && (
         <m.div
+          ref={toastRef}
           initial={{ opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 60 }}
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 glass-card px-5 py-3 flex items-center gap-4 shadow-xl border border-slate-200 dark:border-white/10 max-w-md"
+          className="fixed bottom-3 left-3 right-3 sm:bottom-6 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-50 glass-card px-3 py-2 sm:px-5 sm:py-3 flex items-center gap-3 sm:gap-4 shadow-xl border border-slate-200 dark:border-white/10 sm:max-w-md"
         >
           <div className="p-2 bg-blue-100 dark:bg-blue-500/20 rounded-lg flex-shrink-0">
             <Download className="w-5 h-5 text-blue-600 dark:text-blue-400" />
@@ -63,13 +81,13 @@ export const InstallPrompt: React.FC = () => {
           <div className="flex items-center gap-2 flex-shrink-0">
             <button
               onClick={handleInstall}
-              className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition-colors"
+              className="px-3 py-1.5 min-h-11 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition-colors"
             >
               Install
             </button>
             <button
               onClick={handleDismiss}
-              className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+              className="inline-flex items-center justify-center min-h-11 min-w-11 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
               aria-label="Dismiss"
             >
               <X className="w-4 h-4" />
