@@ -149,7 +149,7 @@ export const TLSPage = () => {
             </div>
           )}
 
-          {steps.length > 0 && <EveView items={tlsEveItems(tlsSteps, currentStep)} footnote={TLS_EVE_FOOTNOTE} />}
+          {steps.length > 0 && <EveView items={tlsEveItems(tlsSteps, currentStep)} footnote={TLS_EVE_FOOTNOTE} endpoints={{ sender: 'Your browser', receiver: 'Server' }} />}
 
           {/* Visualizer */}
           <ErrorBoundary>
