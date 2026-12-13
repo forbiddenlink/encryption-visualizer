@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.3](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.4.2...encryption-visualizer-v1.4.3) (2026-12-13)
+
+
+### Bug Fixes
+
+* **pwa:** stop the install toast covering content on small screens ([#139](https://github.com/forbiddenlink/encryption-visualizer/issues/139)) ([712adb3](https://github.com/forbiddenlink/encryption-visualizer/commit/712adb3023099297c46d26b49d6aa83f40e1e924))
+
 ## [1.4.2](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.4.1...encryption-visualizer-v1.4.2) (2026-12-09)
 
 
