@@ -23,7 +23,13 @@ const algorithmCards = [
   { to: ROUTES.PASSWORD_HASHING, title: 'Password Hashing', description: 'Explore salt and work factor, and why password storage needs more than a fast cryptographic hash.', tag: 'passwords', slug: 'password-hashing' },
   { to: ROUTES.TLS, title: 'TLS Handshake', description: 'Follow the handshake that connects key exchange, authentication, and encryption to protect a connection.', tag: 'protocol', slug: 'tls' },
   { to: ROUTES.CRYPTANALYSIS, title: 'Cryptanalysis', description: 'Study frequency analysis, brute force, and padding oracles. Examine what an attacker can learn.', tag: 'attacks', slug: 'cryptanalysis' },
-];
+].sort((a, b) => lessonIndex(a.slug) - lessonIndex(b.slug));
+
+// The lesson catalog owns study order, so the home index and the "Study NN / 12"
+// label on each lesson page always show the same number.
+function lessonIndex(slug: string): number {
+  return lessons.findIndex((lesson) => lesson.slug === slug);
+}
 
 export const HomePage = () => {
   const isAlgorithmComplete = useProgressStore((state) => state.isAlgorithmComplete);
@@ -108,7 +114,7 @@ export const HomePage = () => {
               <figure className="topic-plate"><TopicGlyph slug={slug} /></figure>
               <div className="topic-copy">
                 <div className="topic-heading">
-                  <span className="topic-number">{String(algorithmCards.findIndex((card) => card.slug === slug) + 1).padStart(2, '0')} / {categoryFor(slug)}</span>
+                  <span className="topic-number">{String(lessonIndex(slug) + 1).padStart(2, '0')} / {categoryFor(slug)}</span>
                   <CompletionBadge isComplete={isAlgorithmComplete(slug)} quizScore={getQuizScore(slug)} />
                 </div>
                 <h3>{title}</h3>
