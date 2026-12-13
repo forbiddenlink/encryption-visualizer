@@ -31,7 +31,7 @@ function validSignature(signature: number, publicKey: { n: number; e: number }):
  * Convert a hex hash string to a number for signing
  * Uses only part of the hash to keep numbers manageable for visualization
  */
-function hashToNumber(hash: string, maxValue: number): number {
+export function hashToNumber(hash: string, maxValue: number): number {
   // Take first 4 hex characters and convert to number
   const truncatedHash = hash.slice(0, 4);
   const num = parseInt(truncatedHash, 16);
@@ -263,19 +263,29 @@ export interface ForgeryResult {
  * A message containing a number has its first number changed (the classic
  * "edit the amount" attack); otherwise a counter is appended.
  */
+export function forgeryCandidate(message: string, attempt: number): string {
+  const numberMatch = /\d+/.exec(message);
+  return numberMatch
+    ? message.slice(0, numberMatch.index) +
+        String(attempt) +
+        message.slice(numberMatch.index + numberMatch[0].length)
+    : `${message} ${attempt}`;
+}
+
+/** The toy hash as shown in the lesson: 16 bits (4 hex digits) reduced mod n. */
+export function toyHash(message: string, modulus: number): { hex: string; value: number } {
+  const hex = simpleHash(message).slice(0, 4);
+  return { hex, value: hashToNumber(simpleHash(message), modulus) };
+}
+
 export function findForgery(
   message: string,
   signature: number,
   publicKey: { n: number; e: number },
   maxAttempts = 200_000
 ): ForgeryResult | null {
-  const numberMatch = /\d+/.exec(message);
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    const candidate = numberMatch
-      ? message.slice(0, numberMatch.index) +
-        String(attempt) +
-        message.slice(numberMatch.index + numberMatch[0].length)
-      : `${message} ${attempt}`;
+    const candidate = forgeryCandidate(message, attempt);
     if (candidate !== message && verifySignature(candidate, signature, publicKey)) {
       return { forgedMessage: candidate, attempts: attempt };
     }
