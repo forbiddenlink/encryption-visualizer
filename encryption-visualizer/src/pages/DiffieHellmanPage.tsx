@@ -95,7 +95,7 @@ export const DiffieHellmanPage = () => {
 
                   <button
                     onClick={isPlaying ? pause : play}
-                    className="px-6 sm:px-8 py-3 sm:py-4 bg-indigo-600 rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all"
+                    className="btn-primary justify-center"
                   >
                     {isPlaying ? 'Pause' : 'Play'}
                   </button>

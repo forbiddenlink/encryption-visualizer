@@ -84,8 +84,8 @@ export const TLSVisualizer: React.FC<TLSVisualizerProps> = ({ steps, currentStep
   if (steps.length === 0) {
     return (
       <div className="glass-card p-8 text-center">
-        <div className="inline-block p-4 bg-indigo-100 dark:bg-indigo-500/20 rounded-2xl mb-4">
-          <Shield className="w-12 h-12 text-indigo-600 dark:text-indigo-400" />
+        <div className="inline-block p-4 border border-[var(--line)] bg-[var(--canvas)] rounded-2xl mb-4">
+          <Shield className="w-12 h-12 text-[var(--accent)]" aria-hidden="true" />
         </div>
         <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Ready for TLS Handshake</h3>
         <p className="text-slate-600 dark:text-slate-400">
