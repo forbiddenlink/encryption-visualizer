@@ -926,3 +926,39 @@ progress::-webkit-progress-value { background: var(--accent); }
 }
 @keyframes why-flow { to { stroke-dashoffset: -12; } }
 @keyframes why-pop { from { opacity: 0; } to { opacity: 1; } }
+
+/* Study 00 v2: interactive scene. Tokens only. */
+.why-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 2px; background: transparent; font-size: .75rem; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s, background-color .2s; }
+.why-chip[data-on='true'] { color: var(--ink); border-color: var(--accent); background: var(--surface-quiet); }
+.why-chip[data-on='true'] svg { color: var(--accent); }
+.why-chip[aria-pressed='true'] { border-style: dashed; color: var(--muted); background: transparent; }
+.why-chip:disabled { cursor: default; }
+.why-chip:not(:disabled):hover { border-color: var(--accent); color: var(--ink); }
+.why-chip-state { font-family: 'JetBrains Mono', monospace; font-size: .6875rem; color: var(--muted); }
+.why-locks li { padding: 0; border: 0; background: none; }
+.why-break { display: grid; gap: 20px; padding: 24px 0; border-top: 1px solid var(--line); }
+.why-break-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 24px; }
+.why-failures { display: grid; gap: 16px; list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.why-failures li { display: grid; gap: 6px; align-content: start; padding: 16px; border: 1px dashed var(--accent); border-radius: 2px; background: var(--surface); color: var(--ink); font-size: .9375rem; }
+.why-failures p { margin: 0; }
+.why-failure-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 400; margin: 0; }
+.why-failures a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.why-icon { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.why-icon .why-icon-dot { fill: var(--ink); stroke: none; }
+.why-node.is-active .why-icon { stroke: var(--accent); }
+.why-node.is-active .why-icon .why-icon-dot { fill: var(--accent); }
+.why-node.is-alert rect { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 5 3; fill: var(--surface-quiet); }
+.why-node.is-alert .why-icon { stroke: var(--accent); }
+.why-packet rect { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; }
+.why-packet-text { fill: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 9.5px; }
+.why-readout rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.25; }
+.why-readout.is-alert rect { stroke: var(--accent); stroke-dasharray: 4 3; }
+.why-readout-title { fill: var(--muted); font-family: var(--font-body); font-size: 10px; font-weight: 600; }
+.why-readout.is-alert .why-readout-title { fill: var(--accent); }
+.why-badge .why-badge-disc { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+.why-badge.is-off .why-badge-disc, .why-badge.is-off circle.why-badge-disc { fill: var(--surface); stroke: var(--accent); stroke-dasharray: 3 2; }
+.why-badge.is-off .why-badge-body { fill: var(--accent); }
+.why-badge.is-off .why-badge-shackle { stroke: var(--accent); }
+.why-badge .why-badge-hit { fill: transparent; stroke: none; }
+.why-badge.is-live .why-badge-hit { cursor: pointer; }
+.why-badge.is-live:hover .why-badge-disc { stroke: var(--ink); }

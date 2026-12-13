@@ -133,3 +133,74 @@ export const SCENE_STEPS: SceneStep[] = [
 export function locksThroughStep(stepIndex: number): LockId[] {
   return SCENE_STEPS.slice(0, stepIndex + 1).flatMap((step) => step.locks);
 }
+
+export interface LockFailure {
+  headline: string;
+  /** One or two plain sentences about what goes wrong without this lock. */
+  text: string;
+  /** The lesson that explains the fix. */
+  fix: SceneLink;
+}
+
+export const LOCK_FAILURES: Record<LockId, LockFailure> = {
+  'key-exchange': {
+    headline: 'No shared key',
+    text: 'Your phone and the bank never agree on a secret, so there is no key to encrypt with. Everything crosses the café Wi-Fi as readable text, and the eavesdropper reads all of it.',
+    fix: { label: 'See how a secret is agreed: Diffie-Hellman', to: ROUTES.DIFFIE_HELLMAN },
+  },
+  certificate: {
+    headline: 'A fake bank answers',
+    text: 'Your phone cannot tell the real bank from a copy. A fake “bank” on the café network answers instead, and you hand it your password.',
+    fix: { label: 'See how a certificate proves who you are: TLS', to: ROUTES.TLS },
+  },
+  'encrypted-data': {
+    headline: 'The eavesdropper reads your balance',
+    text: 'The connection is set up, but messages travel as plain text. Anyone on the café Wi-Fi reads your balance and the session cookie that keeps you signed in.',
+    fix: { label: 'See how messages are scrambled: AES', to: ROUTES.AES },
+  },
+  'salted-hash': {
+    headline: 'A leaked database gives up passwords',
+    text: 'Without a salt and a slow hash, a leaked password store can be matched against a lookup table of common passwords in moments, and yours is readable in it.',
+    fix: { label: 'See how salts and slow hashes help: password hashing', to: ROUTES.PASSWORD_HASHING },
+  },
+  'signed-update': {
+    headline: 'A tampered update installs',
+    text: 'Your phone cannot check who built the update, so one that was changed on the way installs like a real one.',
+    fix: { label: 'See how a signature is checked: digital signatures', to: ROUTES.SIGNATURES },
+  },
+};
+
+export function removalAnnouncement(lock: LockId): string {
+  const label = SCENE_LOCKS.find((l) => l.id === lock)?.label ?? lock;
+  return `${label} removed. ${LOCK_FAILURES[lock].text}`;
+}
+
+export type WireMode = 'plain' | 'handshake' | 'cipher' | 'impostor';
+
+export interface SceneState {
+  /** Locks that are on, in scene order, after removals. */
+  on: LockId[];
+  /** What the café Wi-Fi shows. */
+  wire: WireMode;
+  passwordsLeak: boolean;
+  updateTampered: boolean;
+}
+
+/** Derives the scene from the guided step plus any locks the learner removed after the last step. */
+export function sceneState(stepIndex: number, removed: readonly LockId[]): SceneState {
+  const earned = locksThroughStep(stepIndex);
+  const on = earned.filter((id) => !removed.includes(id));
+  const has = (id: LockId) => on.includes(id);
+  const handshakeStep = SCENE_STEPS[stepIndex]?.id === 'handshake';
+  let wire: WireMode;
+  if (earned.includes('certificate') && !has('certificate')) wire = 'impostor';
+  else if (handshakeStep && removed.length === 0) wire = 'handshake';
+  else if (has('encrypted-data') && has('key-exchange')) wire = 'cipher';
+  else wire = 'plain';
+  return {
+    on,
+    wire,
+    passwordsLeak: earned.includes('salted-hash') && !has('salted-hash'),
+    updateTampered: earned.includes('signed-update') && !has('signed-update'),
+  };
+}
