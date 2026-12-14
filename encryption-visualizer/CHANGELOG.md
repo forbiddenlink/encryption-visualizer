@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.5.0](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.4.3...encryption-visualizer-v1.5.0) (2026-12-14)
+
+
+### Features
+
+* add Study 00 opener explaining what runs on cryptography ([#147](https://github.com/forbiddenlink/encryption-visualizer/issues/147)) ([402abb1](https://github.com/forbiddenlink/encryption-visualizer/commit/402abb1413772e8d6709cbd56ec9c1d020f4d030))
+* **block-modes:** add an interactive ECB image leak demo ([#149](https://github.com/forbiddenlink/encryption-visualizer/issues/149)) ([a6abef3](https://github.com/forbiddenlink/encryption-visualizer/commit/a6abef300eb26f7b1f50fda0e3d8fdb733a27699))
+* **eve:** turn the Eve panel into an interactive wiretap ([#151](https://github.com/forbiddenlink/encryption-visualizer/issues/151)) ([f2dbcfd](https://github.com/forbiddenlink/encryption-visualizer/commit/f2dbcfdac60b2b321ea647d53531ed8c60a4e30f))
+* **learning:** add 'What Eve can see' panel to TLS, DH and block mode lessons ([#146](https://github.com/forbiddenlink/encryption-visualizer/issues/146)) ([f7752db](https://github.com/forbiddenlink/encryption-visualizer/commit/f7752db871c1b4408c02c2f114ef19baac49cf4a))
+* **lesson:** add a post-quantum lesson on what quantum computers break ([#148](https://github.com/forbiddenlink/encryption-visualizer/issues/148)) ([8f09ce0](https://github.com/forbiddenlink/encryption-visualizer/commit/8f09ce07a7f7c90cac82714bd3fa49eb778012f6))
+* **post-quantum:** make the triage board interactive ([#154](https://github.com/forbiddenlink/encryption-visualizer/issues/154)) ([92c78d4](https://github.com/forbiddenlink/encryption-visualizer/commit/92c78d476b14da441f345d40cb237f8418a86b95))
+* **signatures:** let learners hunt for a forgery against their own signature ([#144](https://github.com/forbiddenlink/encryption-visualizer/issues/144)) ([b54395d](https://github.com/forbiddenlink/encryption-visualizer/commit/b54395df01c3f980bdd3064dc465e8d056f41d70))
+* **signatures:** make the forgery hunt a live race ([#153](https://github.com/forbiddenlink/encryption-visualizer/issues/153)) ([ca120a6](https://github.com/forbiddenlink/encryption-visualizer/commit/ca120a6e7ee9237b4dbba637778d4014d7ecc83a))
+* **why:** let learners remove a lock and see what breaks ([#150](https://github.com/forbiddenlink/encryption-visualizer/issues/150)) ([356d5c0](https://github.com/forbiddenlink/encryption-visualizer/commit/356d5c0537150efd242f65d6cb0f55482a1753c0))
+
+
+### Bug Fixes
+
+* **compare:** give algorithm series a palette that fits the atlas ([#157](https://github.com/forbiddenlink/encryption-visualizer/issues/157)) ([b5ef8a3](https://github.com/forbiddenlink/encryption-visualizer/commit/b5ef8a3812936b257324501ca35fc2b3a583995d))
+* **eve:** set missed predictions apart from correct ones ([#152](https://github.com/forbiddenlink/encryption-visualizer/issues/152)) ([1fb8f2a](https://github.com/forbiddenlink/encryption-visualizer/commit/1fb8f2a8ce862a5c52e4fe499259405c9e87b9d1))
+* **home:** number and order lesson cards from the lesson catalog ([#142](https://github.com/forbiddenlink/encryption-visualizer/issues/142)) ([fafd2f6](https://github.com/forbiddenlink/encryption-visualizer/commit/fafd2f6e59c39c3f2f88da1d47f426feb5edd796))
+* **lessons:** draw step markers in the site accent ([#155](https://github.com/forbiddenlink/encryption-visualizer/issues/155)) ([c345683](https://github.com/forbiddenlink/encryption-visualizer/commit/c345683787bd99a73a58e0ebb81e3035d95a0bb5))
+* **tls,dh:** use the site accent for empty-state icons and start buttons ([#145](https://github.com/forbiddenlink/encryption-visualizer/issues/145)) ([2fe17e3](https://github.com/forbiddenlink/encryption-visualizer/commit/2fe17e3e4df7a90d48f485f3890b0201a19c362f))
+* **ui:** move leftover stock colors onto the site tokens ([#156](https://github.com/forbiddenlink/encryption-visualizer/issues/156)) ([2220920](https://github.com/forbiddenlink/encryption-visualizer/commit/2220920c64a476e5d3cad95086afb856f5fca700))
+
 ## [1.4.3](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.4.2...encryption-visualizer-v1.4.3) (2026-12-13)
 
 
