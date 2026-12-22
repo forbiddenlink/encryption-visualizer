@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.0](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.5.0...encryption-visualizer-v1.6.0) (2026-12-22)
+
+
+### Features
+
+* let learners work through AES and RSA, and correct lesson facts ([#165](https://github.com/forbiddenlink/encryption-visualizer/issues/165)) ([f67af4e](https://github.com/forbiddenlink/encryption-visualizer/commit/f67af4eca1e812333f5437008dd8005de31e8e99))
+
+
+### Bug Fixes
+
+* enforce the security policy and use secure randomness in ECC ([#167](https://github.com/forbiddenlink/encryption-visualizer/issues/167)) ([a3619ad](https://github.com/forbiddenlink/encryption-visualizer/commit/a3619ad04dcf24c698a952596cbe9fa3fe04b963))
+
 ## [1.5.0](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.4.3...encryption-visualizer-v1.5.0) (2026-12-14)
 
 
