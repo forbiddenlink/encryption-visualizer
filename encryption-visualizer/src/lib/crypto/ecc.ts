@@ -3,7 +3,6 @@
  *
  * IMPORTANT SECURITY NOTICE:
  * This is an EDUCATIONAL implementation only. DO NOT use in production.
- * - Uses Math.random() which is NOT cryptographically secure
  * - Uses tiny curves with small primes for visualization clarity
  * - Real-world ECC uses curves like secp256k1, P-256, or Curve25519 with 256+ bit keys
  * - Production systems must use well-audited libraries (e.g., OpenSSL, libsodium)
@@ -11,6 +10,7 @@
  * Implements ECC point operations, ECDH key exchange, and ECDSA signing with visualization steps.
  */
 
+import { randomInteger } from './random';
 import type { ECCPoint, ECCCurve, ECCStep, ECCKeyPair, ECDHResult, ECDSASignature } from '../types/ecc';
 
 // ─── Predefined small curves for educational use ───────────────────────────────
@@ -252,7 +252,7 @@ export function scalarMultiplyWithSteps(
  * Public key: private key * G
  */
 export function generateKeyPair(curve: ECCCurve): ECCKeyPair {
-  const privateKey = Math.floor(Math.random() * (curve.n - 1)) + 1;
+  const privateKey = randomInteger(1, curve.n - 1);
   const publicKey = scalarMultiply(privateKey, curve.G, curve);
 
   return { privateKey, publicKey, curve };
@@ -318,7 +318,7 @@ function findECDSASignature(
 ): ECDSASignature | null {
   const { n, G } = curve;
   const z = simpleHash(message, n);
-  const firstNonce = Math.floor(Math.random() * (n - 1)) + 1;
+  const firstNonce = randomInteger(1, n - 1);
 
   // Exhaust the tiny subgroup once: some teaching curves cannot sign every input.
   for (let attempt = 0; attempt < n - 1; attempt++) {
