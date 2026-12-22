@@ -4,9 +4,11 @@ const PATH = '/secret-machine';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
-async function pickSecret(page: Page, index: number): Promise<void> {
+async function pickSecret(page: Page, index: number): Promise<string> {
   await page.getByLabel('Pick a secret number of cranks').fill(String(index));
+  const cranks = await page.locator('output').innerText();
   await page.getByRole('button', { name: 'Crank it' }).click();
+  return cranks;
 }
 
 const sharedLink = (page: Page, label: string) => page.getByLabel(label).inputValue();
@@ -14,7 +16,7 @@ const word = (page: Page) => page.getByRole('status').locator('p').first();
 
 test('two browsers reach the same word through links that never contain a secret', async ({ page, browser }) => {
   await page.goto(PATH);
-  await pickSecret(page, 5);
+  const cranks = await pickSecret(page, 5);
   const outgoing = new URL(await sharedLink(page, 'Send it to a friend'));
   expect([...outgoing.searchParams.keys()]).toEqual(['from']);
 
@@ -28,6 +30,8 @@ test('two browsers reach the same word through links that never contain a secret
   expect([...back.searchParams.keys()]).toEqual(['from', 'reply']);
 
   await page.goto(back.href);
+  await page.getByLabel(/How many times did you crank/).fill(cranks);
+  await page.getByRole('button', { name: 'Use this secret' }).click();
   await page.getByRole('button', { name: /Crank their gear/ }).click();
   await expect(word(page)).toHaveText(friendWord!);
 
@@ -36,7 +40,7 @@ test('two browsers reach the same word through links that never contain a secret
   await friendContext.close();
 });
 
-test('asks for the crank count when this browser does not hold the secret', async ({ page }) => {
+test('rejects a crank count that does not match the public number', async ({ page }) => {
   await page.goto(`${PATH}?from=11&reply=17`);
   const count = page.getByLabel(/How many times did you crank/);
   await count.fill('2');

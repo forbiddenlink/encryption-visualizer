@@ -53,6 +53,11 @@ export function parseGear(value: string | null): number | null {
   return isCuttableGear(teeth) ? teeth : null;
 }
 
+/** Checks a crank count the person typed in against the public number it should have produced. */
+export function isSecretFor(secret: number, publicGear: number): boolean {
+  return Number.isInteger(secret) && secret > 0 && isCuttableGear(publicGear) && publicNumber(secret) === publicGear;
+}
+
 /** Tries 1, 2, 3... cranks until the starter gear lands on the target. */
 export function crackByCranking(target: number): number | null {
   let reading = 1;

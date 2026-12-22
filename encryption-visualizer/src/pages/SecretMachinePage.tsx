@@ -5,9 +5,8 @@ import { EavesdropperBench } from '@/components/visualizations/SecretMachine/Eav
 import { GearMachine, type CrankRun } from '@/components/visualizations/SecretMachine/GearMachine';
 import { randomInteger } from '@/lib/crypto/random';
 import {
-  DIAL_TEETH, MAX_SECRET, parseGear, publicNumber, sharedNumber, STARTER_TEETH, USABLE_SECRETS, wordFor, timesText,
+  DIAL_TEETH, isSecretFor, MAX_SECRET, parseGear, publicNumber, sharedNumber, STARTER_TEETH, USABLE_SECRETS, wordFor, timesText,
 } from '@/lib/crypto/secret-machine';
-import { isSecretFor, recallSecret, rememberSecret } from '@/lib/secret-machine-storage';
 
 const linkFor = (params: Record<string, number>) => {
   const query = new URLSearchParams(Object.entries(params).map(([key, value]) => [key, String(value)]));
@@ -68,7 +67,7 @@ interface ExchangeProps {
 
 const Exchange = ({ from, reply, onRestart }: ExchangeProps) => {
   const finishing = from !== null && reply !== null;
-  const [secret, setSecret] = useState<number | null>(() => (finishing ? recallSecret(from) : null));
+  const [secret, setSecret] = useState<number | null>(null);
   const [choice, setChoice] = useState(8);
   const [stage, setStage] = useState<Stage>(finishing ? 'exchange' : 'choose');
   const [theirs, setTheirs] = useState<number | null>(finishing ? reply : from);
@@ -87,7 +86,6 @@ const Exchange = ({ from, reply, onRestart }: ExchangeProps) => {
 
   const crankSecret = () => {
     setSecret(choice);
-    rememberSecret(choice);
     start(choice, 'first-crank');
   };
 
@@ -130,14 +128,14 @@ const Exchange = ({ from, reply, onRestart }: ExchangeProps) => {
 
           {stage === 'exchange' && secret === null && from !== null && (
             <>
-              <p>Your friend's gear has {reply} teeth. This browser does not have your secret for {from}.</p>
+              <p>Your friend replied with a {reply}-tooth gear.</p>
               <RecallForm gear={from} onRecall={setSecret} />
             </>
           )}
 
           {stage === 'exchange' && secret !== null && theirs === null && mine !== null && (
             <>
-              <p className="text-lg">Your number is <strong>{mine}</strong>. It is safe to share. Your {secret} cranks are not.</p>
+              <p className="text-lg">Your number is <strong>{mine}</strong>. It is safe to share. Keep your crank count, {secret}, to yourself and remember it. You need it when your friend replies.</p>
               <ShareLink url={linkFor({ from: mine })} label="Send it to a friend" />
               <button type="button" className="btn-secondary" onClick={playPartner}>Let the machine play your friend</button>
             </>
@@ -167,6 +165,7 @@ const Exchange = ({ from, reply, onRestart }: ExchangeProps) => {
                       ? `You stopped on ${shared}. When your friend fits your ${mine}-tooth gear, they will get the same word.`
                       : `You stopped on ${shared}. Ask your friend for their word. It should match.`}
                 </p>
+                <p className="mt-2">Number {shared} on the word list is {wordFor(shared)}.</p>
               </div>
               {from !== null && reply === null && <ShareLink url={linkFor({ from, reply: mine })} label="Send your gear back" />}
               <button type="button" className="btn-secondary" onClick={onRestart}>Start again</button>
