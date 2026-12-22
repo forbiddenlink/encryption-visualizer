@@ -1,8 +1,7 @@
-import { useState } from 'react';
 import type { RSAStep } from '@/lib/types';
 import { LessonMode, WorkItOut } from '@/components/learning/WorkItOut';
 import { rsaQuestion } from '@/lib/crypto/rsa-trace';
-import { useVisualizationStore } from '@/store/visualizationStore';
+import { usePractice } from '@/hooks/usePractice';
 
 type ValueName = 'p' | 'q' | 'n' | 'phi' | 'e' | 'd';
 
@@ -26,9 +25,7 @@ interface RSAVisualizerProps {
 }
 
 export function RSAVisualizer({ steps, currentStep }: RSAVisualizerProps) {
-  const pause = useVisualizationStore((state) => state.pause);
-  const [practising, setPractising] = useState(false);
-  const [settledStep, setSettledStep] = useState<RSAStep | null>(null);
+  const { practising, changeMode, isSettled, settle } = usePractice();
 
   if (steps.length === 0) {
     return (
@@ -45,18 +42,12 @@ export function RSAVisualizer({ steps, currentStep }: RSAVisualizerProps) {
   const values = step.values ?? {};
   const before = steps[currentStep - 1]?.values ?? {};
   const question = practising ? rsaQuestion(step) : null;
-  const showResult = !question || settledStep === step;
+  const showResult = !question || isSettled(step);
 
   const stateOf = (name: ValueName): keyof typeof STATE_TEXT => {
     if (values[name] === undefined) return 'later';
     if (before[name] === undefined) return showResult ? 'new' : 'hidden';
     return USED[step.type]?.includes(name) ? 'used' : 'known';
-  };
-
-  const changeMode = (next: boolean) => {
-    if (next) pause();
-    setPractising(next);
-    setSettledStep(null);
   };
 
   return (
@@ -83,7 +74,7 @@ export function RSAVisualizer({ steps, currentStep }: RSAVisualizerProps) {
       </dl>
 
       {question && (
-        <WorkItOut key={`${currentStep}-${values.n}`} question={question} settled={showResult} onSettle={() => setSettledStep(step)} />
+        <WorkItOut key={`${currentStep}-${values.n}`} question={question} settled={showResult} onSettle={() => settle(step)} />
       )}
       {showResult && (
         <>

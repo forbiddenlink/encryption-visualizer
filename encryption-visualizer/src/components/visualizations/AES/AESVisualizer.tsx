@@ -6,6 +6,7 @@ import type { AESStep } from '@/lib/types';
 import { byteQuestion, toHex, traceByte, type ByteTrace } from '@/lib/crypto/aes-trace';
 import { useVisualizationStore, type VisualizationSteps } from '@/store/visualizationStore';
 import { useAutoAdvance } from '@/hooks/useAutoAdvance';
+import { usePractice } from '@/hooks/usePractice';
 
 function isAESSteps(steps: VisualizationSteps): steps is AESStep[] {
   return steps.length === 0 || ('state' in steps[0] && 'type' in steps[0]);
@@ -32,11 +33,10 @@ interface AESVisualizerProps {
 }
 
 export function AESVisualizer({ steps: propSteps }: AESVisualizerProps) {
-  const { currentStep, setTotalSteps, goToStep, pause, steps: storeSteps } = useVisualizationStore();
+  const { currentStep, setTotalSteps, goToStep, steps: storeSteps } = useVisualizationStore();
   const steps = propSteps || (isAESSteps(storeSteps) ? storeSteps : []);
   const [selected, setSelected] = useState<Cell>({ row: 2, col: 1 });
-  const [practising, setPractising] = useState(false);
-  const [settledKey, setSettledKey] = useState<string | null>(null);
+  const { practising, changeMode, isSettled, settle } = usePractice();
 
   useEffect(() => {
     setTotalSteps(steps.length);
@@ -58,17 +58,11 @@ export function AESVisualizer({ steps: propSteps }: AESVisualizerProps) {
   const previous = steps[currentStep - 1];
   const trace = traceByte(step, previous, selected.row, selected.col);
   const question = practising ? byteQuestion(trace, selected.row, selected.col) : null;
-  const questionKey = `${currentStep}-${selected.row}-${selected.col}-${trace.result}`;
-  const showResult = !question || settledKey === questionKey;
+  const cell = `${selected.row}-${selected.col}`;
+  const showResult = !question || isSettled(step, cell);
   // Pointing at the source cell would give the ShiftRows answer away.
   const sources = showResult || trace.kind !== 'shift' ? sourcesOf(trace, selected) : [];
   const round = step.roundNumber ?? 0;
-
-  const changeMode = (next: boolean) => {
-    if (next) pause();
-    setPractising(next);
-    setSettledKey(null);
-  };
 
   return (
     <section aria-label="AES step" className="glass-card step-card">
@@ -97,7 +91,7 @@ export function AESVisualizer({ steps: propSteps }: AESVisualizerProps) {
 
       <div className="aes-trace">
         {question && (
-          <WorkItOut key={questionKey} question={question} settled={showResult} onSettle={() => setSettledKey(questionKey)} />
+          <WorkItOut key={`${currentStep}-${cell}-${trace.result}`} question={question} settled={showResult} onSettle={() => settle(step, cell)} />
         )}
         <ByteTracePanel trace={trace} row={selected.row} col={selected.col} showResult={showResult} />
         {!practising && <p className="aes-trace-help">Select any byte in the {previous ? 'After' : 'block'} grid to trace it.</p>}

@@ -72,7 +72,7 @@ export function rsaQuestion(step: RSAStep): WorkQuestion | null {
     return {
       ...exact(d),
       label: 'd',
-      prompt: `e is ${e} and φ(n) is ${phi}. Which d makes d × e leave a remainder of 1 when divided by φ(n)?`,
+      prompt: `e is ${e} and φ(n) is ${phi}. Which d, less than φ(n), makes d × e leave a remainder of 1 when divided by φ(n)?`,
       hints: [
         `You want d × ${e} to be one more than a multiple of ${phi}.`,
         `Add 1 to ${phi}, then to ${phi * 2}, and so on, until the result divides evenly by ${e}.`,

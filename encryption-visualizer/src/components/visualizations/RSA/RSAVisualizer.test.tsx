@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { generateRSAKeyPairWithSteps } from '@/lib/crypto/rsa';
+import { useVisualizationStore } from '@/store/visualizationStore';
 import { RSAVisualizer } from './RSAVisualizer';
 
 it('hides n in practice mode until the learner works it out', () => {
@@ -18,4 +19,15 @@ it('hides n in practice mode until the learner works it out', () => {
   fireEvent.change(card.getByRole('textbox', { name: 'n' }), { target: { value: n } });
   fireEvent.click(card.getByRole('button', { name: 'Check' }));
   expect(card.getByText(n)).toBeInTheDocument();
+});
+
+it('returns to Watch when playback starts', () => {
+  const { steps } = generateRSAKeyPairWithSteps('small');
+  useVisualizationStore.getState().setSteps(steps);
+  render(<MemoryRouter><RSAVisualizer steps={steps} currentStep={2} /></MemoryRouter>);
+  fireEvent.click(screen.getByRole('button', { name: 'Work it out' }));
+  act(() => useVisualizationStore.getState().play());
+  expect(screen.getByRole('button', { name: 'Work it out' })).toHaveAttribute('aria-pressed', 'false');
+  expect(screen.queryByRole('button', { name: 'Check' })).not.toBeInTheDocument();
+  act(() => useVisualizationStore.getState().pause());
 });
