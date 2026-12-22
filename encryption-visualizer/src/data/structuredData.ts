@@ -40,7 +40,7 @@ export const glossaryFAQItems = [
   },
   {
     question: 'What is RSA encryption?',
-    answer: 'RSA is a public-key cryptosystem used for secure data transmission. It uses a pair of keys: a public key for encryption and a private key for decryption, based on the mathematical difficulty of factoring large prime numbers.',
+    answer: 'RSA is a public-key cryptosystem used for secure data transmission. It uses a pair of keys: a public key for encryption and a private key for decryption, based on the mathematical difficulty of factoring the product of two large primes.',
   },
   {
     question: 'What is a hash function?',

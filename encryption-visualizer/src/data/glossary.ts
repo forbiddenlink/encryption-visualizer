@@ -56,7 +56,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     },
     {
         term: "Hash Function",
-        definition: "A function that can be used to map data of arbitrary size to fixed-size values. The values are usually used to index a fixed-size table called a hash table or hash map.",
+        definition: "A function that maps input of any length to a fixed-size digest. A cryptographic hash also makes it infeasible to reverse or to find collisions.",
         category: "Hashing",
         relatedTerms: ["SHA-256", "Collision"],
     },

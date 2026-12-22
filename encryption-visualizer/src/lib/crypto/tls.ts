@@ -55,7 +55,7 @@ function computeSharedSecret(otherPublic: number, privateKey: number, p: number)
   return secret;
 }
 
-export function simulateTLSHandshake(): TLSSession {
+export function simulateTLSHandshake(now: Date = new Date()): TLSSession {
   const clientRandom = randomHex(32);
   const serverRandom = randomHex(32);
   const cipherSuite = 'TLS_AES_128_GCM_SHA256';
@@ -87,6 +87,9 @@ export function simulateTLSHandshake(): TLSSession {
   // Simulated certificate signature
   const certSignature = randomHex(16);
   const certFingerprint = randomHex(20);
+  const certValidUntil = new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
 
   const steps: TLSStep[] = [
     {
@@ -154,21 +157,21 @@ export function simulateTLSHandshake(): TLSSession {
         'Client Handshake Key': clientHandshakeKey,
         'Server Handshake Key': serverHandshakeKey,
         'Master Secret': masterSecret,
-        'Algorithm': 'HKDF-SHA256',
+        'Algorithm': 'Toy stand-in for HKDF-SHA256',
       },
     },
     {
       stepNumber: 4,
       type: 'certificate',
-      title: 'Server Certificate',
-      description: 'The server sends its certificate (now encrypted with the handshake key). The certificate contains the server\'s identity and public key, signed by a trusted Certificate Authority (CA). The client verifies the certificate chain up to a trusted root CA.',
+      title: 'EncryptedExtensions & Certificate',
+      description: 'The server sends EncryptedExtensions and then its certificate, both encrypted with the handshake key. The certificate contains the server\'s identity and public key, signed by a trusted Certificate Authority (CA). The client verifies the certificate chain up to a trusted root CA.',
       actor: 'server',
       cipherSuite,
       values: {
         'Subject': 'example.com',
-        'Issuer': "Let's Encrypt Authority X3",
+        'Issuer': 'Example Intermediate CA',
         'Fingerprint': certFingerprint.substring(0, 16) + '...',
-        'Valid Until': '2027-01-15',
+        'Valid Until': certValidUntil,
         'Key Type': 'ECDSA P-256',
       },
       dataExchanged: {
@@ -187,7 +190,7 @@ export function simulateTLSHandshake(): TLSSession {
         'Signature Algorithm': 'ECDSA-SHA256',
         'Transcript Hash': randomHex(12) + '...',
         'Signature': certSignature + '...',
-        'Verification': 'RSA/ECDSA signature check',
+        'Verification': 'ECDSA signature check',
       },
       dataExchanged: {
         direction: 'server-to-client',
@@ -205,21 +208,21 @@ export function simulateTLSHandshake(): TLSSession {
         'Server Finished MAC': simplifiedHKDF(serverHandshakeKey, 'finished'),
         'Client Finished MAC': simplifiedHKDF(clientHandshakeKey, 'finished'),
         'Transcript verified': 'Yes',
-        'Algorithm': 'HMAC-SHA256',
+        'Algorithm': 'Toy stand-in for HMAC-SHA256',
       },
     },
     {
       stepNumber: 7,
       type: 'application-data',
       title: 'Encrypted Application Data',
-      description: 'The handshake is complete. All application data (HTTP requests, responses, etc.) is now encrypted with AES-128-GCM using the derived application traffic keys. Each side uses a different key, and each record has a unique nonce to prevent replay attacks.',
+      description: 'The handshake is complete. All application data (HTTP requests, responses, etc.) is now encrypted with AES-128-GCM using the derived application traffic keys. Each side uses a different key, and sequence numbers make each record nonce unique and expose replayed records.',
       actor: 'both',
       cipherSuite,
       values: {
         'Client App Key': clientAppKey,
         'Server App Key': serverAppKey,
         'Encryption': 'AES-128-GCM',
-        'Record Nonce': randomHex(12),
+        'Record Nonce': 'IV XOR sequence number',
         'Forward Secrecy': 'Yes (ephemeral DH keys)',
       },
       dataExchanged: {

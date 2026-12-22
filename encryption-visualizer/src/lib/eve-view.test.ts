@@ -82,7 +82,7 @@ describe('describeNewPackets', () => {
   });
   it('tells what Eve gets when the answer may be shown', () => {
     expect(describeNewPackets([items[0]], true)).toBe('New packet: Name. Eve can read it.');
-    expect(describeNewPackets([items[2]], true)).toBe('New packet: Secret. Eve only sees ciphertext.');
+    expect(describeNewPackets([items[2]], true)).toBe('New packet: Secret. Eve cannot read it.');
   });
   it('does not give the answer away while you are predicting', () => {
     expect(describeNewPackets([items[0]], false)).toBe('New packet: Name.');

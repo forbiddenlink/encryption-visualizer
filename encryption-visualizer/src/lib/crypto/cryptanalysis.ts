@@ -333,8 +333,8 @@ export function bruteForceAttack(ciphertext: string, expectedPlaintext?: string)
     values: {
       'Caesar (5 bits)': '< 1 microsecond',
       'DES (56 bits)': '~1 day (dedicated hardware)',
-      'AES-128': '~10^18 years (all computers on Earth)',
-      'AES-256': '~10^50 years (heat death of universe: 10^100 years)',
+      'AES-128': '~10^19 years at a trillion keys per second',
+      'AES-256': '~10^57 years at a trillion keys per second',
     },
   });
 
@@ -453,10 +453,10 @@ export function paddingOracleAttack(): CryptanalysisStep[] {
     type: 'result',
     attackType: 'padding-oracle',
     title: 'Attack Complete',
-    description: 'The padding oracle attack demonstrates why CBC mode MUST be used with a MAC (Message Authentication Code). Without authentication, an attacker can recover the full plaintext using only ~4,096 requests per 16-byte block. Real-world attacks like POODLE and BEAST exploited variants of this vulnerability.',
+    description: 'The padding oracle attack demonstrates why CBC mode MUST be used with a MAC (Message Authentication Code). Without authentication, an attacker can recover the full plaintext using only ~4,096 requests per 16-byte block. Real-world attacks like POODLE and Lucky Thirteen exploited variants of this vulnerability.',
     values: {
       'defense': 'Always use authenticated encryption (GCM) or encrypt-then-MAC',
-      'real attacks': 'POODLE (SSL 3.0), BEAST (TLS 1.0), Lucky13',
+      'real attacks': 'POODLE (SSL 3.0), Lucky13 (TLS)',
       'requests needed': '~4,096 per block (very practical)',
       'key required': 'No! Only oracle access needed',
     },
@@ -489,7 +489,7 @@ export function timingAttack(): CryptanalysisStep[] {
     type: 'analyze',
     attackType: 'timing-attack',
     title: 'Vulnerable Comparison',
-    description: 'A naive comparison function checks each byte sequentially and returns false immediately on mismatch. If the first byte is wrong, it returns in ~1ns. If the first 5 bytes match, it takes ~5ns. This timing difference leaks information!',
+    description: 'A naive comparison function checks each byte sequentially and returns false immediately on mismatch. If the first byte is wrong, it returns in ~100ns. If the first 5 bytes match, it takes ~500ns. This timing difference leaks information!',
     values: {
       'code': 'if (input[i] !== secret[i]) return false',
       'first byte wrong': '~100ns (1 comparison)',
@@ -541,7 +541,7 @@ export function timingAttack(): CryptanalysisStep[] {
     values: {
       'vulnerable: attempts needed': '~8,192 (linear in key length)',
       'safe: attempts needed': '2^256 (exponential in key length)',
-      'speedup for attacker': '~10^74 times easier if vulnerable!',
+      'speedup for attacker': '~10^73 times easier if vulnerable!',
     },
     progress: 80,
   });

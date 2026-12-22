@@ -81,9 +81,9 @@ export const eccEducationalContent = {
         color: "var(--accent)",
       },
       {
-        name: "2. Pick Random k",
-        description: "Choose a random k in [1, n-1] for each signature.",
-        detail: "CRITICAL: k must be truly random and never reused. Reusing k leaks the private key!",
+        name: "2. Choose a Secret k",
+        description: "Choose a new secret k in [1, n-1] for each signature.",
+        detail: "CRITICAL: k must be secret, unpredictable and never reused. Reusing k leaks the private key! RFC 6979 and FIPS 186-5 also allow deriving it deterministically.",
         color: "var(--accent)",
       },
       {
@@ -116,7 +116,7 @@ export const eccEducationalContent = {
       },
       {
         type: "strength",
-        text: "ECC operations are faster and require less memory, making it ideal for IoT and mobile.",
+        text: "ECC signing and key exchange are faster and keys are smaller, which suits IoT and mobile. RSA verification is still faster.",
       },
       {
         type: "info",
@@ -138,7 +138,7 @@ export const eccEducationalContent = {
       },
       {
         type: "warning",
-        text: "Vulnerable to quantum computers running Shor's algorithm. Post-quantum alternatives are being standardized.",
+        text: "Vulnerable to quantum computers running Shor's algorithm. NIST standardized replacements in 2024: ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205).",
       },
       {
         type: "info",
@@ -156,7 +156,7 @@ export const eccEducationalContent = {
     examples: [
       {
         name: "Bitcoin & Ethereum",
-        description: "Uses secp256k1 curve for wallet addresses and transaction signing via ECDSA.",
+        description: "Uses secp256k1 curve for wallet addresses and transaction signing via ECDSA and, on Bitcoin since Taproot, Schnorr signatures.",
         icon: "globe",
       },
       {

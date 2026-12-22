@@ -62,7 +62,7 @@ const ValueText = ({ item, mode, animate, srText = true }: { item: EveItem; mode
       </>
     );
   }
-  return <>{eveDisplayValue(item, mode) || '—'}</>;
+  return <>{eveDisplayValue(item, mode) || '-'}</>;
 };
 
 const HeadphonesIcon = () => (

@@ -21,6 +21,15 @@ const securityLevels: SecurityLevel[] = [
     ],
   },
   {
+    bits: 112,
+    label: '112-bit (Acceptable through 2030)',
+    nistRecommended: false,
+    algorithms: [
+      { name: 'RSA-2048', keySize: 2048, color: 'bg-[var(--series-rsa)]', family: 'Asymmetric' },
+      { name: 'ECC-224', keySize: 224, color: 'bg-[var(--series-ecc)]', family: 'Asymmetric' },
+    ],
+  },
+  {
     bits: 128,
     label: '128-bit (Standard)',
     nistRecommended: true,
@@ -66,7 +75,7 @@ export const SecurityLevelChart: React.FC = () => {
 
       <p className="text-sm text-slate-600 dark:text-slate-400">
         Different algorithms need different key sizes to achieve the same security level.
-        Shorter bars mean more efficient key usage.
+        Shorter bars mean more efficient key usage. These are classical strengths: a large quantum computer would break RSA and ECC at every size.
       </p>
 
       {/* Legend */}

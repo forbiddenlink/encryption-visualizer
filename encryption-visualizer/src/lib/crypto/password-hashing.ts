@@ -178,10 +178,10 @@ export function passwordHashWithSteps(
     stepNumber: stepNumber++,
     type: 'iterate',
     title: 'Why Not a Fast Hash?',
-    description: `A single SHA-256 hash takes ~0.000001 seconds. An attacker with a GPU can try billions per second. With cost factor ${costFactor}, we iterate ${iterations.toLocaleString()} times to make each attempt ~${iterations.toLocaleString()}x slower.`,
+    description: `A single SHA-256 hash takes well under a microsecond. An attacker with a GPU can try billions per second. With cost factor ${costFactor}, we iterate ${iterations.toLocaleString()} times to make each attempt ~${iterations.toLocaleString()}x slower.`,
     values: {
       fastHash: fastResult,
-      fastSpeed: '~1 nanosecond per hash',
+      fastSpeed: '~0.1 nanoseconds per hash on a GPU',
       attackerSpeed: '~10 billion hashes/sec on GPU',
       slowedBy: `${iterations.toLocaleString()}x with ${iterations.toLocaleString()} iterations`,
     },

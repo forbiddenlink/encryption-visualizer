@@ -62,8 +62,8 @@ export const KeyStretchDemo: React.FC = () => {
           <AlertTriangle className="w-5 h-5 text-[var(--warn)] mt-0.5 flex-shrink-0" />
           <div className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             <span className="font-semibold text-[var(--accent)]">Why slow is good:</span>{' '}
-            Password hashing should be deliberately slow. Each iteration makes brute-force attacks
-            exponentially harder -- if one hash takes 1ms, hashing a 100K-word dictionary takes 100 seconds
+            Password hashing should be deliberately slow. Each iteration adds to the cost of every
+            guess. If one hash takes 1ms, hashing a 100K-word dictionary takes 100 seconds
             instead of 0.1 seconds.
           </div>
         </div>
@@ -169,8 +169,8 @@ export const KeyStretchDemo: React.FC = () => {
                 })}
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300">
-                More iterations = more time per password = exponentially harder for attackers.
-                Production systems like bcrypt use 10,000+ iterations.
+                More iterations = more time per password = proportionally more work for attackers.
+                Production systems use far more: OWASP advises 600,000 iterations for PBKDF2-HMAC-SHA256.
               </p>
             </div>
           </m.div>

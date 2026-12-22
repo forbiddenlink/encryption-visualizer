@@ -45,7 +45,7 @@ export const CIPHER_ALGOS: CipherAlgoMeta[] = [
     id: 'xor',
     label: 'XOR Stream',
     tag: 'p ⊕ k',
-    rule: 'Every byte is XORed against a repeating key byte — the core of stream ciphers.',
+    rule: 'Every byte is XORed against a repeating key byte. Stream ciphers XOR with a pseudorandom keystream instead.',
     usesKey: true,
     keyLabel: 'Key',
     defaultKey: 'KEY',
@@ -54,7 +54,7 @@ export const CIPHER_ALGOS: CipherAlgoMeta[] = [
     id: 'substitute',
     label: 'AES S-Box',
     tag: 'SubBytes',
-    rule: 'Each byte is swapped for another via the AES substitution table — the SubBytes step.',
+    rule: 'Each byte is swapped for another via the AES substitution table. This is the SubBytes step.',
     usesKey: false,
   },
 ];
@@ -125,7 +125,7 @@ function caesarShift(chars: string[], shift: number): CipherFrame[] {
       outChar: printable(outByte),
       note: /[a-z]/i.test(ch)
         ? `'${ch}' shifts ${s} → '${printable(outByte)}'`
-        : `'${ch}' is not a letter — passes through`,
+        : `'${ch}' is not a letter, so it passes through`,
     };
   });
 }
