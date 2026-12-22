@@ -2,7 +2,7 @@ export const tlsEducationalContent = {
   whatIsTLS: {
     title: 'What is TLS/SSL?',
     content:
-      'TLS (Transport Layer Security) is a cryptographic protocol that provides secure communication over a network. It is the successor to SSL (Secure Sockets Layer). When you see the padlock icon in your browser, TLS is protecting your connection. TLS 1.3 (2018) is the latest version, significantly faster and more secure than TLS 1.2.',
+      'TLS (Transport Layer Security) is a cryptographic protocol that provides secure communication over a network. It is the successor to SSL (Secure Sockets Layer). When the address starts with HTTPS, TLS is protecting your connection. TLS 1.3 (2018) is the latest version, significantly faster and more secure than TLS 1.2.',
   },
 
   handshakeSteps: {
@@ -27,8 +27,8 @@ export const tlsEducationalContent = {
         color: 'var(--accent)',
       },
       {
-        name: '4. Certificate & Verify',
-        description: 'Server proves its identity with a certificate and signature.',
+        name: '4. Extensions & Certificate',
+        description: 'Server sends EncryptedExtensions, then proves its identity with Certificate and CertificateVerify.',
         detail: 'These messages are encrypted with the handshake keys.',
         color: 'var(--accent)',
       },
@@ -161,7 +161,7 @@ export const tlsEducationalContent = {
       },
       {
         type: 'warning' as const,
-        text: 'Man-in-the-middle attacks are prevented by certificate verification. Always check the padlock icon and domain name in your browser.',
+        text: 'Man-in-the-middle attacks are prevented by certificate verification. Check the domain name. HTTPS does not show that a site is honest.',
       },
       {
         type: 'info' as const,
@@ -183,7 +183,7 @@ export const tlsEducationalContent = {
     examples: [
       {
         name: 'HTTPS (Web Browsing)',
-        description: 'Every secure website uses TLS. Over 95% of web traffic is now encrypted with TLS.',
+        description: 'Every secure website uses TLS. Most web traffic is now encrypted with TLS.',
         icon: 'globe',
       },
       {
@@ -235,9 +235,9 @@ export const tlsEducationalContent = {
     resources: [
       {
         type: 'Specification',
-        name: 'RFC 8446 - TLS 1.3',
+        name: 'RFC 9846 - TLS 1.3',
         description: 'The official TLS 1.3 specification defining the protocol in full detail.',
-        url: 'https://www.rfc-editor.org/rfc/rfc8446',
+        url: 'https://www.rfc-editor.org/rfc/rfc9846',
       },
       {
         type: 'Interactive Tool',

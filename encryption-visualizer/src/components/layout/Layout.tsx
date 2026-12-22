@@ -64,12 +64,6 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             exit={shouldReduceMotion ? undefined : { opacity: 0 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
           >
-            {lesson && (
-              <div className="lesson-running-head" aria-label="Lesson index">
-                <span>Study {String(lessons.indexOf(lesson) + 1).padStart(2, '0')} / {String(lessons.length).padStart(2, '0')}</span>
-                <span>{lesson.category}</span>
-              </div>
-            )}
             {children}
             {lesson && <LessonNext slug={lesson.slug} />}
           </m.div>

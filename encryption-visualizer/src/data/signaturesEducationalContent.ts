@@ -1,7 +1,7 @@
 export const signaturesEducationalContent = {
   whatIsSignature: {
     title: "What is a Digital Signature?",
-    content: "A digital signature is a mathematical technique used to validate the authenticity and integrity of a message. Unlike encryption (which hides data), signatures prove WHO sent a message and that it hasn't been TAMPERED with. It's like a handwritten signature, but impossible to forge.",
+    content: "A digital signature is a mathematical technique used to validate the authenticity and integrity of a message. Unlike encryption (which hides data), signatures show WHO holds the key that signed a message and that the message hasn't been TAMPERED with. It's like a handwritten signature, but infeasible to forge without the private key.",
     icon: "info",
   },
 
@@ -15,7 +15,7 @@ export const signaturesEducationalContent = {
         color: "var(--accent)",
       },
       {
-        name: "2. Encrypt with Private Key",
+        name: "2. Sign with the Private Key",
         description: "Sign the hash using your PRIVATE key",
         detail: "Only you can create this signature (you have the private key)",
         color: "var(--accent)",
@@ -29,7 +29,7 @@ export const signaturesEducationalContent = {
       {
         name: "4. Anyone Can Verify",
         description: "Recipients verify using your PUBLIC key",
-        detail: "Public key decrypts the signature to reveal the original hash",
+        detail: "The check takes the message, signature and public key, and answers valid or invalid",
         color: "var(--accent)",
       },
     ],
@@ -51,15 +51,15 @@ export const signaturesEducationalContent = {
         color: "var(--accent)",
       },
       {
-        name: "3. Decrypt the Signature",
-        description: "Use sender's PUBLIC key to decrypt",
-        detail: "This reveals the hash that was originally signed",
+        name: "3. Run the Verification Algorithm",
+        description: "Use the sender's PUBLIC key to check the signature against the hash",
+        detail: "Textbook RSA recovers the hash here, which resembles decryption. Real schemes such as RSA-PSS and ECDSA work differently.",
         color: "var(--accent)",
       },
       {
-        name: "4. Compare Hashes",
-        description: "If hashes match, signature is valid!",
-        detail: "A match proves authenticity and integrity",
+        name: "4. Accept or Reject",
+        description: "The signature is either valid or invalid",
+        detail: "A valid result is strong evidence of authenticity and integrity",
         color: "var(--accent)",
       },
     ],
@@ -78,7 +78,7 @@ export const signaturesEducationalContent = {
       },
       {
         type: "strength",
-        text: "Non-repudiation: Signer cannot deny signing (mathematical proof exists).",
+        text: "Non-repudiation: A valid signature is evidence that the private key holder signed, assuming the key was not stolen.",
       },
       {
         type: "warning",

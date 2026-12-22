@@ -1,4 +1,5 @@
 import { LessonHeader } from '@/components/learning/LessonHeader';
+import { PlaybackControls } from '@/components/controls/PlaybackControls';
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useExpandedSections } from '@/hooks/useExpandedSections';
@@ -145,19 +146,7 @@ const HMACVisualizer: React.FC<{ steps: HMACStep[]; currentStep: number }> = ({ 
 export const HMACPage = () => {
   const location = useLocation();
 
-  const {
-    steps,
-    currentStep,
-    isPlaying,
-    speed,
-    setSteps,
-    play,
-    pause,
-    reset,
-    nextStep,
-    previousStep,
-    setSpeed,
-  } = useVisualizationStore();
+  const { steps, currentStep, setSteps, play, reset } = useVisualizationStore();
 
   const [key, setKey] = useState('my-secret-key');
   const [message, setMessage] = useState('Hello, World!');
@@ -224,77 +213,7 @@ export const HMACPage = () => {
               </div>
             </div>
 
-            {/* Playback Controls */}
-            {steps.length > 0 && (
-              <div className="glass-card p-4 sm:p-6 space-y-4 sm:space-y-6">
-                <div className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-[var(--accent)] transition-all duration-300"
-                    style={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
-                  />
-                </div>
-
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-0">
-                  <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-center sm:justify-start">
-                    <button
-                      onClick={reset}
-                      aria-label="Reset visualization"
-                      className="p-2 sm:p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 hover:scale-110 active:scale-95"
-                    >
-                      <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--accent)]" />
-                    </button>
-
-                    <button
-                      onClick={previousStep}
-                      disabled={currentStep === 0}
-                      aria-label="Previous step"
-                      className="p-2 sm:p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed text-slate-700 dark:text-slate-300"
-                    >
-                      &larr;
-                    </button>
-
-                    <button
-                      onClick={isPlaying ? pause : play}
-                      className="px-6 sm:px-8 py-3 sm:py-4 bg-[var(--action)] rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all"
-                    >
-                      {isPlaying ? 'Pause' : 'Play'}
-                    </button>
-
-                    <button
-                      onClick={nextStep}
-                      disabled={currentStep >= steps.length - 1}
-                      aria-label="Next step"
-                      className="p-2 sm:p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed text-slate-700 dark:text-slate-300"
-                    >
-                      &rarr;
-                    </button>
-                  </div>
-
-                  <div className="flex items-center gap-3 sm:gap-4 glass-card px-3 sm:px-4 py-2 sm:py-3">
-                    <span className="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400">Speed</span>
-                    <div className="flex items-center gap-1.5 sm:gap-2">
-                      {[0.5, 1, 2, 4].map((s) => (
-                        <button
-                          key={s}
-                          onClick={() => setSpeed(s)}
-                          className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-bold transition-all ${
-                            speed === s
-                              ? 'bg-[var(--action)] text-white'
-                              : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
-                          }`}
-                        >
-                          {s}x
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="text-center text-sm font-mono text-slate-500 dark:text-slate-400">
-                  Step {currentStep + 1} / {steps.length}
-                </div>
-              </div>
-            )}
+            {steps.length > 0 && <PlaybackControls />}
 
             {/* Visualizer */}
             <ErrorBoundary>
@@ -450,9 +369,9 @@ export const HMACPage = () => {
             </EducationalCard>
 
             {/* Interactive Quiz */}
-            <QuizSystem questions={hmacQuizQuestions} title="HMAC Knowledge Check" algorithmId="hmac" />
           </div>
         </div>
+            <QuizSystem questions={hmacQuizQuestions} title="HMAC Knowledge Check" algorithmId="hmac" />
       </div>
     </>
   );

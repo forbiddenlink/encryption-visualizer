@@ -100,7 +100,7 @@ export function generateDHKeyExchangeWithSteps(keySize: 'small' | 'medium' | 'la
     title: 'Alice Chooses Private Key',
     description: `Alice secretly picks a random private key a = ${alicePrivate}. This value is never shared with anyone, not even Bob.`,
     values: { p, g, a: alicePrivate },
-    formula: 'a = random secret (2 < a < p-1)',
+    formula: 'a = random secret (2 ≤ a ≤ p-2)',
     actor: 'alice',
   });
 
@@ -127,7 +127,7 @@ export function generateDHKeyExchangeWithSteps(keySize: 'small' | 'medium' | 'la
     title: 'Bob Chooses Private Key',
     description: `Bob secretly picks a random private key b = ${bobPrivate}. Like Alice, he keeps this value completely private.`,
     values: { p, g, A: alicePublic, b: bobPrivate },
-    formula: 'b = random secret (2 < b < p-1)',
+    formula: 'b = random secret (2 ≤ b ≤ p-2)',
     actor: 'bob',
   });
 

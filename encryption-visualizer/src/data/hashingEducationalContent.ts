@@ -1,7 +1,7 @@
 export const hashingEducationalContent = {
   whatIsHashing: {
     title: "What is Hashing?",
-    content: "A hash function takes an input (or 'message') and returns a fixed-size string of bytes. The output is typically a 'digest' that is unique to each unique input. It is a one-way function, meaning you cannot practically reverse it to get the input from the hash.",
+    content: "A hash function takes an input (or 'message') and returns a fixed-size string of bytes. The output is a fixed-size 'digest'. Collisions exist in theory but should be infeasible to find. It is a one-way function, meaning you cannot practically reverse it to get the input from the hash.",
     icon: "info",
   },
 
@@ -44,7 +44,7 @@ export const hashingEducationalContent = {
       },
       {
         name: "SHA-3",
-        detail: "The latest member of the Secure Hash Algorithm family. standard.",
+        detail: "A newer standard (FIPS 202) with a different design from SHA-2.",
       },
       {
         name: "Bcrypt/Argon2",
@@ -58,7 +58,7 @@ export const hashingEducationalContent = {
     examples: [
       {
         name: "Password Storage",
-        description: "Storing hash(password) instead of the password itself.",
+        description: "Storing a salted, slow password hash instead of the password.",
         icon: "lock",
       },
       {

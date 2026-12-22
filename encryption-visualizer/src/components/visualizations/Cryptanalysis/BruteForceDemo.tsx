@@ -12,17 +12,17 @@ interface BruteForceDemoProps {
 const KEY_SIZE_DATA = [
   { name: 'Caesar', bits: 5, keys: '26', time: '< 1 microsecond', color: 'bg-[var(--accent)]', width: 1 },
   { name: 'DES', bits: 56, keys: '7.2 x 10^16', time: '~1 day', color: 'bg-[var(--accent)]', width: 8 },
-  { name: 'AES-128', bits: 128, keys: '3.4 x 10^38', time: '~10^18 years', color: 'bg-[var(--accent)]', width: 30 },
-  { name: 'AES-256', bits: 256, keys: '1.2 x 10^77', time: '~10^50 years', color: 'bg-[var(--accent)]', width: 100 },
+  { name: 'AES-128', bits: 128, keys: '3.4 x 10^38', time: '~10^19 years', color: 'bg-[var(--accent)]', width: 30 },
+  { name: 'AES-256', bits: 256, keys: '1.2 x 10^77', time: '~10^57 years', color: 'bg-[var(--accent)]', width: 100 },
 ];
 
 const TIMELINE_EVENTS = [
   { label: 'Caesar brute force', time: '0.001 sec', position: 0 },
   { label: 'DES brute force', time: '~1 day', position: 15 },
   { label: 'Age of universe', time: '13.8B years', position: 40 },
-  { label: 'AES-128 brute force', time: '10^18 years', position: 65 },
+  { label: 'AES-128 brute force', time: '10^19 years', position: 65 },
   { label: 'Heat death of universe', time: '~10^100 years', position: 85 },
-  { label: 'AES-256 brute force', time: '10^50 years', position: 75 },
+  { label: 'AES-256 brute force', time: '10^57 years', position: 75 },
 ];
 
 export const BruteForceDemo: React.FC<BruteForceDemoProps> = ({
@@ -143,7 +143,7 @@ export const BruteForceDemo: React.FC<BruteForceDemoProps> = ({
       <div className="glass-card p-4 sm:p-6 space-y-4">
         <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <Shield className="w-4 h-4 text-[var(--accent)]" />
-          Key Size vs Brute Force Time
+          Key Size vs Brute Force Time (at a trillion keys per second)
         </h4>
 
         <div className="space-y-3">

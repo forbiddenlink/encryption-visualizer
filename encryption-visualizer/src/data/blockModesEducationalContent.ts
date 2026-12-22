@@ -108,7 +108,7 @@ This is called the "ECB Penguin" because it was famously demonstrated with a Lin
         parallel: true,
         authenticated: false,
         patternSafe: false,
-        useCase: 'Almost never - only for single blocks or key wrapping',
+        useCase: 'Almost never. For wrapping keys use AES-KW (SP 800-38F).',
       },
       {
         name: 'CBC',
@@ -122,7 +122,7 @@ This is called the "ECB Penguin" because it was famously demonstrated with a Lin
         parallel: true,
         authenticated: true,
         patternSafe: true,
-        useCase: 'TLS, disk encryption, modern protocols',
+        useCase: 'TLS, VPNs, modern protocols',
       },
     ],
   },
@@ -144,7 +144,7 @@ This is called the "ECB Penguin" because it was famously demonstrated with a Lin
       },
       {
         type: 'warning',
-        text: 'GCM nonce reuse is catastrophic - reveals XOR of plaintexts!',
+        text: 'GCM nonce reuse is catastrophic. It reveals the XOR of plaintexts and allows forged tags.',
       },
       {
         type: 'info',
@@ -159,13 +159,13 @@ This is called the "ECB Penguin" because it was famously demonstrated with a Lin
       {
         name: 'HTTPS (TLS 1.3)',
         mode: 'GCM',
-        description: 'AES-GCM is mandatory for TLS 1.3, securing all modern web traffic.',
+        description: 'Every TLS 1.3 implementation normally supports AES-128-GCM. ChaCha20-Poly1305 also protects traffic.',
         icon: 'globe',
       },
       {
         name: 'File Encryption',
-        mode: 'CBC/GCM',
-        description: 'Tools like VeraCrypt, BitLocker use various modes for disk/file encryption.',
+        mode: 'XTS',
+        description: 'VeraCrypt and BitLocker use XTS for disk encryption.',
         icon: 'file',
       },
       {
@@ -193,12 +193,12 @@ This is called the "ECB Penguin" because it was famously demonstrated with a Lin
       },
       {
         mistake: 'Reusing IV/nonce',
-        why: 'CBC: reveals XOR of plaintexts. GCM: catastrophic key recovery possible.',
+        why: 'CBC: reveals when two messages start with the same blocks. GCM: reveals the XOR of plaintexts and lets an attacker forge authentication tags.',
         solution: 'Generate random IV for CBC, use counter or random nonce for GCM',
       },
       {
         mistake: 'CBC without authentication',
-        why: 'Vulnerable to padding oracle attacks (BEAST, POODLE)',
+        why: 'Vulnerable to padding oracle attacks (POODLE, Lucky Thirteen)',
         solution: 'Use GCM, or add HMAC (encrypt-then-MAC)',
       },
       {

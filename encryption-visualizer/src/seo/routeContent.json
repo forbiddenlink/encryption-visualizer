@@ -20,7 +20,7 @@
       "path": "/aes",
       "heading": "AES encryption, step by step",
       "body": [
-        "AES (Advanced Encryption Standard) is a symmetric block cipher. It encrypts 128-bit blocks using a 128, 192 or 256-bit key, and the same key is used to decrypt.",
+        "AES (Advanced Encryption Standard) is a symmetric block cipher. It encrypts 128-bit blocks using a 128, 192 or 256-bit key, and the same key is used to decrypt. The lab on this page uses AES-128.",
         "Each round works on a 4 by 4 byte state. SubBytes replaces every byte using a substitution table, ShiftRows rotates the rows, MixColumns mixes the bytes within each column, and AddRoundKey combines the state with a round key derived from the main key. The final round skips MixColumns.",
         "AES defines how a single block is transformed. How several blocks are chained together is decided by a mode of operation such as CBC or GCM."
       ]

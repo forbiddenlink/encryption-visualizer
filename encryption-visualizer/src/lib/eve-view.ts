@@ -82,7 +82,7 @@ export function describeNewPackets(added: EveItem[], reveal: boolean): string {
     const [item] = added;
     const base = `New packet: ${item.label}.`;
     if (!reveal) return base;
-    return item.visibility === 'hidden' ? `${base} Eve only sees ciphertext.` : `${base} Eve can read it.`;
+    return item.visibility === 'hidden' ? `${base} Eve cannot read it.` : `${base} Eve can read it.`;
   }
   const base = `${added.length} new packets: ${added.map((item) => item.label).join(', ')}.`;
   return reveal ? `${base} Eve can read ${countReadable(added)} of them.` : base;

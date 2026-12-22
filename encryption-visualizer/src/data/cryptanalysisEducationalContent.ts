@@ -23,7 +23,7 @@ export const cryptanalysisEducationalContent = {
       },
       {
         name: 'Vigenere Cipher',
-        description: 'Uses a keyword to shift each letter by a different amount. Resisted frequency analysis for centuries until Kasiski examination was discovered in 1863.',
+        description: 'Uses a keyword to shift each letter by a different amount. Resisted frequency analysis for centuries until Charles Babbage broke it in the 1850s and Friedrich Kasiski published a general attack in 1863.',
         strength: 'moderate',
         keySpace: '26^n (n = key length)',
       },
@@ -33,7 +33,7 @@ export const cryptanalysisEducationalContent = {
   frequencyAnalysis: {
     title: 'Frequency Analysis',
     description: 'The oldest and most elegant cryptanalytic technique.',
-    explanation: `In any language, certain letters appear more often than others. In English, E appears ~12.7% of the time, T ~9.1%, and A ~8.2%. A Caesar or simple substitution cipher preserves these frequencies -- it just shifts them. By counting letter frequencies in the ciphertext and comparing to expected English frequencies, we can determine the key.`,
+    explanation: `In any language, certain letters appear more often than others. In English, E appears ~12.7% of the time, T ~9.1%, and A ~8.2%. A Caesar or simple substitution cipher preserves these frequencies -- it only relabels them. By counting letter frequencies in the ciphertext and comparing to expected English frequencies, we can determine the key.`,
     steps: [
       'Count the frequency of each letter in the ciphertext',
       'Compare the distribution to expected English letter frequencies',
@@ -64,13 +64,13 @@ export const cryptanalysisEducationalContent = {
       {
         algorithm: 'AES-128',
         keyBits: 128,
-        timeToBreak: '~10^18 years (all computers on Earth)',
+        timeToBreak: '~10^19 years at a trillion keys per second',
         verdict: 'Secure for most applications',
       },
       {
         algorithm: 'AES-256',
         keyBits: 256,
-        timeToBreak: '~10^50 years',
+        timeToBreak: '~10^57 years at a trillion keys per second',
         verdict: 'Quantum-resistant, top-secret classified data',
       },
     ],
@@ -124,7 +124,7 @@ export const cryptanalysisEducationalContent = {
       },
       {
         title: 'Mathematical Hardness',
-        detail: 'RSA relies on factoring large primes. Elliptic curve cryptography relies on the discrete logarithm problem. No efficient algorithms are known for these.',
+        detail: 'RSA relies on the difficulty of factoring the product of two large primes. Elliptic curve cryptography relies on the discrete logarithm problem. No efficient algorithms are known for these.',
       },
     ],
   },
@@ -152,7 +152,7 @@ export const cryptanalysisEducationalContent = {
       },
       {
         type: 'warning',
-        text: 'Quantum computers threaten RSA and ECC. Post-quantum algorithms (CRYSTALS-Kyber, CRYSTALS-Dilithium) are being standardized by NIST.',
+        text: 'Quantum computers threaten RSA and ECC. NIST standardized replacements in 2024: ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205).',
       },
       {
         type: 'info',
@@ -216,7 +216,7 @@ export const cryptanalysisEducationalContent = {
         type: 'Reference',
         name: 'OWASP Cryptographic Failures',
         description: 'Common crypto mistakes and how to avoid them in web applications.',
-        url: 'https://owasp.org/Top10/A02_2021-Cryptographic_Failures/',
+        url: 'https://top10.owasp.org/2025/A04_2025-Cryptographic_Failures/',
       },
     ],
   },

@@ -104,7 +104,7 @@ export function generateRSAKeyPairWithSteps(bitSize: 'small' | 'medium' | 'large
     stepNumber: stepNumber++,
     type: 'prime-selection',
     title: 'Select First Prime (p)',
-    description: `Choose a random prime number p. We selected p = ${p}. Prime numbers are the foundation of RSA security.`,
+    description: `Pick a prime at random. This key uses p = ${p}. Real keys use primes of 1024 bits or more.`,
     values: { p },
     formula: 'p = prime number',
   });
@@ -118,7 +118,7 @@ export function generateRSAKeyPairWithSteps(bitSize: 'small' | 'medium' | 'large
     stepNumber: stepNumber++,
     type: 'prime-selection',
     title: 'Select Second Prime (q)',
-    description: `Choose another random prime number q, different from p. We selected q = ${q}. Using two different primes ensures strong encryption.`,
+    description: `Pick a second prime at random. This key uses q = ${q}. It must differ from p, because n = p × p is easy to factor by taking a square root.`,
     values: { p, q },
     formula: 'q = prime number (q ≠ p)',
   });
@@ -129,7 +129,7 @@ export function generateRSAKeyPairWithSteps(bitSize: 'small' | 'medium' | 'large
     stepNumber: stepNumber++,
     type: 'modulus-calculation',
     title: 'Calculate Modulus (n)',
-    description: `Multiply the two primes: n = p × q = ${p} × ${q} = ${n}. This becomes the modulus for both public and private keys.`,
+    description: `Multiply the two primes. n is part of both keys. RSA is safe only while nobody can split n back into p and q.`,
     values: { p, q, n },
     formula: 'n = p × q',
     calculation: `${p} × ${q} = ${n}`,
@@ -141,10 +141,10 @@ export function generateRSAKeyPairWithSteps(bitSize: 'small' | 'medium' | 'large
     stepNumber: stepNumber++,
     type: 'phi-calculation',
     title: "Calculate Euler's Totient φ(n)",
-    description: `Calculate φ(n) = (p-1) × (q-1) = ${p-1} × ${q-1} = ${phi}. This represents the count of numbers less than n that are coprime to n.`,
+    description: `φ(n) counts the numbers from 1 to n that share no factor with n. You need p and q to calculate it, so it stays secret.`,
     values: { p, q, n, phi },
     formula: 'φ(n) = (p-1) × (q-1)',
-    calculation: `(${p}-1) × (${q}-1) = ${p-1} × ${q-1} = ${phi}`,
+    calculation: `${p - 1} × ${q - 1} = ${phi}`,
   });
   
   // Step 5: Choose public exponent e
@@ -161,7 +161,7 @@ export function generateRSAKeyPairWithSteps(bitSize: 'small' | 'medium' | 'large
     stepNumber: stepNumber++,
     type: 'e-selection',
     title: 'Choose Public Exponent (e)',
-    description: `Select e such that 1 < e < φ(n) and gcd(e, φ(n)) = 1. We chose e = ${e}. This ensures e and φ(n) are coprime.`,
+    description: `e must sit between 1 and φ(n) and share no factor with it. Without that, no matching d exists. Real keys almost always use 65537.`,
     values: { p, q, n, phi, e },
     formula: '1 < e < φ(n), gcd(e, φ(n)) = 1',
     calculation: `gcd(${e}, ${phi}) = ${gcd(e, phi)}`,
@@ -173,7 +173,7 @@ export function generateRSAKeyPairWithSteps(bitSize: 'small' | 'medium' | 'large
     stepNumber: stepNumber++,
     type: 'd-calculation',
     title: 'Calculate Private Exponent (d)',
-    description: `Find d such that (d × e) mod φ(n) = 1. We calculated d = ${d}. This is the modular multiplicative inverse of e.`,
+    description: `d undoes e: multiplying them leaves a remainder of 1 when divided by φ(n). The extended Euclidean algorithm finds it quickly.`,
     values: { p, q, n, phi, e, d },
     formula: '(d × e) mod φ(n) = 1',
     calculation: `(${d} × ${e}) mod ${phi} = ${(d * e) % phi}`,
@@ -183,8 +183,8 @@ export function generateRSAKeyPairWithSteps(bitSize: 'small' | 'medium' | 'large
   steps.push({
     stepNumber: stepNumber,
     type: 'complete',
-    title: 'RSA Key Pair Generated!',
-    description: `Public Key: (e=${e}, n=${n}) - Share this openly. Private Key: (d=${d}, n=${n}) - Keep this secret!`,
+    title: 'Your RSA key pair',
+    description: `Anyone can encrypt with the public key. Only the holder of d can decrypt.`,
     values: { p, q, n, phi, e, d },
   });
   

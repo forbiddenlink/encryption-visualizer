@@ -68,7 +68,7 @@ export const SignatureInputPanel: React.FC<SignatureInputPanelProps> = ({ onSign
             onChange={(e) => setMessage(e.target.value)}
             className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[var(--accent)]/50 focus:ring-2 focus:ring-[var(--accent)]/20 transition-all resize-none"
             placeholder="Enter a message to sign..."
-            rows={3}
+            rows={2}
           />
         </div>
 

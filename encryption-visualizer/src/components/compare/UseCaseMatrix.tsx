@@ -68,9 +68,9 @@ const matrix: Record<UseCase, Record<Algorithm, CellInfo>> = {
   },
   'TLS/HTTPS': {
     AES: { suitable: 'recommended', explanation: 'AES-GCM is the bulk cipher in modern TLS.' },
-    RSA: { suitable: 'possible', explanation: 'RSA certificates authenticate the server; RSA key exchange is being phased out for DH.' },
+    RSA: { suitable: 'possible', explanation: 'RSA certificates authenticate the server; TLS 1.3 removed RSA key exchange.' },
     'SHA-256': { suitable: 'recommended', explanation: 'SHA-256 is used in certificate fingerprints and HKDF.' },
-    HMAC: { suitable: 'recommended', explanation: 'HMAC is used in TLS PRF and record MAC.' },
+    HMAC: { suitable: 'recommended', explanation: 'TLS 1.3 uses HMAC in HKDF and Finished messages.' },
     DH: { suitable: 'recommended', explanation: 'ECDHE (Diffie-Hellman over elliptic curves) provides forward secrecy in TLS 1.3.' },
     Signatures: { suitable: 'recommended', explanation: 'Server certificate signatures authenticate the handshake.' },
   },

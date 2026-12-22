@@ -1,5 +1,5 @@
 import { LessonHeader } from '@/components/learning/LessonHeader';
-import { SpeedControl } from '@/components/controls/SpeedControl';
+import { PlaybackControls } from '@/components/controls/PlaybackControls';
 import { useLocation } from 'react-router-dom';
 import { useExpandedSections } from '@/hooks/useExpandedSections';
 import { useAutoAdvance } from '@/hooks/useAutoAdvance';
@@ -32,16 +32,7 @@ export const HashingPage = () => {
   const schemaData = algorithmSchemas.hashing;
 
   // Use global visualization store for playback state
-  const {
-    steps,
-    currentStep,
-    isPlaying,
-    setSteps,
-    setCurrentStep,
-    play,
-    pause,
-    reset,
-  } = useVisualizationStore();
+  const { steps, currentStep, setSteps, setCurrentStep, play, pause, reset } = useVisualizationStore();
 
   // Cast steps to HashStep[] for type safety in this component
   const hashSteps = steps as HashStep[];
@@ -75,54 +66,9 @@ export const HashingPage = () => {
           {/* Input Panel */}
           <HashInputPanel onHash={handleHash} />
 
-      {/* Playback Controls */}
+      {hashSteps.length > 0 && <PlaybackControls />}
       {hashSteps.length > 0 && (
-        <div className="glass-card p-6 space-y-4">
-          <div className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-[var(--accent)] transition-all duration-300"
-              style={{ width: `${((currentStep + 1) / hashSteps.length) * 100}%` }}
-            />
-          </div>
-
-          <div className="flex flex-wrap gap-4 items-center justify-between">
-            <div className="flex items-center gap-3">
-              <button
-                onClick={reset}
-                aria-label="Go to first step"
-                className="p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition-all"
-              >
-                ⏮️
-              </button>
-              <button
-                onClick={() => setCurrentStep(Math.max(0, currentStep - 1))}
-                disabled={currentStep === 0}
-                aria-label="Previous step"
-                className="p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition-all disabled:opacity-30"
-              >
-                ◀️
-              </button>
-              <button
-                onClick={() => (isPlaying ? pause() : play())}
-                aria-label={isPlaying ? 'Pause visualization' : 'Play visualization'}
-                className="px-8 py-3 bg-[var(--action)] rounded-2xl text-white font-bold hover:scale-105 transition-all"
-              >
-                {isPlaying ? '⏸️ Pause' : '▶️ Play'}
-              </button>
-              <button
-                onClick={() => setCurrentStep(Math.min(hashSteps.length - 1, currentStep + 1))}
-                disabled={currentStep >= hashSteps.length - 1}
-                aria-label="Next step"
-                className="p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition-all disabled:opacity-30"
-              >
-                ▶️
-              </button>
-            </div>
-
-            <div className="text-sm font-mono text-slate-500 dark:text-slate-400">
-              Step {currentStep + 1} / {hashSteps.length}
-            </div>
-          </div>
+        <div>
           <label htmlFor="hash-step" className="text-sm font-semibold text-slate-600 dark:text-slate-400 block">
             Jump to step
           </label>
@@ -139,7 +85,6 @@ export const HashingPage = () => {
               <option key={index} value={index}>{index + 1}. {step.title}</option>
             ))}
           </select>
-          <SpeedControl />
         </div>
       )}
 
@@ -287,9 +232,9 @@ export const HashingPage = () => {
           </EducationalCard>
 
           {/* Interactive Quiz */}
-          <QuizSystem questions={hashingQuizQuestions} title="Hashing Knowledge Check" algorithmId="hashing" />
         </div>
       </div>
+          <QuizSystem questions={hashingQuizQuestions} title="Hashing Knowledge Check" algorithmId="hashing" />
     </div>
   </>
   );

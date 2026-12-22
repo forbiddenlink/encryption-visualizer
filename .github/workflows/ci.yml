@@ -24,3 +24,23 @@ jobs:
       - run: cd encryption-visualizer && pnpm run lint
       - run: cd encryption-visualizer && pnpm run test:run
       - run: cd encryption-visualizer && pnpm run build
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.29.0
+          run_install: false
+      - run: cd encryption-visualizer && pnpm install --frozen-lockfile
+      - run: cd encryption-visualizer && pnpm exec playwright install --with-deps chromium
+      - run: cd encryption-visualizer && pnpm run test:e2e --shard=${{ matrix.shard }}/3

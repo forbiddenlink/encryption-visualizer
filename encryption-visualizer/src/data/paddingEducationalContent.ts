@@ -20,7 +20,7 @@ export const paddingEducationalContent = {
       },
       {
         name: "Most Common",
-        description: "PKCS#7 is the standard padding used in TLS, CMS (S/MIME), and most AES implementations. It is defined in RFC 5652.",
+        description: "PKCS#7 is the standard padding in CMS (S/MIME) and most AES-CBC libraries. It is defined in RFC 5652. TLS 1.2 CBC suites use a similar but different scheme, and TLS 1.3 needs none.",
         color: "var(--accent)",
       },
     ],
@@ -41,7 +41,7 @@ export const paddingEducationalContent = {
       },
       {
         name: "Limited Use",
-        description: "Acceptable only when the data length is known in advance or the data is guaranteed to never end with zeros (e.g., null-terminated strings).",
+        description: "Acceptable only when the data length is known in advance or the data is guaranteed to never end with zeros (e.g., text that contains no zero bytes).",
         color: "var(--accent)",
       },
     ],
@@ -83,7 +83,7 @@ export const paddingEducationalContent = {
       },
       {
         name: "Prevention",
-        description: "Use authenticated encryption (AES-GCM) which verifies integrity before decryption. Never reveal padding validity to untrusted parties. Always MAC-then-encrypt or use AEAD.",
+        description: "Use authenticated encryption (AES-GCM) which verifies integrity before decryption. Never reveal padding validity to untrusted parties. Use AEAD. If you must use CBC, encrypt-then-MAC and check the MAC before touching the padding.",
         color: "var(--accent)",
       },
     ],

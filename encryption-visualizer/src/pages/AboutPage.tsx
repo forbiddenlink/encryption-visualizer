@@ -57,6 +57,15 @@ export const AboutPage = () => {
         </p>
       </section>
 
+      <section id="privacy" className="reading-section">
+        <h2 className="section-title text-2xl mb-4">Privacy</h2>
+        <div className="space-y-3 text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p>You don't need an account. The messages, keys and answers you type stay in your browser. So do your progress and quiz history.</p>
+          <p>CryptoViz uses PostHog to count page visits, lessons started and finished, practice results and quiz scores. PostHog stores a random ID in your browser and receives the technical details any web request carries, such as your IP address and browser type. Your screen and clicks are not recorded.</p>
+          <p>If the site breaks, an error report may go to Sentry so it can be fixed.</p>
+        </div>
+      </section>
+
       {/* Contact & Contribute */}
       <section className="reading-section">
         <h2 className="section-title text-2xl mb-4">Get Involved</h2>

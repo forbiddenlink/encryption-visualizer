@@ -1,7 +1,7 @@
 export const passwordHashingEducationalContent = {
   whyNotSha256: {
     title: "Why Not SHA-256 for Passwords?",
-    content: "SHA-256 is designed to be fast -- a modern GPU can compute over 10 billion SHA-256 hashes per second. That speed is great for data integrity checks, but catastrophic for password storage. An attacker can try every 8-character lowercase password in under 3 minutes. Password hashing algorithms are intentionally slow, making brute-force attacks impractical.",
+    content: "SHA-256 is designed to be fast -- a modern GPU can compute over 10 billion SHA-256 hashes per second. That speed is great for data integrity checks, but catastrophic for password storage. An attacker can try every 8-character lowercase password in under 30 seconds. Password hashing algorithms are intentionally slow, making brute-force attacks impractical.",
     icon: "info",
   },
 
@@ -31,7 +31,7 @@ export const passwordHashingEducationalContent = {
     items: [
       {
         name: "Exponential Cost",
-        description: "The cost parameter determines iteration count as 2^cost. Cost 10 = 1,024 iterations. Cost 12 = 4,096. Each increment doubles the time required.",
+        description: "In bcrypt, the cost parameter determines iteration count as 2^cost. Cost 10 = 1,024 iterations. Cost 12 = 4,096. Each increment doubles the time required.",
         color: "var(--accent)",
       },
       {
@@ -52,19 +52,19 @@ export const passwordHashingEducationalContent = {
     list: [
       {
         name: "bcrypt",
-        detail: "The classic choice since 1999. Based on Blowfish cipher. CPU-hard with configurable cost. Maximum 72-byte password length. Still widely used and recommended.",
+        detail: "The classic choice since 1999. Based on Blowfish cipher. CPU-hard with configurable cost. Maximum 72-byte password length. Still common. OWASP now advises it only for legacy systems where Argon2id and scrypt are unavailable, with a work factor of at least 10.",
       },
       {
         name: "scrypt",
-        detail: "Adds memory-hardness to CPU-hardness. Designed to be expensive on GPUs and ASICs by requiring large amounts of RAM. Used by Litecoin and many modern systems.",
+        detail: "Adds memory-hardness to CPU-hardness. Designed to be expensive on GPUs and ASICs by requiring large amounts of RAM. Used by Litecoin and many modern systems. OWASP minimum: N=2^17 (128 MiB), r=8, p=1.",
       },
       {
         name: "Argon2id (Recommended)",
-        detail: "Winner of the 2015 Password Hashing Competition. Combines CPU-hardness, memory-hardness, and parallelism resistance. Argon2id is the recommended variant for most use cases.",
+        detail: "Winner of the 2015 Password Hashing Competition. Combines CPU-hardness, memory-hardness, and parallelism resistance. Argon2id is the recommended variant for most use cases. OWASP minimum: 19 MiB of memory, 2 iterations, parallelism 1.",
       },
       {
         name: "PBKDF2",
-        detail: "NIST-approved standard. Simple iterated HMAC. Lacks memory-hardness, so it is weaker against GPU attacks. Still acceptable when bcrypt/Argon2 are unavailable.",
+        detail: "NIST-approved standard. Simple iterated HMAC. Lacks memory-hardness, so it is weaker against GPU attacks. OWASP advises it when FIPS 140 compliance is required, with at least 600,000 iterations of HMAC-SHA-256.",
       },
     ],
   },
@@ -79,7 +79,7 @@ export const passwordHashingEducationalContent = {
       },
       {
         name: "Scale of the Threat",
-        description: "Rainbow tables for unsalted MD5 covering all 8-character passwords exist and are freely downloadable. They take seconds to search.",
+        description: "Rainbow tables for unsalted MD5 cover large sets of short passwords. A lookup takes minutes or less.",
         color: "var(--accent)",
       },
       {
@@ -102,11 +102,6 @@ export const passwordHashingEducationalContent = {
         name: "Key Derivation",
         description: "Password hashing functions are used to derive encryption keys from passwords (e.g., encrypting a file with a password).",
         icon: "file",
-      },
-      {
-        name: "Token Generation",
-        description: "Password hashing concepts underpin TOTP/HOTP two-factor authentication and password reset token generation.",
-        icon: "link",
       },
     ],
   },

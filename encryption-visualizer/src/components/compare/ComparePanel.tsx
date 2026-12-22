@@ -136,7 +136,7 @@ export const ComparePanel: React.FC<ComparePanelProps> = ({ algorithm }) => {
             Direction
           </div>
           <div className="text-sm font-semibold text-slate-900 dark:text-white">
-            {algorithm === 'hashing' ? 'One-way' : 'Reversible'}
+            {['aes', 'rsa', 'block-modes'].includes(algorithm) ? 'Reversible' : algorithm === 'hashing' ? 'One-way' : 'Not encryption'}
           </div>
         </div>
         <div className="bg-slate-50 dark:bg-cyber-dark p-3 rounded-xl">

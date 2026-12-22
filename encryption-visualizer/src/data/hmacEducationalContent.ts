@@ -10,7 +10,7 @@ export const hmacEducationalContent = {
     items: [
       {
         name: "Length Extension Attacks",
-        description: "With many hash functions (MD5, SHA-1, SHA-256), an attacker who knows Hash(key || message) can compute Hash(key || message || attacker_data) without knowing the key.",
+        description: "With many hash functions (MD5, SHA-1, SHA-256), an attacker who knows Hash(key || message) can compute Hash(key || message || padding || attacker_data), knowing only the length of key and message.",
         color: "var(--accent)",
       },
       {
@@ -56,7 +56,7 @@ export const hmacEducationalContent = {
       },
       {
         name: "Asymmetric Keys (Signatures)",
-        detail: "Only the signer has the private key. Anyone can verify with the public key. Provides non-repudiation -- the signer cannot deny signing.",
+        detail: "Only the signer has the private key. Anyone can verify with the public key. Supports non-repudiation: a valid signature is evidence that the private key holder signed, assuming the key was not stolen.",
       },
       {
         name: "Performance",
@@ -74,7 +74,7 @@ export const hmacEducationalContent = {
     examples: [
       {
         name: "API Authentication",
-        description: "AWS, Stripe, and many APIs use HMAC-SHA256 to sign requests. The server verifies the signature to authenticate the caller.",
+        description: "AWS signs requests and Stripe signs webhooks with HMAC-SHA256. The receiver verifies the signature to authenticate the sender.",
         icon: "lock",
       },
       {
@@ -84,7 +84,7 @@ export const hmacEducationalContent = {
       },
       {
         name: "TLS / SSL",
-        description: "HMAC is used in TLS to verify the integrity of data transmitted over HTTPS connections.",
+        description: "TLS 1.3 uses HMAC in key derivation (HKDF) and Finished messages. Record integrity comes from AEAD.",
         icon: "link",
       },
       {

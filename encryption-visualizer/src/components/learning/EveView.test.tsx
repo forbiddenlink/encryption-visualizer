@@ -147,7 +147,7 @@ describe('EveView wiretap', () => {
         </LazyMotion>,
       );
       expect(screen.getByTestId('eve-packet')).toHaveAttribute('data-visibility', 'hidden');
-      expect(container.querySelector('.eve-live')).toHaveTextContent('New packet: Cert. Eve only sees ciphertext.');
+      expect(container.querySelector('.eve-live')).toHaveTextContent('New packet: Cert. Eve cannot read it.');
       expect(container.textContent).not.toContain('CERT-REAL');
     });
 

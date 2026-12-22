@@ -40,7 +40,7 @@ test('mobile menu reaches the final topic and closes after navigation', async ({
   await panel.getByRole('link', { name: 'Cryptanalysis', exact: true }).click();
   await expect(page).toHaveURL(/\/cryptanalysis$/);
   await expect(panel).toBeHidden();
-  const heading = page.getByRole('heading', { level: 1 });
+  const heading = page.getByRole('heading', { level: 1, name: 'Cryptanalysis Visualizer' });
   await expect(heading).toBeVisible();
   const headingBox = await heading.boundingBox();
   const headerBox = await page.locator('.site-header').boundingBox();

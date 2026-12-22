@@ -54,7 +54,7 @@ export const rsaEducationalContent = {
       },
       {
         type: "info",
-        text: "Minimum recommended key size today is 2048 bits. 4096 bits is better for long-term security.",
+        text: "Use at least 2048 bits (3072 for 128-bit strength). No RSA size resists a large quantum computer, so long-lived data needs post-quantum key exchange.",
       },
     ],
   },
@@ -64,7 +64,7 @@ export const rsaEducationalContent = {
     examples: [
       {
         name: "SSL/TLS Certificates",
-        description: "Authenticating servers and exchanging symmetric keys for HTTPS.",
+        description: "Signing certificates and handshakes for HTTPS. TLS 1.3 no longer uses RSA to exchange keys.",
         icon: "globe",
       },
       {
@@ -86,7 +86,7 @@ export const rsaEducationalContent = {
       {
         mistake: "Using small key sizes",
         why: "Keys under 2048 bits can be factored with modern computing power",
-        solution: "Always use at least 2048-bit keys, preferably 4096-bit for long-term security",
+        solution: "Use at least 2048-bit keys (3072 for 128-bit strength). For long-lived secrets, plan post-quantum key exchange.",
       },
       {
         mistake: "Encrypting large data directly",
@@ -101,7 +101,7 @@ export const rsaEducationalContent = {
       {
         mistake: "Ignoring padding",
         why: "Raw RSA (textbook RSA) is vulnerable to chosen-ciphertext attacks",
-        solution: "Always use OAEP padding (PKCS#1 v2.1) for encryption",
+        solution: "Always use OAEP padding (PKCS#1 v2.2, RFC 8017) for encryption",
       },
     ],
   },

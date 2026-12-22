@@ -1,37 +1,35 @@
-import React, { useMemo } from 'react';
 import type { RSAStep } from '@/lib/types';
-import { m } from 'framer-motion';
-import { Key, Lock, Hash, CheckCircle } from 'lucide-react';
-import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { LessonMode, WorkItOut } from '@/components/learning/WorkItOut';
+import { rsaQuestion } from '@/lib/crypto/rsa-trace';
+import { usePractice } from '@/hooks/usePractice';
+
+type ValueName = 'p' | 'q' | 'n' | 'phi' | 'e' | 'd';
+
+const LEDGER: { name: ValueName; label: string }[] = [
+  { name: 'p', label: 'p' }, { name: 'q', label: 'q' }, { name: 'n', label: 'n' },
+  { name: 'phi', label: 'φ(n)' }, { name: 'e', label: 'e' }, { name: 'd', label: 'd' },
+];
+
+const USED: Partial<Record<RSAStep['type'], ValueName[]>> = {
+  'modulus-calculation': ['p', 'q'],
+  'phi-calculation': ['p', 'q'],
+  'e-selection': ['phi'],
+  'd-calculation': ['phi', 'e'],
+};
+
+const STATE_TEXT = { new: ', new in this step', used: ', used in this step', known: '', hidden: '', later: '' } as const;
 
 interface RSAVisualizerProps {
   steps: RSAStep[];
   currentStep: number;
 }
 
-export const RSAVisualizer: React.FC<RSAVisualizerProps> = ({ steps, currentStep }) => {
-  const prefersReducedMotion = useReducedMotion();
-
-  const transition = useMemo(() =>
-    prefersReducedMotion
-      ? { duration: 0 }
-      : { type: 'spring' as const, stiffness: 400, damping: 40 },
-    [prefersReducedMotion]
-  );
-
-  const itemTransition = useMemo(() =>
-    prefersReducedMotion
-      ? { duration: 0 }
-      : { duration: 0.3 },
-    [prefersReducedMotion]
-  );
+export function RSAVisualizer({ steps, currentStep }: RSAVisualizerProps) {
+  const { practising, changeMode, isSettled, settle } = usePractice();
 
   if (steps.length === 0) {
     return (
       <div className="glass-card p-8 text-center">
-        <div className="inline-block p-4 bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 rounded-2xl mb-4">
-          <Key className="w-12 h-12 text-[var(--accent)]" />
-        </div>
         <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Ready to Generate Keys</h3>
         <p className="text-slate-600 dark:text-slate-400">
           Click "Generate RSA Key Pair" above to see how RSA encryption works step-by-step
@@ -41,139 +39,56 @@ export const RSAVisualizer: React.FC<RSAVisualizerProps> = ({ steps, currentStep
   }
 
   const step = steps[currentStep];
-  
-  const getStepColor = (type: RSAStep['type']) => {
-    switch (type) {
-      case 'prime-selection': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
-      case 'modulus-calculation': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
-      case 'phi-calculation': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
-      case 'e-selection': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
-      case 'd-calculation': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
-      case 'complete': return { bg: 'from-[var(--action)] to-[var(--action-hover)]', text: 'text-[var(--accent)]', border: 'border-[var(--accent)]/30' };
-      default: return { bg: 'from-gray-600 to-gray-500', text: 'text-gray-400', border: 'border-gray-500/30' };
-    }
-  };
+  const values = step.values ?? {};
+  const before = steps[currentStep - 1]?.values ?? {};
+  const question = practising ? rsaQuestion(step) : null;
+  const showResult = !question || isSettled(step);
 
-  const stepColor = getStepColor(step.type);
-
-  const getStepIcon = (type: RSAStep['type']) => {
-    switch (type) {
-      case 'complete': return <CheckCircle className="w-7 h-7 text-white" strokeWidth={2.5} />;
-      case 'prime-selection': return <Hash className="w-7 h-7 text-white" strokeWidth={2.5} />;
-      default: return <Key className="w-7 h-7 text-white" strokeWidth={2.5} />;
-    }
+  const stateOf = (name: ValueName): keyof typeof STATE_TEXT => {
+    if (values[name] === undefined) return 'later';
+    if (before[name] === undefined) return showResult ? 'new' : 'hidden';
+    return USED[step.type]?.includes(name) ? 'used' : 'known';
   };
 
   return (
-    <div className="space-y-6">
-      {/* Step Header */}
-      <m.div
-        key={currentStep}
-        initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 20, filter: "blur(4px)" }}
-        animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
-        exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -20, filter: "blur(4px)" }}
-        transition={transition}
-        className="glass-card p-6 space-y-4"
-      >
-        <div className="flex items-start justify-between">
-          <div className="flex items-center gap-4">
-            <div className={`p-4 bg-gradient-to-br ${stepColor.bg} rounded-2xl shadow-lg`}>
-              {getStepIcon(step.type)}
+    <section aria-label="RSA step" className="glass-card step-card">
+      <header className="step-card-head">
+        <h3>{step.title}</h3>
+        <LessonMode practising={practising} onChange={changeMode} />
+      </header>
+
+      <dl className="rsa-ledger">
+        {LEDGER.map(({ name, label }) => {
+          const state = stateOf(name);
+          return (
+            <div key={name} data-state={state}>
+              <dt>{label}<span className="sr-only">{STATE_TEXT[state]}</span></dt>
+              <dd>
+                {state === 'later' ? <><span aria-hidden="true">·</span><span className="sr-only">not calculated yet</span></>
+                  : state === 'hidden' ? <><span aria-hidden="true">?</span><span className="sr-only">not worked out yet</span></>
+                    : values[name]}
+              </dd>
             </div>
-            <div>
-              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">{step.title}</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 font-semibold mt-1">
-                Step {step.stepNumber + 1} of {steps.length}
-              </p>
-            </div>
-          </div>
-        </div>
+          );
+        })}
+      </dl>
 
-        <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{step.description}</p>
-
-        {step.formula && (
-          <div className={`bg-slate-50 dark:bg-cyber-dark p-4 border-2 ${stepColor.border} rounded-xl`}>
-            <div className="text-xs text-slate-500 dark:text-slate-400 font-semibold mb-1">FORMULA:</div>
-            <div className={`text-lg font-mono font-bold ${stepColor.text}`}>
-              {step.formula}
-            </div>
-          </div>
-        )}
-
-        {step.calculation && (
-          <div className="bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-4 rounded-xl">
-            <div className="text-xs text-slate-500 dark:text-slate-400 font-semibold mb-1">CALCULATION:</div>
-            <div className="text-base font-mono text-slate-800 dark:text-slate-200">{step.calculation}</div>
-          </div>
-        )}
-      </m.div>
-
-      {/* Values Display */}
-      {step.values && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-          {Object.entries(step.values).map(([key, value]) => (
-            <m.div
-              key={key}
-              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.9 }}
-              animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
-              transition={itemTransition}
-              className="glass-card p-4 text-center"
-            >
-              <div className="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase mb-2">{key}</div>
-              <div className={`text-2xl font-bold font-mono ${stepColor.text}`}>{value}</div>
-            </m.div>
-          ))}
-        </div>
+      {question && (
+        <WorkItOut key={`${currentStep}-${values.n}`} question={question} settled={showResult} onSettle={() => settle(step)} />
+      )}
+      {showResult && (
+        <>
+          <p className="step-card-text">{step.description}</p>
+          {step.calculation && <p className="rsa-calculation">{step.calculation}</p>}
+        </>
       )}
 
-      {/* Key Pair Display (for final step) */}
-      {step.type === 'complete' && step.values && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="glass-card p-6 border-2 border-[var(--accent)]/30">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 bg-[var(--action)] rounded-xl">
-                <Lock className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h4 className="text-lg font-bold text-slate-900 dark:text-white">Public Key</h4>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Share this openly</p>
-              </div>
-            </div>
-            <div className="space-y-2">
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-slate-600 dark:text-slate-400">e:</span>
-                <span className="text-lg font-mono font-bold text-[var(--accent)]">{step.values.e}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-slate-600 dark:text-slate-400">n:</span>
-                <span className="text-lg font-mono font-bold text-[var(--accent)]">{step.values.n}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="glass-card p-6 border-2 border-[var(--accent)]/30">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 bg-[var(--action)] rounded-xl">
-                <Key className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h4 className="text-lg font-bold text-slate-900 dark:text-white">Private Key</h4>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Keep this secret!</p>
-              </div>
-            </div>
-            <div className="space-y-2">
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-slate-600 dark:text-slate-400">d:</span>
-                <span className="text-lg font-mono font-bold text-[var(--accent)]">{step.values.d}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-slate-600 dark:text-slate-400">n:</span>
-                <span className="text-lg font-mono font-bold text-[var(--accent)]">{step.values.n}</span>
-              </div>
-            </div>
-          </div>
-        </div>
+      {step.type === 'complete' && (
+        <dl className="rsa-keys">
+          <div><dt>Public key, share it</dt><dd>e = {values.e}, n = {values.n}</dd></div>
+          <div><dt>Private key, keep it secret</dt><dd>d = {values.d}, n = {values.n}</dd></div>
+        </dl>
       )}
-    </div>
+    </section>
   );
-};
+}

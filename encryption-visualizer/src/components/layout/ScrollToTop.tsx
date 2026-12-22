@@ -22,13 +22,24 @@ export const ScrollToTop: React.FC = () => {
       window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerHeight - 16), behavior });
       return true;
     };
-    // Route transitions and lazy lessons can mount the destination after this effect.
-    if (scrollToTarget()) return;
-    const observer = new MutationObserver(() => {
-      if (scrollToTarget()) observer.disconnect();
+    // Lazy lessons can mount the target late, and the page above it can still change height.
+    // Keep aligning until the page settles or the reader takes over.
+    const observer = new ResizeObserver(() => { scrollToTarget(); });
+    const stop = (): void => observer.disconnect();
+    const mounts = new MutationObserver(() => {
+      if (scrollToTarget()) mounts.disconnect();
     });
-    observer.observe(document.body, { childList: true, subtree: true });
-    return () => observer.disconnect();
+    if (!scrollToTarget()) mounts.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body);
+    const settled = window.setTimeout(stop, 1500);
+    const takeovers = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+    takeovers.forEach((name) => window.addEventListener(name, stop, { once: true, passive: true }));
+    return () => {
+      stop();
+      mounts.disconnect();
+      window.clearTimeout(settled);
+      takeovers.forEach((name) => window.removeEventListener(name, stop));
+    };
   }, [pathname, hash, key, reduceMotion]);
 
   return null;

@@ -73,11 +73,11 @@ export const ComparePage = () => {
 
       {/* Comparison Table */}
       <ComparisonExperiment key={`${leftAlgorithm}-${rightAlgorithm}`} />
-      <div className="glass-card p-4 sm:p-6 overflow-x-auto">
+      <div className="glass-card p-4 sm:p-6">
         <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">
           Feature Comparison
         </h3>
-        <table className="w-full text-sm">
+        <table className="w-full table-fixed break-words text-sm">
           <thead>
             <tr className="border-b border-slate-200 dark:border-slate-700">
               <th className="text-left py-3 pr-4 text-slate-500 dark:text-slate-400 font-semibold">Feature</th>
@@ -172,7 +172,7 @@ function getSpeed(alg: ComparableAlgorithm): string {
 function getUseCase(alg: ComparableAlgorithm): string {
   const cases: Record<ComparableAlgorithm, string> = {
     aes: 'Bulk data encryption',
-    rsa: 'Key exchange, signatures',
+    rsa: 'Signatures, key wrapping',
     hashing: 'Integrity, passwords',
     signatures: 'Authentication, documents',
     'diffie-hellman': 'Secure key exchange',

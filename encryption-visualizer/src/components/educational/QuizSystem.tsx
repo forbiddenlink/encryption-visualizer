@@ -3,6 +3,8 @@ import { m, AnimatePresence } from 'framer-motion';
 import { ChevronRight, Zap } from 'lucide-react';
 import { QuizQuestion } from './QuizQuestion';
 import { QuizResults } from './QuizResults';
+import { shuffle, shuffleOptions } from '@/lib/quiz';
+import { track } from '@/lib/analytics';
 import { useProgressStore } from '@/store/progressStore';
 import type { QuizQuestion as QuizQuestionType } from '@/lib/types';
 
@@ -18,11 +20,6 @@ const DIFFICULTY_TIERS: { difficulty: QuizQuestionType['difficulty']; count: num
     { difficulty: 'intermediate', count: 4 },
     { difficulty: 'advanced', count: 3 },
 ];
-
-/** Shuffle array and take up to `count` items */
-const shuffleAndSlice = (arr: QuizQuestionType[], count: number): QuizQuestionType[] => {
-    return [...arr].sort(() => Math.random() - 0.5).slice(0, count);
-};
 
 /**
  * Build a quiz with difficulty progression:
@@ -45,7 +42,7 @@ const buildQuiz = (questions: QuizQuestionType[], maxSize: number): QuizQuestion
     for (const tier of DIFFICULTY_TIERS) {
         const pool = byDifficulty[tier.difficulty] ?? [];
         const take = Math.min(tier.count, pool.length, remaining);
-        selected.push(...shuffleAndSlice(pool, take));
+        selected.push(...shuffle(pool).slice(0, take));
         remaining -= take;
     }
 
@@ -53,7 +50,7 @@ const buildQuiz = (questions: QuizQuestionType[], maxSize: number): QuizQuestion
     if (remaining > 0) {
         const selectedIds = new Set(selected.map((q) => q.id));
         const leftover = questions.filter((q) => !selectedIds.has(q.id));
-        selected.push(...shuffleAndSlice(leftover, remaining));
+        selected.push(...shuffle(leftover).slice(0, remaining));
     }
 
     return selected;
@@ -66,7 +63,7 @@ const buildReviewQuiz = (
 ): QuizQuestionType[] => {
     const idSet = new Set(questionIds);
     const matched = questions.filter((q) => idSet.has(q.id));
-    return [...matched].sort(() => Math.random() - 0.5);
+    return shuffle(matched);
 };
 
 export const QuizSystem: React.FC<QuizSystemProps> = ({
@@ -96,10 +93,10 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
         if (isReviewMode && algorithmId) {
             const missedIds = getMissedQuestions(algorithmId);
             if (missedIds.length > 0) {
-                return buildReviewQuiz(questions, missedIds);
+                return buildReviewQuiz(questions, missedIds).map(shuffleOptions);
             }
         }
-        return buildQuiz(questions, QUIZ_SIZE);
+        return buildQuiz(questions, QUIZ_SIZE).map(shuffleOptions);
     }, [questions, quizKey, isReviewMode, algorithmId, getMissedQuestions]);
 
     // Save score when quiz is completed
@@ -136,6 +133,7 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
     const handleSelectOption = (index: number) => {
         setSelectedOption(index);
         setIsSubmitted(true);
+        if (currentQuestionIndex === 0) track('quiz_started', { lesson: algorithmId ?? 'unknown', review: isReviewMode });
 
         const isCorrect = index === currentQuestion.correct;
 
@@ -165,6 +163,7 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
             setIsSubmitted(false);
         } else {
             setIsCompleted(true);
+            track('quiz_finished', { lesson: algorithmId ?? 'unknown', review: isReviewMode, score, questions: shuffledQuestions.length });
         }
     };
 

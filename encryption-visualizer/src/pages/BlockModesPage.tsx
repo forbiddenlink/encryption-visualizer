@@ -1,4 +1,5 @@
 import { LessonHeader } from '@/components/learning/LessonHeader';
+import { PlaybackControls } from '@/components/controls/PlaybackControls';
 import { EveView } from '@/components/learning/EveView';
 import { blockModeEveItems, BLOCK_MODES_EVE_FOOTNOTE } from '@/lib/eve-view-items';
 import { useState } from 'react';
@@ -19,19 +20,7 @@ import {
 } from '@/lib/crypto/block-modes';
 import { useVisualizationStore } from '@/store/visualizationStore';
 import type { BlockModeStep } from '@/lib/types';
-import {
-  Layers,
-  Info,
-  AlertTriangle,
-  CheckCircle,
-  Globe,
-  XCircle,
-  Lightbulb,
-  ExternalLink,
-  Shield,
-  FileText,
-  Database,
-} from 'lucide-react';
+import { Info, AlertTriangle, CheckCircle, Globe, XCircle, Lightbulb, ExternalLink, Shield, FileText, Database } from 'lucide-react';
 import { QuizSystem } from '@/components/educational/QuizSystem';
 import { blockModesQuizQuestions } from '@/data/quizzes/blockModesQuiz';
 import { EducationalCard } from '@/components/educational/EducationalCard';
@@ -47,19 +36,7 @@ const iconMap = {
 };
 
 export const BlockModesPage = () => {
-  const {
-    steps,
-    currentStep,
-    isPlaying,
-    speed,
-    setSteps,
-    play,
-    pause,
-    reset,
-    nextStep,
-    previousStep,
-    setSpeed,
-  } = useVisualizationStore();
+  const { steps, currentStep, setSteps, play, reset } = useVisualizationStore();
 
   const [activeMode, setActiveMode] = useState<BlockMode>('ecb');
   const [plaintext, setPlaintext] = useState('Hello World! This is a test message for block cipher modes.');
@@ -126,8 +103,6 @@ export const BlockModesPage = () => {
     <div className="space-y-6 sm:space-y-8">
       <LessonHeader slug="block-modes" title="Block Cipher Modes" description="Compare ECB, CBC, and GCM encryption modes" />
 
-      <p className="text-sm text-slate-600 dark:text-slate-400">Lab scope: XOR-only blocks, a fixed demonstration IV, and a keyed FNV-1a tag illustrate mode structure. This is not AES or secure AES-GCM; the CBC simulation can repeat blocks and the toy tag can collide.</p>
-
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
         {/* Left Column: Input & Visualization */}
@@ -170,7 +145,7 @@ export const BlockModesPage = () => {
                   onChange={(e) => { setPlaintext(e.target.value); setInputError(''); }}
                   maxLength={MAX_VISUALIZATION_BYTES}
                   className="w-full px-4 py-3 bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white font-mono text-sm resize-none focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-                  rows={3}
+                  rows={2}
                   placeholder="Enter message to encrypt..."
                 />
               </div>
@@ -219,96 +194,7 @@ export const BlockModesPage = () => {
             </div>
           </div>
 
-          {/* Playback Controls */}
-          {steps.length > 0 && (
-            <div className="glass-card p-4 sm:p-6 space-y-4 sm:space-y-6">
-              {/* Progress Bar */}
-              <div className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-                <div
-                  className={`h-full transition-all duration-300 ${
-                    activeMode === 'ecb'
-                      ? 'bg-[var(--danger)]'
-                      : activeMode === 'cbc'
-                        ? 'bg-[var(--accent)]'
-                        : 'bg-[var(--success)]'
-                  }`}
-                  style={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
-                />
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-0">
-                <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-center sm:justify-start">
-                  <button
-                    onClick={reset}
-                      aria-label="Reset visualization"
-                    className="p-2 sm:p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 hover:scale-110 active:scale-95"
-                  >
-                    <Layers className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--accent)]" />
-                  </button>
-
-                  <button
-                    onClick={previousStep}
-                    disabled={currentStep === 0}
-                    aria-label="Previous step"
-                    className="p-2 sm:p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed text-slate-700 dark:text-slate-300"
-                  >
-                    &larr;
-                  </button>
-
-                  <button
-                    onClick={isPlaying ? pause : play}
-                    className={`px-6 sm:px-8 py-3 sm:py-4 rounded-2xl text-white font-bold hover:scale-105 active:scale-95 transition-all ${
-                      activeMode === 'ecb'
-                        ? 'bg-red-700'
-                        : activeMode === 'cbc'
-                          ? 'bg-[var(--accent)]'
-                          : 'bg-[var(--success)]'
-                    }`}
-                  >
-                    {isPlaying ? 'Pause' : 'Play'}
-                  </button>
-
-                  <button
-                    onClick={nextStep}
-                    disabled={currentStep >= steps.length - 1}
-                    aria-label="Next step"
-                    className="p-2 sm:p-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed text-slate-700 dark:text-slate-300"
-                  >
-                    &rarr;
-                  </button>
-                </div>
-
-                <div className="flex items-center gap-3 sm:gap-4 glass-card px-3 sm:px-4 py-2 sm:py-3">
-                  <span className="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400">
-                    Speed
-                  </span>
-                  <div className="flex items-center gap-1.5 sm:gap-2">
-                    {[0.5, 1, 2, 4].map((s) => (
-                      <button
-                        key={s}
-                        onClick={() => setSpeed(s)}
-                        className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-bold transition-all ${
-                          speed === s
-                            ? activeMode === 'ecb'
-                              ? 'bg-red-700 text-white'
-                              : activeMode === 'cbc'
-                                ? 'bg-[var(--action)] text-white'
-                                : 'bg-green-700 text-white'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
-                        }`}
-                      >
-                        {s}x
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="text-center text-sm font-mono text-slate-500 dark:text-slate-400">
-                Step {currentStep + 1} / {steps.length}
-              </div>
-            </div>
-          )}
+          {steps.length > 0 && <PlaybackControls />}
 
           {steps.length > 0 && <EveView items={blockModeEveItems(blockModeSteps, currentStep)} footnote={BLOCK_MODES_EVE_FOOTNOTE} endpoints={{ sender: 'Sender', receiver: 'Receiver' }} />}
 
@@ -594,13 +480,13 @@ export const BlockModesPage = () => {
           </EducationalCard>
 
           {/* Interactive Quiz */}
+        </div>
+      </div>
           <QuizSystem
             questions={blockModesQuizQuestions}
             title="Block Modes Knowledge Check"
             algorithmId="block-modes"
           />
-        </div>
-      </div>
 
       <ErrorBoundary>
         <EcbImageDemo />

@@ -41,7 +41,7 @@ export const pqAlgorithms: PQAlgorithm[] = [
   {
     id: 'signatures',
     name: 'Signatures',
-    parameters: 'RSA-2048 / ECDSA P-256',
+    parameters: 'RSA-2048',
     lesson: '/signatures',
     attack: 'shor',
     classicalBits: 112,

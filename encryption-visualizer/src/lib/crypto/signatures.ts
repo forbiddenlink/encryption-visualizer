@@ -91,7 +91,7 @@ export function signMessageWithSteps(
     stepNumber: stepNumber++,
     type: 'sign-hash',
     title: 'Sign the Hash',
-    description: `Encrypt the hash using your PRIVATE key. This is the opposite of normal RSA encryption! Only the private key holder can create this signature.`,
+    description: `Apply your PRIVATE exponent d to the hash. This is textbook RSA: real schemes such as RSA-PSS add randomized padding, and ECDSA does not encrypt anything. Only the private key holder can create this signature.`,
     values: {
       messageHash,
       signature,
@@ -179,8 +179,8 @@ export function verifySignatureWithSteps(
   steps.push({
     stepNumber: stepNumber++,
     type: 'decrypt-signature',
-    title: 'Decrypt Signature',
-    description: `Use the sender's PUBLIC key to decrypt the signature. This reveals the hash that was originally signed.`,
+    title: 'Apply Public Key',
+    description: `Raise the signature to the sender's PUBLIC exponent e. In textbook RSA this recovers the number that was signed. Real schemes run a verification check that only answers valid or invalid.`,
     values: {
       signature,
       decryptedHash: decryptedHashNum.toString(16),
@@ -198,7 +198,7 @@ export function verifySignatureWithSteps(
     stepNumber: stepNumber++,
     type: 'compare-hashes',
     title: 'Compare Hashes',
-    description: `Compare the decrypted hash (${decryptedHashNum}) with the calculated hash (${expectedHashNum}).`,
+    description: `Compare the recovered value (${decryptedHashNum}) with the calculated hash (${expectedHashNum}).`,
     values: {
       messageHash,
       decryptedHash: decryptedHashNum.toString(16),

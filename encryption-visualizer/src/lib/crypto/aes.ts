@@ -5,7 +5,7 @@
  */
 
 // S-Box lookup table (Rijndael S-box)
-const S_BOX = [
+export const S_BOX = [
   0x63, 0x7c, 0x77, 0x7b, 0xf2, 0x6b, 0x6f, 0xc5, 0x30, 0x01, 0x67, 0x2b, 0xfe, 0xd7, 0xab, 0x76,
   0xca, 0x82, 0xc9, 0x7d, 0xfa, 0x59, 0x47, 0xf0, 0xad, 0xd4, 0xa2, 0xaf, 0x9c, 0xa4, 0x72, 0xc0,
   0xb7, 0xfd, 0x93, 0x26, 0x36, 0x3f, 0xf7, 0xcc, 0x34, 0xa5, 0xe5, 0xf1, 0x71, 0xd8, 0x31, 0x15,
@@ -104,7 +104,7 @@ export function shiftRows(state: number[][]): number[][] {
 /**
  * Galois Field (2^8) multiplication
  */
-function gmul(a: number, b: number): number {
+export function gmul(a: number, b: number): number {
   let p = 0;
   let hiBitSet;
   
@@ -123,26 +123,24 @@ function gmul(a: number, b: number): number {
   return p;
 }
 
+/** Fixed MixColumns matrix, FIPS 197 section 5.1.3. */
+export const MIX_MATRIX = [
+  [2, 3, 1, 1],
+  [1, 2, 3, 1],
+  [1, 1, 2, 3],
+  [3, 1, 1, 2],
+];
+
 /**
  * MixColumns transformation
  * Multiplies each column by the fixed MixColumns matrix
  */
 export function mixColumns(state: number[][]): number[][] {
-  const newState: number[][] = [[], [], [], []];
-  
-  for (let col = 0; col < 4; col++) {
-    const s0 = state[0][col];
-    const s1 = state[1][col];
-    const s2 = state[2][col];
-    const s3 = state[3][col];
-    
-    newState[0][col] = gmul(s0, 2) ^ gmul(s1, 3) ^ s2 ^ s3;
-    newState[1][col] = s0 ^ gmul(s1, 2) ^ gmul(s2, 3) ^ s3;
-    newState[2][col] = s0 ^ s1 ^ gmul(s2, 2) ^ gmul(s3, 3);
-    newState[3][col] = gmul(s0, 3) ^ s1 ^ s2 ^ gmul(s3, 2);
-  }
-  
-  return newState;
+  return MIX_MATRIX.map((coefficients) =>
+    [0, 1, 2, 3].map((col) =>
+      coefficients.reduce((sum, coefficient, row) => sum ^ gmul(state[row][col], coefficient), 0)
+    )
+  );
 }
 
 export function addRoundKey(state: number[][], roundKey: number[][]): number[][] {
@@ -242,7 +240,7 @@ export function encryptAESWithSteps(plaintext: string, key: string): AESStep[] {
       stepNumber: stepNumber++,
       type: 'subBytes',
       title: `Round ${round}: SubBytes`,
-      description: 'Non-linear substitution step. Each byte is replaced with another byte using the Rijndael S-box lookup table.',
+      description: 'Each byte is swapped for another using a fixed lookup table, the S-box. It is the only step in the round that is not linear.',
       state: state.map(row => [...row]),
       roundNumber: round,
     });
@@ -253,7 +251,7 @@ export function encryptAESWithSteps(plaintext: string, key: string): AESStep[] {
       stepNumber: stepNumber++,
       type: 'shiftRows',
       title: `Round ${round}: ShiftRows`,
-      description: 'Transposition step. Rows are cyclically shifted left: Row 0 by 0, Row 1 by 1, Row 2 by 2, Row 3 by 3 bytes.',
+      description: 'Each row moves left by its row number: 0, 1, 2, then 3 places. Bytes that fall off the left come back on the right.',
       state: state.map(row => [...row]),
       roundNumber: round,
     });
@@ -264,7 +262,7 @@ export function encryptAESWithSteps(plaintext: string, key: string): AESStep[] {
       stepNumber: stepNumber++,
       type: 'mixColumns',
       title: `Round ${round}: MixColumns`,
-      description: 'Mixing operation using Galois Field (GF(2⁸)) multiplication. Each column is multiplied by a fixed matrix.',
+      description: 'Each column is multiplied by a fixed matrix, so every byte out depends on all four bytes in. The arithmetic is in GF(2⁸), where adding is XOR.',
       state: state.map(row => [...row]),
       roundNumber: round,
     });
@@ -288,7 +286,7 @@ export function encryptAESWithSteps(plaintext: string, key: string): AESStep[] {
     stepNumber: stepNumber++,
     type: 'subBytes',
     title: 'Round 10: SubBytes (Final Round)',
-    description: 'Final SubBytes transformation. The last round omits MixColumns.',
+    description: 'The last round swaps bytes through the S-box as before, but it leaves out MixColumns.',
     state: state.map(row => [...row]),
     roundNumber: 10,
   });
@@ -298,7 +296,7 @@ export function encryptAESWithSteps(plaintext: string, key: string): AESStep[] {
     stepNumber: stepNumber++,
     type: 'shiftRows',
     title: 'Round 10: ShiftRows (Final Round)',
-    description: 'Final ShiftRows transformation.',
+    description: 'The rows move left one last time.',
     state: state.map(row => [...row]),
     roundNumber: 10,
   });
@@ -308,7 +306,7 @@ export function encryptAESWithSteps(plaintext: string, key: string): AESStep[] {
     stepNumber: stepNumber,
     type: 'final',
     title: 'Final Ciphertext',
-    description: 'XOR with the final round key (Round 10) to produce the encrypted ciphertext. Encryption complete!',
+    description: 'XOR with round key 10. The result is the ciphertext.',
     state: state.map(row => [...row]),
     roundKey: roundKeys[10].map(row => [...row]),
     roundNumber: 10,
