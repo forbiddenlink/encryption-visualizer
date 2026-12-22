@@ -48,7 +48,7 @@ for (const width of [1440, 390]) {
       const previous = page.getByRole('button', { name: /^(?:Go to )?Previous step$/i }).first();
       await previous.click();
       await expect(previous).toBeDisabled();
-      await page.getByRole('button', { name: '4x', exact: true }).first().click();
+      await page.getByRole('combobox', { name: 'Playback speed' }).selectOption('4');
       await page.getByRole('button', { name: /^Play(?: visualization)?$/ }).first().click();
       await expect(page.getByRole('button', { name: /^Pause(?: visualization)?$/ }).first()).toBeVisible();
       await pause(page);

@@ -28,7 +28,7 @@ test.describe('Navigation', () => {
 
   test('should toggle theme', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('radio', { name: 'Dark mode' })).toBeChecked();
+    await expect(page.getByRole('radio', { name: 'System theme' })).toBeChecked();
     await page.getByRole('radio', { name: 'Light mode' }).click();
     await expect(page.getByRole('radio', { name: 'Light mode' })).toBeChecked();
   });

@@ -59,7 +59,7 @@ for (const width of [1440, 390]) {
     await expect(page.getByText('54da50e8', { exact: true })).toBeVisible();
     await jump.selectOption('70');
     await expect(page.getByText('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad', { exact: true })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Next step', exact: true })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Go to next step', exact: true })).toBeDisabled();
     for (const message of ['', '😀'.repeat(16)]) {
       await input.fill(message);
       await page.getByRole('button', { name: 'Hash It!', exact: true }).click();

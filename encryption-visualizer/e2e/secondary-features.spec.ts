@@ -33,7 +33,7 @@ for (const width of [1440, 390]) {
     await input.fill('42');
     await page.getByRole('button', { name: 'Encrypt', exact: true }).click();
     await page.getByRole('button', { name: 'Decrypt with Private Key' }).click();
-    await expect(page.getByRole('heading', { name: 'Decrypted Message' })).toBeVisible();
+    await expect(page.getByText(/^Decrypted: .* = 42, the number you started with\.$/)).toBeVisible();
     await expect(page.getByRole('alert')).toHaveCount(0);
     await capture(page, 'rsa', 'round-trip', width);
   });
