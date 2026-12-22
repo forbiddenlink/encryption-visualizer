@@ -8,6 +8,7 @@ import { ROUTES } from './routes';
 // HTTP 200 (a soft 404 that search engines can index).
 const config = JSON.parse(readFileSync(resolve(__dirname, '../../../vercel.json'), 'utf8')) as {
   rewrites: { source: string; destination: string }[];
+  headers: { headers: { key: string; value: string }[] }[];
 };
 
 // Each real route is rewritten to its own prerendered file (dist/<route>/index.html).
@@ -35,5 +36,17 @@ describe('vercel.json SPA rewrites', () => {
 
   it.each(['/zzz', '/zzz-nope', '/aes/extra', '/Aes'])('does not rewrite %s (real 404)', (url) => {
     expect(isRewritten(url)).toBe(false);
+  });
+});
+
+describe('vercel.json security policy', () => {
+  it('is enforced and lets PostHog and Sentry through', () => {
+    const headers = config.headers.flatMap((rule) => rule.headers);
+    const policy = headers.find((header) => header.key === 'Content-Security-Policy')?.value ?? '';
+    const directive = (name: string) => policy.split('; ').find((part) => part.startsWith(`${name} `));
+    expect(directive('script-src')).toContain('https://us-assets.i.posthog.com');
+    expect(directive('connect-src')).toContain('https://us-assets.i.posthog.com');
+    expect(directive('connect-src')).toContain('https://us.i.posthog.com');
+    expect(directive('connect-src')).toContain('https://*.ingest.us.sentry.io');
   });
 });
