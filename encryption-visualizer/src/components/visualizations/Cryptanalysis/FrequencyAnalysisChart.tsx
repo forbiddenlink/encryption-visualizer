@@ -68,7 +68,9 @@ export const FrequencyAnalysisChart: React.FC<FrequencyAnalysisChartProps> = ({
         </div>
       </div>
 
-      <div className="overflow-x-auto">
+      {/* Keyboard users need focus here to scroll the chart. */}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+      <div className="overflow-x-auto" role="region" aria-label="Letter frequency chart" tabIndex={0}>
         <svg
           width={chartWidth + padding.left + padding.right}
           height={chartHeight + padding.top + padding.bottom}
@@ -187,7 +189,7 @@ export const FrequencyAnalysisChart: React.FC<FrequencyAnalysisChartProps> = ({
               <div className="text-[10px] text-slate-500 dark:text-slate-400">
                 {d.count}x ({totalLetters > 0 ? ((d.count / totalLetters) * 100).toFixed(1) : 0}%)
               </div>
-              <div className="text-[10px] text-blue-500 dark:text-blue-400">
+              <div className="text-[10px] text-blue-700 dark:text-blue-400">
                 #{idx + 1} most frequent
               </div>
             </div>

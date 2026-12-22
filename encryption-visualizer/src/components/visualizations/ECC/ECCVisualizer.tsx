@@ -35,7 +35,7 @@ export const ECCVisualizer: React.FC<ECCVisualizerProps> = ({ steps, currentStep
         </div>
         <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Ready to Explore ECC</h3>
         <p className="text-slate-600 dark:text-slate-400">
-          Click "Generate ECC Key Pair" above to see how elliptic curve cryptography works step-by-step
+          Pick a curve size above to see how elliptic curve cryptography works step-by-step
         </p>
       </div>
     );

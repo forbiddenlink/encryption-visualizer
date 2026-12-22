@@ -30,8 +30,8 @@ function applyTheme(theme: Theme) {
 export const useThemeStore = create<ThemeStore>()(
   persist(
     (set) => ({
-      theme: 'dark',
-      resolvedTheme: 'dark',
+      theme: 'system',
+      resolvedTheme: getSystemTheme(),
 
       setTheme: (theme: Theme) => {
         const resolved = applyTheme(theme);
@@ -54,12 +54,12 @@ if (typeof window !== 'undefined') {
     const stored = localStorage.getItem('cryptoviz-theme');
     if (stored) {
       const parsed = JSON.parse(stored);
-      applyTheme(parsed.state?.theme || 'dark');
+      applyTheme(parsed.state?.theme || 'system');
     } else {
-      applyTheme('dark');
+      applyTheme('system');
     }
   } catch {
-    applyTheme('dark');
+    applyTheme('system');
   }
 
   // Listen for system theme changes (using named function for proper cleanup)

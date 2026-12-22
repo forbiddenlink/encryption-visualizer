@@ -118,7 +118,7 @@ export const DHPlayground: React.FC = () => {
             </m.div>
           </div>
 
-          <div className="bg-[var(--accent)]/10 rounded-lg p-3 space-y-1">
+          <div className="bg-[var(--surface)] rounded-lg p-3 space-y-1">
             <div className="text-xs text-slate-500 dark:text-slate-400">
               Shared Secret: s = B^a mod p
             </div>
@@ -190,7 +190,7 @@ export const DHPlayground: React.FC = () => {
             </m.div>
           </div>
 
-          <div className="bg-[var(--accent)]/10 rounded-lg p-3 space-y-1">
+          <div className="bg-[var(--surface)] rounded-lg p-3 space-y-1">
             <div className="text-xs text-slate-500 dark:text-slate-400">
               Shared Secret: s = A^b mod p
             </div>

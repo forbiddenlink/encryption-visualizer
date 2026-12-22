@@ -24,7 +24,7 @@ export const PathRouteGlyph = ({
         <span>Route Topology</span>
         <span>{count} Milestones</span>
       </div>
-      <div className="flex items-center gap-2 overflow-x-auto py-1 scrollbar-none">
+      <div className="flex flex-wrap items-center gap-2 py-1">
         {modules.map((module, index) => {
           const isComplete = completedModuleIds.includes(module.id);
           const isLast = index === count - 1;

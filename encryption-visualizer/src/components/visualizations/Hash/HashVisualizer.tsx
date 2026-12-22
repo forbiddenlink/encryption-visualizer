@@ -49,9 +49,6 @@ export const HashVisualizer: React.FC<HashVisualizerProps> = ({ steps, currentSt
           </p>
           <h3>{step.title}</h3>
         </div>
-        <p className="hash-step-index">
-          Step {step.stepNumber + 1} of {steps.length}
-        </p>
       </header>
       <p className="hash-step-description">{step.description}</p>
       {data && (

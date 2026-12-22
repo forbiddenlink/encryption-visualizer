@@ -55,6 +55,7 @@ const ALGORITHM_ID = 'aes';
 export const AESPage = () => {
   const location = useLocation();
   const setSteps = useVisualizationStore((state) => state.setSteps);
+  const play = useVisualizationStore((state) => state.play);
   const steps = useVisualizationStore((state) => state.steps);
   const reset = useVisualizationStore((state) => state.reset);
   const { expandedSections, toggleSection } = useExpandedSections(['whatIsAES', 'fourOperations']);
@@ -87,6 +88,7 @@ export const AESPage = () => {
     const steps = encryptAESWithSteps(plaintext, key);
     setSteps(steps);
     reset();
+    play();
   };
 
   const isSectionViewed = (sectionId: string): boolean => {
@@ -327,9 +329,9 @@ export const AESPage = () => {
           </EducationalCard>
 
           {/* Interactive Quiz */}
-          <QuizSystem questions={aesQuizQuestions} title="AES Knowledge Check" algorithmId="aes" />
         </div>
       </div>
+          <QuizSystem questions={aesQuizQuestions} title="AES Knowledge Check" algorithmId="aes" />
     </div>
     </>
   );

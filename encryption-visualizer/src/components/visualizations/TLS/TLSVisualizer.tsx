@@ -16,8 +16,8 @@ const algorithmLinks: Record<string, { label: string; path: string }> = {
   'AES-GCM': { label: 'AES Encryption', path: '/aes' },
   'ECDSA-SHA256': { label: 'Digital Signatures', path: '/signatures' },
   'RSA/ECDSA': { label: 'Digital Signatures', path: '/signatures' },
-  'HKDF-SHA256': { label: 'SHA-256 Hashing', path: '/sha256' },
-  'HMAC-SHA256': { label: 'SHA-256 Hashing', path: '/sha256' },
+  'Toy stand-in for HKDF-SHA256': { label: 'SHA-256 Hashing', path: '/sha256' },
+  'Toy stand-in for HMAC-SHA256': { label: 'SHA-256 Hashing', path: '/sha256' },
 };
 
 function getStepIcon(type: TLSStep['type']) {
@@ -127,21 +127,21 @@ export const TLSVisualizer: React.FC<TLSVisualizerProps> = ({ steps, currentStep
                 <span
                   className={`text-xs font-bold uppercase px-2 py-1 rounded-full ${
                     step.actor === 'client'
-                      ? 'bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 text-[var(--accent)]'
+                      ? 'bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 text-[var(--ink)]'
                       : step.actor === 'server'
-                      ? 'bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 text-[var(--accent)]'
-                      : 'bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 text-[var(--accent)]'
+                      ? 'bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 text-[var(--ink)]'
+                      : 'bg-[var(--surface-quiet)] dark:bg-[var(--accent)]/15 text-[var(--ink)]'
                   }`}
                 >
                   {step.actor}
                 </span>
                 {isEncrypted ? (
-                  <span className="flex items-center gap-1 text-xs font-bold text-[var(--accent)] bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 px-2 py-1 rounded-full">
+                  <span className="flex items-center gap-1 text-xs font-bold text-[var(--ink)] bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 px-2 py-1 rounded-full">
                     <Lock className="w-3 h-3" />
                     Encrypted
                   </span>
                 ) : (
-                  <span className="flex items-center gap-1 text-xs font-bold text-[var(--accent)] bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 px-2 py-1 rounded-full">
+                  <span className="flex items-center gap-1 text-xs font-bold text-[var(--ink)] bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 px-2 py-1 rounded-full">
                     <Unlock className="w-3 h-3" />
                     Plaintext
                   </span>
@@ -316,8 +316,8 @@ export const TLSVisualizer: React.FC<TLSVisualizerProps> = ({ steps, currentStep
             </div>
             <span className={`text-xs font-bold px-2 py-1 rounded-full ${
               step.dataExchanged.encrypted
-                ? 'bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 text-[var(--accent)]'
-                : 'bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 text-[var(--accent)]'
+                ? 'bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 text-[var(--ink)]'
+                : 'bg-[var(--accent)]/10 dark:bg-[var(--accent)]/15 text-[var(--ink)]'
             }`}>
               {step.dataExchanged.encrypted ? 'ENCRYPTED' : 'PLAINTEXT'}
             </span>

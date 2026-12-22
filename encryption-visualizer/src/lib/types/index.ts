@@ -15,8 +15,18 @@ export interface AESStep {
   description: string;
   state: number[][];
   roundKey?: number[][];
-  highlightCells?: { row: number; col: number }[];
   roundNumber?: number;
+}
+
+/** A value the learner works out before the lesson shows it. */
+export interface WorkQuestion {
+  prompt: string;
+  label: string;
+  answer: string;
+  accepts: (typed: string) => boolean;
+  inputMode: 'text' | 'numeric';
+  /** From a nudge to nearly the answer. */
+  hints: string[];
 }
 
 export interface RSAStep {

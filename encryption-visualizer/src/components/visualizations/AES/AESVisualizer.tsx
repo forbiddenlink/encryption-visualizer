@@ -1,31 +1,42 @@
-import React, { useEffect, useMemo } from 'react';
-import { m, AnimatePresence } from 'framer-motion';
-import { AESStateMatrix } from './AESStateMatrix';
+import { useEffect, useState } from 'react';
+import { AESStateMatrix, type Cell } from './AESStateMatrix';
+import { ByteTracePanel } from './ByteTracePanel';
+import { LessonMode, WorkItOut } from '@/components/learning/WorkItOut';
 import type { AESStep } from '@/lib/types';
+import { byteQuestion, toHex, traceByte, type ByteTrace } from '@/lib/crypto/aes-trace';
 import { useVisualizationStore, type VisualizationSteps } from '@/store/visualizationStore';
 import { useAutoAdvance } from '@/hooks/useAutoAdvance';
-import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { ArrowRight, Info, Cpu } from 'lucide-react';
 
 function isAESSteps(steps: VisualizationSteps): steps is AESStep[] {
   return steps.length === 0 || ('state' in steps[0] && 'type' in steps[0]);
+}
+
+const OPERATION: Record<AESStep['type'], string> = {
+  initial: '', subBytes: 'S-box', shiftRows: 'Shift left', mixColumns: 'Mix', addRoundKey: '⊕', final: '⊕',
+};
+const ENTRANCE = { shiftRows: 'shift', mixColumns: 'columns' } as const;
+
+function sourcesOf(trace: ByteTrace, { row, col }: Cell): Cell[] {
+  if (trace.kind === 'load') return [];
+  if (trace.kind === 'shift') return [{ row, col: trace.fromCol }];
+  if (trace.kind === 'mix') return [0, 1, 2, 3].map((sourceRow) => ({ row: sourceRow, col }));
+  return [{ row, col }];
+}
+
+function columnMajorHex(state: number[][]): string {
+  return [0, 1, 2, 3].flatMap((col) => state.map((line) => toHex(line[col]))).join(' ');
 }
 
 interface AESVisualizerProps {
   steps?: AESStep[];
 }
 
-export const AESVisualizer: React.FC<AESVisualizerProps> = ({ steps: propSteps }) => {
-  const { currentStep, totalSteps, setTotalSteps, steps: storeSteps } = useVisualizationStore();
+export function AESVisualizer({ steps: propSteps }: AESVisualizerProps) {
+  const { currentStep, setTotalSteps, goToStep, pause, steps: storeSteps } = useVisualizationStore();
   const steps = propSteps || (isAESSteps(storeSteps) ? storeSteps : []);
-  const prefersReducedMotion = useReducedMotion();
-
-  const transition = useMemo(() =>
-    prefersReducedMotion
-      ? { duration: 0 }
-      : { type: 'spring' as const, stiffness: 400, damping: 40 },
-    [prefersReducedMotion]
-  );
+  const [selected, setSelected] = useState<Cell>({ row: 2, col: 1 });
+  const [practising, setPractising] = useState(false);
+  const [settledKey, setSettledKey] = useState<string | null>(null);
 
   useEffect(() => {
     setTotalSteps(steps.length);
@@ -44,196 +55,69 @@ export const AESVisualizer: React.FC<AESVisualizerProps> = ({ steps: propSteps }
   }
 
   const step = steps[currentStep];
+  const previous = steps[currentStep - 1];
+  const trace = traceByte(step, previous, selected.row, selected.col);
+  const question = practising ? byteQuestion(trace, selected.row, selected.col) : null;
+  const questionKey = `${currentStep}-${selected.row}-${selected.col}-${trace.result}`;
+  const showResult = !question || settledKey === questionKey;
+  // Pointing at the source cell would give the ShiftRows answer away.
+  const sources = showResult || trace.kind !== 'shift' ? sourcesOf(trace, selected) : [];
+  const round = step.roundNumber ?? 0;
 
-  const getStepInfo = (type: AESStep['type']) => {
-    switch (type) {
-      case 'initial':
-        return {
-          bg: 'from-slate-600 to-slate-700',
-          icon: 'text-slate-300',
-          badge: 'INIT',
-          badgeBorder: 'border-slate-500/30',
-          badgeBg: 'bg-slate-500/10',
-          infoBg: 'bg-slate-600'
-        };
-      case 'subBytes':
-        return {
-          bg: 'from-[var(--action)] to-[var(--action-hover)]',
-          icon: 'text-[var(--accent)]',
-          badge: 'SUBSTITUTE',
-          badgeBorder: 'border-[var(--accent)]/30',
-          badgeBg: 'bg-[var(--accent)]/10',
-          infoBg: 'bg-[var(--action)]'
-        };
-      case 'shiftRows':
-        return {
-          bg: 'from-[var(--action)] to-[var(--action-hover)]',
-          icon: 'text-[var(--accent)]',
-          badge: 'SHIFT',
-          badgeBorder: 'border-[var(--accent)]/30',
-          badgeBg: 'bg-[var(--accent)]/10',
-          infoBg: 'bg-[var(--action)]'
-        };
-      case 'mixColumns':
-        return {
-          bg: 'from-[var(--action)] to-[var(--action-hover)]',
-          icon: 'text-[var(--accent)]',
-          badge: 'MIX',
-          badgeBorder: 'border-[var(--accent)]/30',
-          badgeBg: 'bg-[var(--accent)]/10',
-          infoBg: 'bg-[var(--action)]'
-        };
-      case 'addRoundKey':
-        return {
-          bg: 'from-[var(--action)] to-[var(--action-hover)]',
-          icon: 'text-[var(--accent)]',
-          badge: 'XOR KEY',
-          badgeBorder: 'border-[var(--accent)]/30',
-          badgeBg: 'bg-[var(--accent)]/10',
-          infoBg: 'bg-[var(--action)]'
-        };
-      case 'final':
-        return {
-          bg: 'from-[var(--action)] to-[var(--action-hover)]',
-          icon: 'text-[var(--accent)]',
-          badge: 'COMPLETE',
-          badgeBorder: 'border-[var(--accent)]/30',
-          badgeBg: 'bg-[var(--accent)]/10',
-          infoBg: 'bg-[var(--accent)]'
-        };
-      default:
-        return {
-          bg: 'from-gray-600 to-gray-700',
-          icon: 'text-gray-300',
-          badge: 'STEP',
-          badgeBorder: 'border-gray-500/30',
-          badgeBg: 'bg-gray-500/10',
-          infoBg: 'bg-gray-600'
-        };
-    }
+  const changeMode = (next: boolean) => {
+    if (next) pause();
+    setPractising(next);
+    setSettledKey(null);
   };
 
-  const stepInfo = getStepInfo(step.type);
-  const roundNumber = step.roundNumber ?? 0;
-
-  let roundDisplayValue: string | number = Math.ceil(step.stepNumber / 4);
-  if (step.type === 'initial') roundDisplayValue = '0 (Initial)';
-  else if (step.type === 'final') roundDisplayValue = '10 (Final)';
-
   return (
-    <div className="space-y-6 sm:space-y-8">
-      {/* Step Header */}
-      <AnimatePresence mode="wait">
-        <m.div
+    <section aria-label="AES step" className="glass-card step-card">
+      <header className="step-card-head">
+        <h3>{step.title}</h3>
+        <LessonMode practising={practising} onChange={changeMode} />
+      </header>
+      <p className="step-card-text">{step.description}</p>
+
+      <div className="aes-flow" data-key={step.roundKey ? true : undefined}>
+        {previous && <AESStateMatrix title="Before" state={previous.state} sources={sources} className="aes-before" />}
+        {previous && <div className="aes-operator" aria-hidden="true">{OPERATION[step.type]}</div>}
+        {step.roundKey && <AESStateMatrix title={`Round key ${round}`} state={step.roundKey} sources={sources} className="aes-key" />}
+        {step.roundKey && <div className="aes-operator aes-equals" aria-hidden="true">=</div>}
+        <AESStateMatrix
           key={currentStep}
-          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -20, filter: "blur(4px)" }}
-          animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
-          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 20, filter: "blur(4px)" }}
-          transition={transition}
-          className="glass-card p-4 sm:p-6 relative overflow-hidden"
-        >
-          {/* Background gradient */}
-          <div className={`absolute inset-0 bg-gradient-to-r ${stepInfo.bg} opacity-10`} />
-
-          <div className="relative z-10 space-y-3 sm:space-y-4">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-0">
-              <div className="flex items-center gap-3 sm:gap-4">
-                <div className={`p-3 sm:p-4 bg-gradient-to-br ${stepInfo.bg} rounded-xl sm:rounded-2xl shadow-lg flex-shrink-0`}>
-                  <Cpu className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-white" strokeWidth={2.5} />
-                </div>
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight leading-none">
-                    {step.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold mt-1 sm:mt-1.5">
-                    Step {step.stepNumber + 1} of {totalSteps} • Round {roundNumber}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className={`px-3 sm:px-4 py-1.5 sm:py-2 glass-card ${stepInfo.badgeBorder} rounded-xl ${stepInfo.badgeBg}`}>
-                  <span className={`text-xs sm:text-sm font-black ${stepInfo.icon} tracking-wider`}>
-                    {stepInfo.badge}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2 sm:gap-3 glass-card bg-slate-50 dark:bg-cyber-dark border border-slate-200 dark:border-white/5 p-4 sm:p-5 rounded-xl sm:rounded-2xl">
-              <div className={`p-1.5 sm:p-2 ${stepInfo.infoBg} rounded-lg sm:rounded-xl flex-shrink-0 mt-0.5`}>
-                <Info className="w-3 h-3 sm:w-4 sm:h-4 text-white" strokeWidth={2.5} />
-              </div>
-              <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-[15px]">{step.description}</p>
-            </div>
-          </div>
-        </m.div>
-      </AnimatePresence>
-
-      {/* State Matrix Display */}
-      <AnimatePresence mode="wait">
-        <m.div
-          key={`state-${currentStep}`}
-          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, filter: "blur(4px)" }}
-          animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, filter: "blur(0px)" }}
-          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, filter: "blur(4px)" }}
-          transition={transition}
-          className="flex flex-col lg:flex-row items-center justify-center gap-6 sm:gap-8"
-        >
-          <AESStateMatrix
-            state={step.state}
-            title="Current State"
-            subtitle={`After ${step.type} transformation`}
-            highlightCells={step.highlightCells}
-            showAnimation={true}
-          />
-
-          {step.roundKey && (
-            <>
-              <div className="flex flex-row lg:flex-col items-center gap-3 px-6">
-                <div className="relative">
-                  <div className="absolute inset-0 bg-[var(--accent)] rounded-2xl blur-lg opacity-30 animate-[pulse_4s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
-                  <div className="relative p-3 sm:p-4 bg-gradient-to-br from-[var(--action)] to-[var(--action-hover)] rounded-2xl shadow-lg">
-                    <ArrowRight className="w-6 h-6 sm:w-8 sm:h-8 text-white lg:rotate-90" strokeWidth={2.5} />
-                  </div>
-                </div>
-                <div className="text-center">
-                  <div className="text-xs sm:text-sm font-black text-[var(--accent)] tracking-wider">XOR</div>
-                  <div className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">Bitwise Operation</div>
-                </div>
-              </div>
-
-              <AESStateMatrix
-                state={step.roundKey}
-                title="Round Key"
-                subtitle={`Derived key for round ${roundNumber}`}
-                showAnimation={true}
-              />
-            </>
-          )}
-        </m.div>
-      </AnimatePresence>
-
-      {/* Additional Info */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-        <div className="glass-card p-3 sm:p-4 space-y-2">
-          <div className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">Transformation</div>
-          <div className="text-base sm:text-lg font-bold text-[var(--accent)] dark:text-cyber-cyan">{step.type}</div>
-        </div>
-
-        <div className="glass-card p-3 sm:p-4 space-y-2">
-          <div className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">Progress</div>
-          <div className="text-base sm:text-lg font-bold text-[var(--accent)] dark:text-cyber-cyan">
-            {Math.round((currentStep / totalSteps) * 100)}%
-          </div>
-        </div>
-
-        <div className="glass-card p-3 sm:p-4 space-y-2">
-          <div className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">Round</div>
-          <div className="text-base sm:text-lg font-bold text-[var(--accent)]">
-            {roundDisplayValue}
-          </div>
-        </div>
+          title={previous ? 'After' : 'Block'}
+          state={step.state}
+          selected={selected}
+          onSelect={setSelected}
+          hideSelected={!showResult}
+          entrance={step.type in ENTRANCE ? ENTRANCE[step.type as keyof typeof ENTRANCE] : 'bytes'}
+          className="aes-after"
+        />
       </div>
-    </div>
+
+      <div className="aes-trace">
+        {question && (
+          <WorkItOut key={questionKey} question={question} settled={showResult} onSettle={() => setSettledKey(questionKey)} />
+        )}
+        <ByteTracePanel trace={trace} row={selected.row} col={selected.col} showResult={showResult} />
+        {!practising && <p className="aes-trace-help">Select any byte in the {previous ? 'After' : 'block'} grid to trace it.</p>}
+      </div>
+
+      {step.type === 'final' && showResult && (
+        <p className="aes-ciphertext"><b>Ciphertext</b> <code>{columnMajorHex(step.state)}</code></p>
+      )}
+
+      <nav aria-label="Jump to a round" className="aes-rounds">
+        <span aria-hidden="true">Round</span>
+        {Array.from({ length: 11 }, (_, index) => {
+          const first = steps.findIndex((candidate) => candidate.roundNumber === index);
+          return first < 0 ? null : (
+            <button key={index} type="button" aria-label={`Round ${index}`} aria-current={index === round ? 'step' : undefined} onClick={() => goToStep(first)}>
+              {index}
+            </button>
+          );
+        })}
+      </nav>
+    </section>
   );
-};
+}

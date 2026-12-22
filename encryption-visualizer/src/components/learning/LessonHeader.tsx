@@ -21,6 +21,8 @@ export const LessonHeader = ({ slug, title, description }: LessonHeaderProps) =>
       'Lab scope: this demonstration signs a truncated FNV-1a hash with small RSA keys. Different messages can collide; use it to study the steps, not to authenticate real messages.',
     hashing:
       'Lab scope: SHA-256 follows FIPS 180-4, with UTF-8 encoding, padding, and all 64 compression rounds per block. Interactive messages are limited to 1024 UTF-8 bytes.',
+    'block-modes':
+      'Lab scope: XOR-only blocks, a fixed demonstration IV, and a keyed FNV-1a tag illustrate mode structure. This is not AES or secure AES-GCM; the CBC simulation can repeat blocks and the toy tag can collide.',
     hmac: 'Lab scope: this demonstration uses a simplified FNV-1a hash and a 16-byte block to illustrate the inner and outer HMAC construction.',
     'password-hashing':
       'Lab scope: this is an iterated-hash simulation of salt and cost, not an implementation of bcrypt, scrypt, or Argon2.',
@@ -52,11 +54,7 @@ export const LessonHeader = ({ slug, title, description }: LessonHeaderProps) =>
         <a href="#lesson-quiz">
           <span>03</span> Knowledge check
         </a>
-        <div className="lesson-actions">
-          <span className="eyebrow">
-            {complete ? 'Knowledge check passed' : 'Experiment · understand · test'}
-          </span>
-        </div>
+        {complete && <span className="lesson-passed">Knowledge check passed</span>}
       </nav>
       <h2 id="lesson-experiment" className="sr-only">
         Interactive experiment
