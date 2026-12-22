@@ -17,6 +17,7 @@ export const Footer = () => (
           <Link to={ROUTES.LEARNING_PATHS}>Learning paths</Link>
           <Link to={ROUTES.GLOSSARY}>Glossary</Link>
           <Link to={ROUTES.ABOUT}>About</Link>
+          <Link to={`${ROUTES.ABOUT}#privacy`}>Privacy</Link>
           <a href="https://github.com/forbiddenlink/EncryptionVisualizer" target="_blank" rel="noopener noreferrer">Source code <ArrowUpRight aria-hidden="true" size={14} /></a>
         </nav>
       </div>
