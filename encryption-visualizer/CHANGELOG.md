@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.6.0...encryption-visualizer-v1.7.0) (2026-12-22)
+
+
+### Features
+
+* add the Secret Machine, a key exchange two people can crank ([#168](https://github.com/forbiddenlink/encryption-visualizer/issues/168)) ([2d5d984](https://github.com/forbiddenlink/encryption-visualizer/commit/2d5d9840e69e3a86d308763da9cbabef1af51cc7))
+
 ## [1.6.0](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.5.0...encryption-visualizer-v1.6.0) (2026-12-22)
 
 
