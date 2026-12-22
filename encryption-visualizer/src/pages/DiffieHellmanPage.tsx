@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { ROUTES } from '@/router/routes';
 import { LessonHeader } from '@/components/learning/LessonHeader';
 import { PlaybackControls } from '@/components/controls/PlaybackControls';
 import { EveView } from '@/components/learning/EveView';
@@ -47,6 +49,8 @@ export const DiffieHellmanPage = () => {
   return (
     <div className="space-y-6 sm:space-y-8">
       <LessonHeader slug="diffie-hellman" title="Diffie-Hellman Key Exchange" description="Watch how two parties establish a shared secret over an insecure channel" />
+
+      <p><Link to={ROUTES.SECRET_MACHINE} className="underline underline-offset-4">Try it with a friend on the Secret Machine</Link></p>
 
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">

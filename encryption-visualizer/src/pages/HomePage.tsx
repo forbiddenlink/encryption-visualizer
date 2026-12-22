@@ -77,6 +77,7 @@ export const HomePage = () => {
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-1 mt-5">
               <Link to={ROUTES.WHY} className="inline-flex text-sm text-slate-600 dark:text-slate-300 underline underline-offset-4">Why this matters</Link>
+              <Link to={ROUTES.SECRET_MACHINE} className="inline-flex text-sm text-slate-600 dark:text-slate-300 underline underline-offset-4">Share a secret with gears</Link>
               <Link to={ROUTES.GLOSSARY} className="inline-flex text-sm text-slate-600 dark:text-slate-300 underline underline-offset-4">Browse Glossary</Link>
             </div>
           </header>

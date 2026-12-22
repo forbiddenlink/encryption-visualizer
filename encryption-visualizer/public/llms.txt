@@ -15,6 +15,7 @@ CryptoViz is for students and developers who want to see how AES, RSA, hashing, 
 - [RSA](https://encryption-visualizer-zeta.vercel.app/rsa): key generation, encryption, and decryption with small numbers so each step is readable.
 - [Elliptic curve cryptography](https://encryption-visualizer-zeta.vercel.app/ecc): points on a curve, scalar multiplication, and the idea behind ECDH.
 - [Diffie-Hellman](https://encryption-visualizer-zeta.vercel.app/diffie-hellman): agreeing on a shared secret over an observable channel.
+- [The Secret Machine](https://encryption-visualizer-zeta.vercel.app/secret-machine): a two-gear toy that runs a small Diffie-Hellman exchange between two people by link.
 - [Digital signatures](https://encryption-visualizer-zeta.vercel.app/signatures): signing with a private key and verifying with the public key.
 
 ## Hashing and authentication

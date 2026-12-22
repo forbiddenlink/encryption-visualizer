@@ -61,6 +61,15 @@
       ]
     },
     {
+      "path": "/secret-machine",
+      "heading": "The Secret Machine",
+      "body": [
+        "Two people can agree on a secret word while everyone watches. This machine does it with a 29-tooth dial and an 11-tooth gear.",
+        "Pick a secret number of cranks. The dial stops on a number you can share. Your friend cuts a gear with that many teeth, cranks it their own secret number of times, and both of you stop on the same number.",
+        "The dial is small enough to break by trying every crank count. Real Diffie-Hellman exchanges use primes with 617 digits or more."
+      ]
+    },
+    {
       "path": "/hashing",
       "heading": "Hash functions and SHA-256",
       "body": [

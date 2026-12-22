@@ -6,6 +6,7 @@ export const ROUTES = {
   ECC: '/ecc',
   BLOCK_MODES: '/block-modes',
   DIFFIE_HELLMAN: '/diffie-hellman',
+  SECRET_MACHINE: '/secret-machine',
   HASHING: '/hashing',
   HMAC: '/hmac',
   SIGNATURES: '/signatures',

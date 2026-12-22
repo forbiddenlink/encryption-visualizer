@@ -35,6 +35,10 @@ const PAGE_SEO: Record<string, { title: string; description: string }> = {
     title: 'Study 00: What runs on cryptography',
     description: 'Step through one ordinary moment, checking your bank balance on your phone, and see where key exchange, encryption, password hashing and signatures protect you.',
   },
+  [ROUTES.SECRET_MACHINE]: {
+    title: 'The Secret Machine',
+    description: 'Agree on a secret word with a friend using two gears while everyone watches, then play the eavesdropper and break it.',
+  },
   [ROUTES.COMPARE]: {
     title: 'Algorithm Comparison',
     description: 'Compare encryption, hashing and signature algorithms side by side: key sizes, speed, security margins and typical uses.',

@@ -12,6 +12,7 @@ const RSAPage = lazy(() => import('@/pages/RSAPage').then(m => ({ default: m.RSA
 const ECCPage = lazy(() => import('@/pages/ECCPage').then(m => ({ default: m.ECCPage })));
 const BlockModesPage = lazy(() => import('@/pages/BlockModesPage').then(m => ({ default: m.BlockModesPage })));
 const DiffieHellmanPage = lazy(() => import('@/pages/DiffieHellmanPage').then(m => ({ default: m.DiffieHellmanPage })));
+const SecretMachinePage = lazy(() => import('@/pages/SecretMachinePage').then(m => ({ default: m.SecretMachinePage })));
 const HashingPage = lazy(() => import('@/pages/HashingPage').then(m => ({ default: m.HashingPage })));
 const HMACPage = lazy(() => import('@/pages/HMACPage').then(m => ({ default: m.HMACPage })));
 const SignaturesPage = lazy(() => import('@/pages/SignaturesPage').then(m => ({ default: m.SignaturesPage })));
@@ -45,6 +46,7 @@ export const router = createBrowserRouter([
       { path: ROUTES.ECC.slice(1), element: <LazyPage><ECCPage /></LazyPage> },
       { path: ROUTES.BLOCK_MODES.slice(1), element: <LazyPage><BlockModesPage /></LazyPage> },
       { path: ROUTES.DIFFIE_HELLMAN.slice(1), element: <LazyPage><DiffieHellmanPage /></LazyPage> },
+      { path: ROUTES.SECRET_MACHINE.slice(1), element: <LazyPage><SecretMachinePage /></LazyPage> },
       { path: ROUTES.HASHING.slice(1), element: <LazyPage><HashingPage /></LazyPage> },
       { path: ROUTES.HMAC.slice(1), element: <LazyPage><HMACPage /></LazyPage> },
       { path: ROUTES.SIGNATURES.slice(1), element: <LazyPage><SignaturesPage /></LazyPage> },
