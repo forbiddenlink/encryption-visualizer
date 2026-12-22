@@ -4,7 +4,7 @@
   "outputDirectory": "encryption-visualizer/dist",
   "framework": "vite",
   "rewrites": [
-    { "source": "/:route(aes|rsa|ecc|block-modes|diffie-hellman|hashing|hmac|signatures|padding|password-hashing|tls|cryptanalysis|post-quantum|compare|learn|why|glossary|about)", "destination": "/:route/index.html" }
+    { "source": "/:route(aes|rsa|ecc|block-modes|diffie-hellman|secret-machine|hashing|hmac|signatures|padding|password-hashing|tls|cryptanalysis|post-quantum|compare|learn|why|glossary|about)", "destination": "/:route/index.html" }
   ],
   "headers": [
     {
