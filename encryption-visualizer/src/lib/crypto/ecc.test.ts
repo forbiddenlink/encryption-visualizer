@@ -25,6 +25,12 @@ import {
   SMALL_CURVE,
   MEDIUM_CURVE,
 } from './ecc';
+import { randomInteger } from './random';
+
+vi.mock('./random', { spy: true });
+
+/** The value a generator returning this fraction of the range would pick. */
+const pick = (fraction: number) => (min: number, max: number) => min + Math.floor(fraction * (max - min + 1));
 
 describe('ECC Crypto Functions', () => {
   describe('mod', () => {
@@ -348,7 +354,7 @@ describe('ECC Crypto Functions', () => {
       const curve = MEDIUM_CURVE;
       const privateKey = 7;
       const publicKey = scalarMultiply(privateKey, curve.G, curve);
-      const random = vi.spyOn(Math, 'random').mockReturnValue(0.5);
+      const random = vi.mocked(randomInteger).mockImplementation(pick(0.5));
       try {
         const sig = ecdsaSign(42, privateKey, curve);
         expect(ecdsaVerify(42, sig, publicKey, curve)).toBe(true);
@@ -458,9 +464,9 @@ describe('ECC Crypto Functions', () => {
 describe('bounded educational ECDSA regressions', () => {
   it('reports an impossible signature instead of retrying forever', () => {
     let calls = 0;
-    const random = vi.spyOn(Math, 'random').mockImplementation(() => {
+    const random = vi.mocked(randomInteger).mockImplementation((min, max) => {
       if (++calls > 20) throw new Error('nonce retry sentinel');
-      return 0.6;
+      return pick(0.6)(min, max);
     });
     try {
       expect(() => ecdsaSign(42, 3, SMALL_CURVE)).toThrow(/No valid ECDSA signature/);
@@ -471,9 +477,9 @@ describe('bounded educational ECDSA regressions', () => {
 
   it('explains unavailable signing in the small-curve walkthrough', () => {
     let calls = 0;
-    const random = vi.spyOn(Math, 'random').mockImplementation(() => {
+    const random = vi.mocked(randomInteger).mockImplementation((min, max) => {
       if (++calls > 20) throw new Error('nonce retry sentinel');
-      return 0.6;
+      return pick(0.6)(min, max);
     });
     try {
       const { steps } = generateECCWithSteps('small');
