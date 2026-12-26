@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const posthog = vi.hoisted(() => ({ init: vi.fn(), capture: vi.fn() }));
+const posthog = vi.hoisted(() => ({ init: vi.fn(), register: vi.fn(), capture: vi.fn() }));
 vi.mock('posthog-js', () => ({ default: posthog }));
 
 describe('analytics', () => {
@@ -21,6 +21,14 @@ describe('analytics', () => {
     expect(posthog.capture).not.toHaveBeenCalled();
     await initAnalytics();
     expect(posthog.capture).toHaveBeenCalledExactlyOnceWith('lesson_started', { lesson: 'aes' });
+  });
+
+  it('names the app before sending any event', async () => {
+    const { track, initAnalytics } = await import('./analytics');
+    track('lesson_started', { lesson: 'aes' });
+    await initAnalytics();
+    expect(posthog.register).toHaveBeenCalledExactlyOnceWith({ app: 'encryption-visualizer' });
+    expect(posthog.register.mock.invocationCallOrder[0]).toBeLessThan(posthog.capture.mock.invocationCallOrder[0]);
   });
 
   it('never records the screen or captures clicked text', async () => {
