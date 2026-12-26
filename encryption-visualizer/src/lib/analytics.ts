@@ -36,6 +36,8 @@ export async function initAnalytics(): Promise<void> {
     disable_session_recording: true,
     disable_surveys: true,
   });
+  // Every app shares one PostHog project, so each event names its app.
+  posthog.register({ app: 'encryption-visualizer' });
   client = posthog;
   waiting.forEach((send) => send(posthog));
   waiting = [];
