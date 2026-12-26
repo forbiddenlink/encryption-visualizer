@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.1](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.7.0...encryption-visualizer-v1.7.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* tag PostHog events with the app name ([#171](https://github.com/forbiddenlink/encryption-visualizer/issues/171)) ([dd7d7d1](https://github.com/forbiddenlink/encryption-visualizer/commit/dd7d7d13796e444cbc6afb7cb965368d21a56dd7))
+
 ## [1.7.0](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.6.0...encryption-visualizer-v1.7.0) (2026-12-22)
 
 
