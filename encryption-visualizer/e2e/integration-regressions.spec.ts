@@ -19,9 +19,10 @@ for (const width of [1440, 390]) {
     await page.evaluate(() => {
       window.dispatchEvent(new Event('beforeinstallprompt', { cancelable: true }));
     });
-    await page.getByRole('button', { name: 'Dismiss', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Install', exact: true })).toHaveCount(0);
     await page.getByRole('link', { name: 'Start with AES', exact: true }).click();
+    await page.getByRole('button', { name: 'Dismiss', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Install', exact: true })).toHaveCount(0);
     await page.getByRole('button', { name: 'Start Encryption Visualization', exact: true }).click();
     await expect(page.getByText(/^Step 1 of \d+$/)).toBeVisible();
     expect(errors).toEqual([]);
@@ -63,6 +64,7 @@ for (const width of [1440, 390]) {
       Object.assign(prompt, { prompt: async () => undefined, userChoice: Promise.resolve({ outcome: 'dismissed' }) });
       window.dispatchEvent(prompt);
     });
+    await page.getByRole('link', { name: 'Start with AES', exact: true }).click();
     await page.getByRole('button', { name: 'Install', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Install', exact: true })).toHaveCount(0);
   });
