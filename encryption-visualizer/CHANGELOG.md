@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.2](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.7.1...encryption-visualizer-v1.7.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **pwa:** offer install after the first page, not on arrival ([#173](https://github.com/forbiddenlink/encryption-visualizer/issues/173)) ([93e3b66](https://github.com/forbiddenlink/encryption-visualizer/commit/93e3b660436d020667aeca79840b577bec676a95))
+
 ## [1.7.1](https://github.com/forbiddenlink/encryption-visualizer/compare/encryption-visualizer-v1.7.0...encryption-visualizer-v1.7.1) (2026-12-26)
 
 
