@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Download, X } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
@@ -9,7 +10,13 @@ interface BeforeInstallPromptEvent extends Event {
 
 export const InstallPrompt: React.FC = () => {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [visible, setVisible] = useState(false);
+  const [available, setAvailable] = useState(false);
+  const { pathname } = useLocation();
+  const [landingPath] = useState(pathname);
+  const [hasExplored, setHasExplored] = useState(false);
+  // Wait for a second page, so the toast never covers the lab a visitor arrives on.
+  if (!hasExplored && pathname !== landingPath) setHasExplored(true);
+  const visible = available && hasExplored;
   const toastRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -22,7 +29,7 @@ export const InstallPrompt: React.FC = () => {
     const handler = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
-      setVisible(true);
+      setAvailable(true);
     };
 
     window.addEventListener('beforeinstallprompt', handler);
@@ -49,12 +56,12 @@ export const InstallPrompt: React.FC = () => {
     if (!deferredPrompt) return;
     await deferredPrompt.prompt();
     await deferredPrompt.userChoice;
-    setVisible(false);
+    setAvailable(false);
     setDeferredPrompt(null);
   };
 
   const handleDismiss = () => {
-    setVisible(false);
+    setAvailable(false);
     try {
       localStorage.setItem('pwa-install-dismissed', 'true');
     } catch {

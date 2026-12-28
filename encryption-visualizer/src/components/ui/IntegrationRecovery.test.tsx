@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { Link, MemoryRouter } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import { InstallPrompt } from './InstallPrompt';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -25,13 +25,15 @@ describe('integration recovery', () => {
     expect(screen.queryByRole('button', { name: 'Try Again' })).not.toBeInTheDocument();
   });
 
-  it('removes the install action after dismissing the native prompt', async () => {
-    render(<InstallPrompt />);
+  it('offers install only after a second page, then removes it once the native prompt is dismissed', async () => {
+    render(<MemoryRouter><Link to="/aes">AES</Link><InstallPrompt /></MemoryRouter>);
     const prompt = vi.fn().mockResolvedValue(undefined);
     const event = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), {
       prompt, userChoice: Promise.resolve({ outcome: 'dismissed' }),
     });
     fireEvent(window, event);
+    expect(screen.queryByRole('button', { name: 'Install' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('link', { name: 'AES' }));
     fireEvent.click(screen.getByRole('button', { name: 'Install' }));
     await waitFor(() => expect(screen.queryByRole('button', { name: 'Install' })).not.toBeInTheDocument());
     expect(prompt).toHaveBeenCalledOnce();
